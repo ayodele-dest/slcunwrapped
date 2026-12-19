@@ -37,6 +37,8 @@ Milestone 2 uses GSAP core plus `@gsap/react` only for scoped step entrances. CS
 
 UI work is governed by `docs/UI_UX_RULES.md`, `docs/DESIGN_TOKENS.md`, `docs/COMPONENT_STANDARDS.md`, `docs/DESIGN_QA.md` and `docs/DESIGN_REVIEW.md`. Semantic implementation tokens live in `src/app/globals.css`, reusable primitives live in `src/components/ui`, and dated review evidence lives in `docs/design-reviews`.
 
+The original CSS atmosphere is informed by the local `inspo/` references without publishing or copying those images. Moga is recorded as the intended display font but remains disabled pending a promotional/web licence; see `docs/FONT_LICENSING.md`.
+
 Codex-ready planning and development starter for an interactive global SLC year-in-review. This package contains agent guidance and content, not a runnable website yet.
 
 ## Start here
