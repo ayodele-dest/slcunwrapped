@@ -3,9 +3,8 @@ import type { Question } from "@/features/unwrapped/domain";
 import { Journey } from "@/features/unwrapped/flow/Journey";
 import type { JourneyConfig } from "@/features/unwrapped/flow";
 
-export default async function Home({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}) {
-  const params=await searchParams;
-  const mode=params.preview==="1"?"preview":"public";
+export default async function Home() {
+  const mode="preview" as const;
   const {campaign,bank}=await loadContent();
   const sources=new Map<string,{status:string;approved:boolean}>();
   for(const item of [...campaign.expressions,...campaign.themes,...campaign.events,...campaign.otherMilestones]) sources.set(item.id,item);

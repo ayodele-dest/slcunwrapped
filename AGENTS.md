@@ -46,3 +46,8 @@ Build SLC Unwrapped 2026, a mobile-first interactive retrospective for Supernatu
 
 ## Done means
 The scoped milestone works, tests pass or failures are disclosed, content is not misrepresented, no secrets or sensitive data are committed, and the next agent can understand/change the work. A preview can ship with mock data; a public release cannot expose mock church facts or rank users from hidden/insufficient data.
+
+## Mandatory design governance
+For every UI implementation or modification, read docs/DESIGN.md, docs/UI_UX_RULES.md, docs/DESIGN_TOKENS.md, docs/COMPONENT_STANDARDS.md, docs/DESIGN_QA.md and docs/DESIGN_REVIEW.md before coding. Treat design quality as a functional acceptance criterion. Use shared tokens and reusable components. Identify hierarchy, spacing, responsive behaviour and interaction states before implementation. After implementation, render and visually inspect the interface with available browser tools, fix discovered issues, rerun checks and record evidence. Screenshots, automated tests and code inspection complement one another. Never mark a visual gate passed solely from successful compilation or code inspection.
+
+These files govern implementation quality rather than defining a new campaign identity. Preserve accessibility, functional correctness, approved brand direction and prior product decisions. Document material conflicts and request guidance rather than silently overriding them.
