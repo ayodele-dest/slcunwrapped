@@ -266,6 +266,21 @@
   ],
   "events": [
     {
+      "id": "global-seventh-anniversary",
+      "label": "SLC Global 7th Anniversary",
+      "theme": "A Thousand Times More",
+      "advertisedStartDate": "2026-03-21",
+      "advertisedEndDate": "2026-03-22",
+      "actualMonth": 3,
+      "scope": "global",
+      "audience": "general",
+      "venue": "Women Development Center, opposite CBN HQ, CBD, Abuja",
+      "status": "confirmed",
+      "approved": false,
+      "scoreEligible": false,
+      "sourceNote": "User confirmed the seventh-anniversary activity occurred; dates and theme are flyer-supported. Do not score until reviewed against annual-convention for duplication."
+    },
+    {
       "id": "new-year-thanksgiving",
       "label": "New Year Thanksgiving",
       "aliases": [],

@@ -47,3 +47,4 @@ Use content IDs for filenames, e.g. wots-2026-flyer.webp, wots-2026-photo-01.web
 | --- | --- |
 | 2026-12-19 | Initial draft using user-provided annual/monthly themes, calendar candidates and corrections. Editorial approval not assumed. |
 | 2026-12-19 | Added supplied SLC DNA mission, vision, values and history as confirmed but not editorially approved records. Added SLC Abuja and Other / Visiting expression choices. |
+| 2026-12-19 | Added the user-confirmed SLC Global seventh-anniversary source and the 28-item SLCian Challenge. The anniversary remains unscored and unapproved until its relationship to Annual Convention is resolved. January and February theme prompts were made inactive pending exact wording. |

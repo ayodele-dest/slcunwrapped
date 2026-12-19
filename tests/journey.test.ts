@@ -1,18 +1,24 @@
 import { describe,expect,it } from "vitest";
-import { buildJourneyRecap,buildJourneySteps,clearSession,createJourneyState,eventsForProfile,loadSession,questionsForProfile,saveSession,sessionKey,sessionKeyFor } from "@/features/unwrapped/flow";
+import { buildJourneyPersonality,buildJourneyRecap,buildJourneySteps,clearSession,createJourneyState,eventsForProfile,loadSession,questionsForProfile,saveSession,sessionKey,sessionKeyFor,slcianRating } from "@/features/unwrapped/flow";
 import type { JourneyConfig,JourneyProfile } from "@/features/unwrapped/flow";
 import { question } from "./fixtures";
 
 const profile:JourneyProfile={nickname:"",expressionIds:[],joinedYear:2019,joinedMonth:null,participationMode:"online",serviceTeam:"no"};
-const config:JourneyConfig={mode:"preview",title:"[Mock preview]",contentVersion:"test-1",expressions:[],events:[{id:"event",label:"[Mock event]",month:3}],questions:[question("theme","themes",3),question("community","community",8)]};
+const mockItems=Array.from({length:28},(_,index)=>({id:`legacy-${index+1}`,order:index+1,label:`Legacy ${index+1}`,group:"services" as const,sensitive:false}));
+const config:JourneyConfig={mode:"preview",title:"[Mock preview]",contentVersion:"test-1",expressions:[],events:[{id:"event",label:"[Mock event]",month:3}],questions:[question("theme","themes",3),question("community","community",8)],slcian:{title:"SLCian",items:mockItems,ratings:[{min:0,max:9,label:"The Story Continues"},{min:10,max:14,label:"Correct Guy"},{min:15,max:22,label:"Sharp Somebori"},{min:23,max:27,label:"OG"},{min:28,max:28,label:"I Dey Fear You"}]}};
 class MemoryStorage { values=new Map<string,string>(); getItem(key:string){return this.values.get(key)??null} setItem(key:string,value:string){this.values.set(key,value)} removeItem(key:string){this.values.delete(key)} }
 
 describe("journey routing",()=>{
-  it("builds the configured preview flow",()=>expect(buildJourneySteps(config,profile).map((step)=>step.id)).toEqual(["landing","onboarding-name","onboarding-expressions","onboarding-year","onboarding-mode","intermission-moments","programmes","intermission-memory","question-theme","question-community","reflection","complete"]));
+  it("builds the configured journey and optional challenge",()=>expect(buildJourneySteps(config,profile).map((step)=>step.id)).toEqual(["landing","onboarding-name","onboarding-expressions","onboarding-year","onboarding-mode","intermission-moments","programmes","intermission-memory","question-theme","question-community","reflection","complete","slcian-intro","slcian-services","slcian-community","slcian-fun","slcian-growth","slcian-history","slcian-result"]));
   it("shows a safe empty state when public content is unavailable",()=>expect(buildJourneySteps({...config,mode:"public",events:[],questions:[]},profile).map((step)=>step.id)).toEqual(["landing","empty"]));
   it("recomputes conditional content after a profile change",()=>{const july={...profile,joinedYear:2026,joinedMonth:7};expect(eventsForProfile(config.events,july)).toEqual([]);expect(questionsForProfile(config.questions,july).map((item)=>item.id)).toEqual(["community"])});
   it("asks for a month only when the joining year is 2026",()=>{expect(buildJourneySteps(config,{...profile,joinedYear:2026}).some((step)=>step.id==="onboarding-month")).toBe(true);expect(buildJourneySteps(config,{...profile,joinedYear:"unknown"}).some((step)=>step.id==="onboarding-month")).toBe(false)});
   it("does not infer a joining month from an unknown year",()=>expect(eventsForProfile(config.events,{...profile,joinedYear:"unknown",joinedMonth:null})).toEqual(config.events));
+});
+
+describe("SLCian Challenge",()=>{
+  it.each([[0,"The Story Continues"],[9,"The Story Continues"],[10,"Correct Guy"],[14,"Correct Guy"],[15,"Sharp Somebori"],[22,"Sharp Somebori"],[23,"OG"],[27,"OG"],[28,"I Dey Fear You"]])("maps %i unique memories to %s",(count,label)=>expect(slcianRating(mockItems.slice(0,count).map((item)=>item.id),config)).toEqual({count,label}));
+  it("deduplicates IDs and ignores unknown items",()=>expect(slcianRating(["legacy-1","legacy-1","unknown"],config).count).toBe(1));
 });
 
 describe("local session recovery",()=>{
@@ -25,4 +31,10 @@ describe("local session recovery",()=>{
 describe("journey recap",()=>{
   it("derives only values supplied by the visitor",()=>{const state=createJourneyState("test-1");state.profile.joinedYear="unknown";state.programmeAnswers={one:"physical",two:"missed",three:"skip"};state.answers={one:{questionId:"one",state:"answered"},two:{questionId:"two",state:"skipped"}};state.reflection.oneWord=" Grace ";expect(buildJourneyRecap(state)).toEqual({programmeMemories:1,questionsAnswered:1,questionsSkipped:1,oneWord:"Grace",rankingAvailable:false})});
   it("permits ranking context for a known pre-2026 joining year without a month",()=>{const state=createJourneyState("test-1");state.profile.joinedYear=2025;expect(buildJourneyRecap(state).rankingAvailable).toBe(true)});
+});
+
+describe("journey personality",()=>{
+  it("derives programme enthusiasm only from recorded programme answers",()=>{const state=createJourneyState("test-1");state.profile.joinedYear=2025;state.programmeAnswers={event:"physical",second:"online"};const withTwoEvents={...config,events:[...config.events,{id:"second",label:"Second",month:4}]};expect(buildJourneyPersonality(state,withTwoEvents).id).toBe("programmes")});
+  it("uses New Chapter for a recent joiner without enough evidence",()=>{const state=createJourneyState("test-1");state.profile.joinedYear=2026;expect(buildJourneyPersonality(state,config).id).toBe("new")});
+  it("uses a neutral fallback when answers do not support a type",()=>expect(buildJourneyPersonality(createJourneyState("test-1"),config).id).toBe("unfolding"));
 });

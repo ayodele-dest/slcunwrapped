@@ -73,3 +73,509 @@
   border-left: 0.2rem solid var(--gold);
   color: var(--muted);
 }
+
+/* Filled interaction system */
+.choice-list {
+  gap: 0.75rem;
+}
+
+.choice-row {
+  min-height: 4rem;
+  padding: 1rem 1.125rem;
+  border: 0;
+  border-radius: 0.875rem;
+  background: var(--ink-2);
+  transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.choice-row:last-child {
+  border-bottom: 0;
+}
+
+.choice-row:hover {
+  background: #222946;
+}
+
+.choice-row:has(input:checked) {
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 0 0 0.125rem var(--gold);
+}
+
+.choice-row:has(input[type="checkbox"]) i {
+  border-radius: 0.35rem;
+}
+
+.choice-row:has(input[type="radio"]) i {
+  border-radius: 50%;
+}
+
+.choice-row > span {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.choice-row > span b {
+  font-size: inherit;
+}
+
+.choice-row > span small {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.choice-row:has(input:checked) > span small {
+  color: #434a63;
+}
+
+.year-grid,
+.month-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.year-grid .choice-row,
+.month-grid .choice-row {
+  justify-content: center;
+  text-align: center;
+}
+
+.year-grid .choice-row i,
+.month-grid .choice-row i {
+  position: absolute;
+  inset-block-start: 0.55rem;
+  inset-inline-end: 0.55rem;
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.solo-field input,
+.reflection-field textarea {
+  min-height: 3.75rem;
+  padding: 0.875rem 1rem;
+  border: 0;
+  border-radius: 0.875rem;
+  background: var(--ink-2);
+  box-shadow: inset 0 0 0 0.0625rem #343b5d;
+}
+
+.solo-field input:focus,
+.reflection-field textarea:focus {
+  box-shadow: 0 0 0 0.2rem var(--focus);
+}
+
+.journey-nav {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.journey-nav .button.primary,
+.start-button {
+  min-height: 3.75rem;
+  padding-inline: 1.75rem;
+  font-size: 1.05rem;
+}
+
+.button.text {
+  text-decoration: none;
+}
+
+.button.text:hover:not(:disabled) {
+  background: #242b49;
+}
+
+/* Programme memories */
+.programme-list {
+  gap: 1rem;
+}
+
+.programme-card {
+  min-width: 0;
+  margin: 0;
+  padding: 1.25rem;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--ink-2);
+}
+
+.programme-card legend {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding: 0;
+}
+
+.programme-card legend > span:last-child {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.programme-card legend strong {
+  font-size: 1.12rem;
+}
+
+.programme-card legend small {
+  color: var(--muted);
+}
+
+.programme-art {
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: end start;
+  overflow: hidden;
+  padding: 0.55rem;
+  border-radius: 0.65rem;
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.artwork-1 .programme-art { background: var(--coral); }
+.artwork-2 .programme-art { background: var(--blue); color: white; }
+.artwork-3 .programme-art { background: var(--cream); }
+
+.programme-art b {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.programme-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.attendance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.attendance-choice {
+  position: relative;
+  min-height: 3rem;
+  display: grid;
+  place-items: center;
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.65rem;
+  background: #252d4d;
+  text-align: center;
+  cursor: pointer;
+}
+
+.attendance-choice input {
+  position: absolute;
+  opacity: 0;
+}
+
+.attendance-choice:has(input:focus-visible) {
+  outline: 0.2rem solid var(--focus);
+  outline-offset: 0.15rem;
+}
+
+.attendance-choice:has(input:checked) {
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 800;
+}
+
+/* Varied campaign compositions */
+.stage-logo {
+  position: absolute;
+  inset-block-start: 2rem;
+  inset-inline-end: 2rem;
+  z-index: 3;
+  width: min(7.5rem, 28%);
+  height: auto;
+}
+
+.stage-orbit {
+  position: absolute;
+  width: 14rem;
+  aspect-ratio: 1;
+  inset: 42% auto auto 48%;
+  border: 2.5rem solid var(--cream);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.journey-shell[data-tone="chapter"] .campaign-stage {
+  background: var(--coral);
+}
+
+.journey-shell[data-tone="chapter"] .fold-one {
+  width: 75%;
+  height: 45%;
+  left: -5%;
+  top: 30%;
+  transform: rotate(38deg);
+  background: var(--gold);
+}
+
+.journey-shell[data-tone="chapter"] .fold-two {
+  width: 55%;
+  height: 55%;
+  left: 55%;
+  bottom: -18%;
+  transform: rotate(-22deg);
+  background: var(--blue);
+}
+
+.journey-shell[data-tone="themes"] .stage-orbit,
+.journey-shell[data-tone="identity"] .stage-orbit,
+.journey-shell[data-tone="trivia"] .stage-orbit {
+  opacity: 0.16;
+}
+
+.journey-shell[data-tone="themes"] .fold-one,
+.journey-shell[data-tone="identity"] .fold-two,
+.journey-shell[data-tone="trivia"] .fold-one {
+  transform: rotate(78deg);
+}
+
+.journey-shell[data-tone="programmes"] .campaign-stage {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.journey-shell[data-tone="programmes"] .fold-one {
+  width: 64%;
+  height: 64%;
+  left: -18%;
+  top: 20%;
+  transform: rotate(12deg);
+  background: var(--blue);
+}
+
+.journey-shell[data-tone="programmes"] .fold-two {
+  width: 70%;
+  height: 34%;
+  left: 48%;
+  bottom: 5%;
+  transform: rotate(-38deg);
+  background: var(--coral);
+}
+
+.journey-shell[data-tone="programmes"] .campaign-stage strong {
+  align-self: flex-end;
+}
+
+.journey-shell[data-tone="slcian-group"] .campaign-stage {
+  background: var(--ink-2);
+}
+
+.journey-shell[data-tone="slcian-group"] .stage-orbit {
+  opacity: 0.18;
+  border-color: var(--gold);
+  transform: scale(1.35);
+}
+
+.journey-shell[data-tone="slcian-group"] .fold-one {
+  width: 45%;
+  height: 70%;
+  left: 8%;
+  top: 22%;
+  transform: rotate(24deg);
+  background: var(--coral);
+}
+
+.journey-shell[data-tone="slcian-group"] .fold-two {
+  width: 44%;
+  height: 62%;
+  left: 58%;
+  bottom: 18%;
+  transform: rotate(-18deg);
+  background: var(--gold);
+}
+
+.journey-shell[data-tone="complete"] {
+  display: block;
+  background: var(--blue);
+}
+
+.journey-shell[data-tone="slcian-intro"],
+.journey-shell[data-tone="slcian-result"] {
+  display: block;
+  background: var(--coral);
+}
+
+.journey-shell[data-tone="slcian-intro"] .campaign-stage,
+.journey-shell[data-tone="slcian-result"] .campaign-stage {
+  display: none;
+}
+
+.journey-shell[data-tone="slcian-intro"] .story-column,
+.journey-shell[data-tone="slcian-result"] .story-column {
+  max-width: 68rem;
+  margin-inline: auto;
+}
+
+.journey-shell[data-tone="complete"] .campaign-stage {
+  display: none;
+}
+
+.journey-shell[data-tone="complete"] .story-column {
+  max-width: 68rem;
+  margin-inline: auto;
+}
+
+.journey-shell[data-tone="complete"] .journey-header {
+  margin-bottom: 1.5rem;
+}
+
+.journey-shell[data-tone="complete"] .recap-details strong {
+  color: var(--gold);
+}
+
+.journey-shell[data-tone="complete"] .context-note,
+.journey-shell[data-tone="complete"] .privacy-note {
+  margin-block: 1rem 0;
+}
+
+.result-logo {
+  width: min(13rem, 55%);
+  height: auto;
+  margin-bottom: 2rem;
+}
+
+.personality-copy {
+  max-width: 34rem;
+  margin: 1.25rem 0 0;
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+}
+
+.personality-reason,
+.secondary-personality {
+  max-width: 38rem;
+  color: var(--muted);
+}
+
+.bonus-cta {
+  margin-top: 2rem;
+}
+
+.intro-actions,
+.challenge-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.selection-count {
+  color: var(--gold);
+  font-weight: 800;
+}
+
+.challenge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.challenge-choice {
+  position: relative;
+  min-height: 4.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 0.875rem;
+  background: var(--ink-2);
+  cursor: pointer;
+}
+
+.challenge-choice input {
+  position: absolute;
+  opacity: 0;
+}
+
+.challenge-choice i {
+  flex: 0 0 1.5rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  color: transparent;
+  font-style: normal;
+}
+
+.challenge-choice:has(input:focus-visible) {
+  outline: 0.2rem solid var(--focus);
+  outline-offset: 0.15rem;
+}
+
+.challenge-choice:has(input:checked) {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.challenge-choice:has(input:checked) i {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: white;
+}
+
+.challenge-count {
+  display: flex;
+  align-items: end;
+  gap: 1rem;
+  margin-block: 1rem;
+}
+
+.challenge-count strong {
+  color: var(--gold);
+  font-size: clamp(5rem, 15vw, 10rem);
+  line-height: 0.8;
+}
+
+.challenge-logo {
+  width: 6rem;
+  height: 6rem;
+  object-fit: contain;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 47.99rem) {
+  .year-grid,
+  .month-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .attendance-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .challenge-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .programme-card {
+    padding: 1rem;
+  }
+
+  .stage-logo {
+    display: none;
+  }
+
+  .year-grid .choice-row.wide,
+  .month-grid .choice-row.wide {
+    grid-column: 1 / -1;
+  }
+
+  .journey-shell[data-tone="chapter"] .campaign-stage {
+    background: var(--coral);
+  }
+}
+
+@media (max-width: 22rem) {
+  .attendance-grid {
+    grid-template-columns: 1fr;
+  }
+}

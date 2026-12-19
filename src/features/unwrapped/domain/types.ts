@@ -12,10 +12,10 @@ export interface Profile {
   participationMode?: "physical" | "online" | "both" | "visitor";
 }
 
-export interface Option { id: string; label: string; rawScore?: number }
+export interface Option { id: string; label: string; description?: string; rawScore?: number }
 export interface Question {
   id: string; category: CategoryId; format: "single_choice" | "fill_in";
-  prompt: string | null; options: readonly Option[]; correctOptionId?: string | null;
+  prompt: string | null; helper?: string; options: readonly Option[]; correctOptionId?: string | null;
   acceptedAnswers?: readonly string[]; maxScore: number; status: string; approved: boolean;
   eligibility: { sourceIds: readonly string[]; month: number | null };
 }

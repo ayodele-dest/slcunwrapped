@@ -7,7 +7,7 @@
       "id": "month-recall-01",
       "category": "themes",
       "format": "single_choice",
-      "prompt": "Which month had the theme \"Theme Focus\"?",
+      "prompt": null,
       "options": [
         {
           "id": "o1",
@@ -28,7 +28,7 @@
       ],
       "correctOptionId": "o1",
       "maxScore": 1,
-      "status": "provisional",
+      "status": "pending",
       "approved": false,
       "eligibility": {
         "sourceIds": [
@@ -36,13 +36,13 @@
         ],
         "month": 1
       },
-      "sourceNote": "User wording needs clarification."
+      "sourceNote": "Inactive until the official January theme wording is confirmed. Candidate wording is Focus."
     },
     {
       "id": "month-recall-02",
       "category": "themes",
       "format": "single_choice",
-      "prompt": "Which month had the theme \"Sent by the King / On Assignment for the King\"?",
+      "prompt": null,
       "options": [
         {
           "id": "o1",
@@ -63,7 +63,7 @@
       ],
       "correctOptionId": "o2",
       "maxScore": 1,
-      "status": "provisional",
+      "status": "pending",
       "approved": false,
       "eligibility": {
         "sourceIds": [
@@ -71,7 +71,7 @@
         ],
         "month": 2
       },
-      "sourceNote": "Confirm whether these are interchangeable or combined."
+      "sourceNote": "Inactive until the official February wording and accepted aliases are confirmed."
     },
     {
       "id": "month-recall-03",
@@ -748,31 +748,34 @@
       "id": "service-frequency",
       "category": "regular",
       "format": "single_choice",
-      "prompt": "How often did you join regular SLC services?",
+      "prompt": "How often did you attend SLC Sunday services in 2026?",
       "options": [
         {
           "id": "o1",
-          "label": "Almost every week / regularly",
+          "label": "Every Sunday",
           "rawScore": 10
         },
         {
           "id": "o2",
-          "label": "Most weeks",
+          "label": "Most Sundays",
+          "description": "At least 75%, but not every Sunday",
           "rawScore": 8
         },
         {
           "id": "o3",
-          "label": "Sometimes",
+          "label": "Some Sundays",
+          "description": "Approximately 25% to less than 75%",
           "rawScore": 5
         },
         {
           "id": "o4",
-          "label": "A few times",
+          "label": "A few Sundays",
+          "description": "At least once, but less than 25%",
           "rawScore": 2
         },
         {
           "id": "o5",
-          "label": "Not this year",
+          "label": "None",
           "rawScore": 0
         }
       ],
@@ -784,7 +787,8 @@
         "sourceIds": [],
         "month": null
       },
-      "sourceNote": "Proposed engagement prompt; approve rubric before launch."
+      "helper": "Think about the Sundays since you began participating in SLC this year. Count in-person and live online attendance equally.",
+      "sourceNote": "Wording and mutually exclusive ranges supplied in the anniversary copy update. Approve rubric before launch."
     },
     {
       "id": "prayer-frequency",
@@ -794,7 +798,7 @@
       "options": [
         {
           "id": "o1",
-          "label": "Almost every week / regularly",
+          "label": "Throughout the year",
           "rawScore": 10
         },
         {
@@ -804,7 +808,7 @@
         },
         {
           "id": "o3",
-          "label": "Sometimes",
+          "label": "Some weeks",
           "rawScore": 5
         },
         {
@@ -814,7 +818,7 @@
         },
         {
           "id": "o5",
-          "label": "Not this year",
+          "label": "I did not join this year",
           "rawScore": 0
         }
       ],

@@ -41,5 +41,6 @@
 | D10 | Hosting and production ownership? | Do not deploy without destination |
 | D11 | SLC tagline and additional church facts verified? | Pending. No scoring guessed wording. |
 | D12 | Final local event names/dates and guest ministers? | Provisional, excluded from score |
+| D13 | Is SLC Global 7th Anniversary the same event as Annual Convention? | Keep the anniversary as a confirmed, unapproved, unscored source record; never count both until resolved |
 
 Update this register when a decision is made, and record which documents or data files change.

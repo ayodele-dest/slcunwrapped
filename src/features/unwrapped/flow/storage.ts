@@ -9,7 +9,8 @@ export function loadSession(storage: Pick<Storage,"getItem">, contentVersion: st
     if(!raw) return {state:createJourneyState(contentVersion),recovered:false};
     const parsed=JSON.parse(raw) as Partial<JourneyState>;
     if(parsed.schemaVersion!==1 || parsed.contentVersion!==contentVersion || !parsed.profile || !parsed.answers) return {state:createJourneyState(contentVersion),recovered:false,reason:"saved-version-mismatch"};
-    return {state:parsed as JourneyState,recovered:true};
+    const state=parsed as JourneyState;
+    return {state:{...state,slcian:state.slcian??{selectedIds:[],completed:false,skipped:false}},recovered:true};
   } catch { return {state:createJourneyState(contentVersion),recovered:false,reason:"saved-session-invalid"}; }
 }
 export function saveSession(storage: Pick<Storage,"setItem">, state: JourneyState, key=sessionKey): boolean { try { storage.setItem(key,JSON.stringify(state)); return true; } catch { return false; } }

@@ -1,0 +1,614 @@
+{
+  "schemaVersion": 1,
+  "documentType": "additive-content-seed",
+  "editorialStatus": "draft",
+  "source": {
+    "description": "User-provided SLC Global seventh anniversary checklist flyer",
+    "libraryFileId": "libfile_93de94d73c9081919686b6ff3e929965",
+    "notes": "Occurrence confirmed by user. dates/theme advertised by flyer. All editorial approval flags false until reviewed."
+  },
+  "eventCandidate": {
+    "id": "global-seventh-anniversary",
+    "label": "SLC Global 7th Anniversary",
+    "theme": "A Thousand Times More",
+    "advertisedStartDate": "2026-03-21",
+    "advertisedEndDate": "2026-03-22",
+    "actualMonth": 3,
+    "scope": "global",
+    "venue": "Women Development Center, opposite CBN HQ, CBD, Abuja",
+    "status": "confirmed",
+    "approved": false,
+    "scoreEligible": false,
+    "reviewRequired": "Verify actual dates and whether event duplicates annual-convention before enabling score; merge if identical."
+  },
+  "bonus": {
+    "id": "slcian-anniversary-checklist",
+    "title": "The SLCian Challenge",
+    "timeframe": "ever-since-joining",
+    "optional": true,
+    "countsTowardMainScore": false,
+    "status": "confirmed",
+    "approved": false,
+    "items": [
+      {
+        "id": "slcian-attended-sunday",
+        "order": 1,
+        "sourceText": "ATTENDED SUNDAY SERVICE",
+        "label": "Attended an SLC Sunday service",
+        "group": "services",
+        "sensitive": false,
+        "optional": true
+      },
+      {
+        "id": "slcian-two-sunday-services",
+        "order": 2,
+        "sourceText": "ATTENDED 2 SERVICES IN ONE SUNDAY",
+        "label": "Attended two services in one Sunday",
+        "group": "services",
+        "sensitive": false,
+        "optional": true
+      },
+      {
+        "id": "slcian-trybe",
+        "order": 3,
+        "sourceText": "BELONG TO A TRYBE",
+        "label": "Belong to a Trybe",
+        "group": "community",
+        "sensitive": false,
+        "optional": true
+      },
+      {
+        "id": "slcian-invited-friend",
+        "order": 4,
+        "sourceText": "BROUGHT A FRIEND TO CHURCH",
+        "label": "Brought a friend to church",
+        "group": "community",
+        "sensitive": false,
+        "optional": true
+      },
+      {
+        "id": "slcian-never-missed-sunday",
+        "order": 5,
+        "sourceText": "NEVER MISSED A SUNDAY SERVICE",
+        "label": "Never missed a Sunday service since joining",
+        "group": "services",
+        "sensitive": false,
+        "optional": true
+      },
+      {
+        "id": "slcian-midweek-five",
+        "order": 6,
+        "sourceText": "ATTENDED MIDWEEK SERVICE AT LEAST 5 TIMES",
+        "label": "Attended at least five midweek services",
+        "group": "services",
+        "sensitive": false,
+        "optional": true
+      },
+      {
+        "id": "slcian-never-missed-midweek",
+        "order": 7,
+        "sourceText": "NEVER MISSED MIDWEEK SERVICE",
+        "label": "Never missed a midweek service since joining",
+        "group": "services",
+        "sensitive": false,
+        "optional": true
+      },
+      {
+        "id": "slcian-new-friends",
+        "order": 8,
+        "sourceText": "MADE NEW FRIENDS IN SLC",
+        "label": "Made new friends in SLC",
+        "group": "community",
+        "sensitive": false,
+        "optional": true
+      },
+      {
+        "id": "slcian-church-squad",
+        "order": 9,
+        "sourceText": "BELONG TO A CHURCH SQUAD",
+        "label": "Belong to a church squad",
+        "group": "community",
+        "sensitive": false,
+        "optional": true
+      },
+      {
+        "id": "slcian-high-five",
+        "order": 10,
+        "sourceText": "GOTTEN A HI FIVE FROM PASTOR PHILIP",
+        "label": "Got a high five from Pastor Philip",
+        "group": "fun",
+        "sensitive": false,
+        "optional": true
+      },
+      {
+        "id": "slcian-instagram",
+        "order": 11,
+        "sourceText": "SPOKEN ABOUT SLC ON INSTAGRAM",
+        "label": "Posted or spoken about SLC on Instagram",
+        "group": "community",
+        "sensitive": false,
+        "optional": true
+      },
+      {
+        "id": "slcian-contacts-know",
+        "order": 12,
+        "sourceText": "MY ENTIRE CONTACT KNOW THAT I ATTEND SLC",
+        "label": "My entire contact list knows that I attend SLC",
+        "group": "fun",
+        "sensitive": false,
+        "optional": true
+      },
+      {
+        "id": "slcian-picture-pfo",
+        "order": 13,
+        "sourceText": "HAVE A PICTURE WITH PFO",
+        "label": "Have a picture with PFO",
+        "group": "fun",
+        "sensitive": false,
+        "optional": true
+      },
+      {
+        "id": "slcian-unit",
+        "order": 14,
+        "sourceText": "ACTIVELY BELONG TO A UNIT",
+        "label": "Actively belong to a service unit",
+        "group": "growth",
+        "sensitive": false,
+        "optional": true
+      },
+      {
+        "id": "slcian-met-partner",
+        "order": 15,
+        "sourceText": "MET YOUR BABE/BOBO IN CHURCH",
+        "label": "Met my babe or bobo in church",
+        "group": "fun",
+        "sensitive": true,
+        "optional": true
+      },
+      {
+        "id": "slcian-recite-statements",
+        "order": 16,
+        "sourceText": "CAN RECITE SLC VISION AND MISSION FROM MEMORY",
+        "label": "Can recite the SLC vision and mission statements from memory",
+        "group": "growth",
+        "sensitive": false,
+        "optional": true
+      },
+      {
+        "id": "slcian-slc-crush",
+        "order": 17,
+        "sourceText": "HAVE/HAD AND SLC CRUSH",
+        "label": "Have or have had an SLC crush",
+        "group": "fun",
+        "sensitive": true,
+        "optional": true
+      },
+      {
+        "id": "slcian-morning-prayers",
+        "order": 18,
+        "sourceText": "FOLLOW MORNING PRAYERS",
+        "label": "Join SLC morning prayers",
+        "group": "services",
+        "sensitive": false,
+        "optional": true
+      },
+      {
+        "id": "slcian-thursday-fast",
+        "order": 19,
+        "sourceText": "HAVE FASTED ON THURSDAY WITH SLC",
+        "label": "Have participated in SLC's Thursday fast",
+        "group": "services",
+        "sensitive": true,
+        "optional": true
+      },
+      {
+        "id": "slcian-membership-class",
+        "order": 20,
+        "sourceText": "HAVE DONE MEMBERSHIP CLASS",
+        "label": "Completed membership class",
+        "group": "growth",
+        "sensitive": false,
+        "optional": true
+      },
+      {
+        "id": "slcian-life-decision",
+        "order": 21,
+        "sourceText": "TOOK A MAJOR LIFE DECISION AFTER LISTENING TO POP OR PFO TEACH",
+        "label": "Made a major life decision after hearing POP or PFO teach",
+        "group": "growth",
+        "sensitive": true,
+        "optional": true
+      },
+      {
+        "id": "slcian-sermon-notes",
+        "order": 22,
+        "sourceText": "HAVE A NOTEPAD AND CONSISTENTLY WRITE DURING SERMONS",
+        "label": "Have a notepad and regularly take sermon notes",
+        "group": "growth",
+        "sensitive": false,
+        "optional": true
+      },
+      {
+        "id": "slcian-first-year",
+        "order": 23,
+        "sourceText": "HAVE BEEN IN SLC SINCE THE FIRST YEAR",
+        "label": "Have been in SLC since its first year",
+        "group": "history",
+        "sensitive": false,
+        "optional": true
+      },
+      {
+        "id": "slcian-inaugural-service",
+        "order": 24,
+        "sourceText": "ATTENDED SLC INNAUGURAL SERVICE",
+        "label": "Attended SLC's inaugural service",
+        "group": "history",
+        "sensitive": false,
+        "optional": true
+      },
+      {
+        "id": "slcian-pop-birthday",
+        "order": 25,
+        "sourceText": "KNOWS POP’S BIRTHDAY",
+        "label": "Know POP's birthday",
+        "group": "history",
+        "sensitive": false,
+        "optional": true
+      },
+      {
+        "id": "slcian-pfo-favourite-name",
+        "order": 26,
+        "sourceText": "KNOWS PFO’S FAVOURITE NAME FOR POP",
+        "label": "Know PFO's favourite name for POP",
+        "group": "history",
+        "sensitive": false,
+        "optional": true
+      },
+      {
+        "id": "slcian-joined-single-married",
+        "order": 27,
+        "sourceText": "JOINED SINGLE, NOW MARRIED",
+        "label": "Joined SLC single and am now married",
+        "group": "fun",
+        "sensitive": true,
+        "optional": true
+      },
+      {
+        "id": "slcian-referral",
+        "order": 28,
+        "sourceText": "GOTTEN A JOB OR BUSINESS DEAL THROUGH AN SLC REFERAL",
+        "label": "Got a job or business deal through an SLC referral",
+        "group": "growth",
+        "sensitive": true,
+        "optional": true
+      }
+    ],
+    "ratings": [
+      {
+        "min": 0,
+        "max": 9,
+        "label": "The Story Continues",
+        "source": "proposed"
+      },
+      {
+        "min": 10,
+        "max": 14,
+        "label": "Correct Guy",
+        "source": "Flyer milestone 10/28; proposed range"
+      },
+      {
+        "min": 15,
+        "max": 22,
+        "label": "Sharp Somebori",
+        "source": "Flyer milestone 15/28; proposed range"
+      },
+      {
+        "min": 23,
+        "max": 27,
+        "label": "OG",
+        "source": "Flyer milestone 23/28; proposed range"
+      },
+      {
+        "min": 28,
+        "max": 28,
+        "label": "I Dey Fear You",
+        "source": "Flyer milestone 28/28"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "anniversary-year-count",
+      "category": "trivia",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "factId": "anniversary-count",
+      "prompt": "How many years did SLC Global celebrate in 2026?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Six years"
+        },
+        {
+          "id": "o2",
+          "label": "Seven years"
+        },
+        {
+          "id": "o3",
+          "label": "Eight years"
+        },
+        {
+          "id": "o4",
+          "label": "Nine years"
+        }
+      ],
+      "correctOptionId": "o2",
+      "maxScore": 1,
+      "status": "confirmed",
+      "approved": false,
+      "sourceIds": [
+        "global-seventh-anniversary"
+      ],
+      "sourceNote": "2026 seventh anniversary checklist flyer, user confirms activity occurred.",
+      "showBeforeBonus": true
+    },
+    {
+      "id": "anniversary-theme",
+      "category": "trivia",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "factId": "anniversary-theme",
+      "prompt": "What was the theme of SLC Global's seventh anniversary?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "A Thousand Times More"
+        },
+        {
+          "id": "o2",
+          "label": "Kingdom"
+        },
+        {
+          "id": "o3",
+          "label": "Faith for Kingdom Exploits"
+        },
+        {
+          "id": "o4",
+          "label": "Finishing Strong"
+        }
+      ],
+      "correctOptionId": "o1",
+      "maxScore": 1,
+      "status": "confirmed",
+      "approved": false,
+      "sourceIds": [
+        "global-seventh-anniversary"
+      ],
+      "sourceNote": "2026 seventh anniversary checklist flyer, user confirms activity occurred.",
+      "showBeforeBonus": true
+    },
+    {
+      "id": "anniversary-month",
+      "category": "trivia",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "factId": "anniversary-date",
+      "prompt": "In which month did SLC Global celebrate its seventh anniversary?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "February"
+        },
+        {
+          "id": "o2",
+          "label": "March"
+        },
+        {
+          "id": "o3",
+          "label": "April"
+        },
+        {
+          "id": "o4",
+          "label": "May"
+        }
+      ],
+      "correctOptionId": "o2",
+      "maxScore": 1,
+      "status": "confirmed",
+      "approved": false,
+      "sourceIds": [
+        "global-seventh-anniversary"
+      ],
+      "sourceNote": "2026 seventh anniversary checklist flyer, user confirms activity occurred.",
+      "showBeforeBonus": true
+    },
+    {
+      "id": "anniversary-checklist-max",
+      "category": "trivia",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "factId": "checklist-max",
+      "prompt": "What was the highest rating on the original SLC Checklist?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "OG"
+        },
+        {
+          "id": "o2",
+          "label": "Sharp Somebori"
+        },
+        {
+          "id": "o3",
+          "label": "I Dey Fear You"
+        },
+        {
+          "id": "o4",
+          "label": "Correct Guy"
+        }
+      ],
+      "correctOptionId": "o3",
+      "maxScore": 1,
+      "status": "confirmed",
+      "approved": false,
+      "sourceIds": [
+        "global-seventh-anniversary"
+      ],
+      "sourceNote": "2026 seventh anniversary checklist flyer, user confirms activity occurred.",
+      "showBeforeBonus": true
+    },
+    {
+      "id": "anniversary-checklist-total",
+      "category": "trivia",
+      "format": "single_choice",
+      "difficulty": "hard",
+      "factId": "checklist-total",
+      "prompt": "How many items were on the seventh anniversary SLC Checklist?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "20"
+        },
+        {
+          "id": "o2",
+          "label": "25"
+        },
+        {
+          "id": "o3",
+          "label": "28"
+        },
+        {
+          "id": "o4",
+          "label": "30"
+        }
+      ],
+      "correctOptionId": "o3",
+      "maxScore": 1,
+      "status": "confirmed",
+      "approved": false,
+      "sourceIds": [
+        "global-seventh-anniversary"
+      ],
+      "sourceNote": "2026 seventh anniversary checklist flyer, user confirms activity occurred.",
+      "showBeforeBonus": true
+    },
+    {
+      "id": "anniversary-checklist-og",
+      "category": "trivia",
+      "format": "single_choice",
+      "difficulty": "hard",
+      "factId": "checklist-og",
+      "prompt": "What rating did ticking 23 items earn on the original SLC Checklist?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Correct Guy"
+        },
+        {
+          "id": "o2",
+          "label": "Sharp Somebori"
+        },
+        {
+          "id": "o3",
+          "label": "OG"
+        },
+        {
+          "id": "o4",
+          "label": "I Dey Fear You"
+        }
+      ],
+      "correctOptionId": "o3",
+      "maxScore": 1,
+      "status": "confirmed",
+      "approved": false,
+      "sourceIds": [
+        "global-seventh-anniversary"
+      ],
+      "sourceNote": "2026 seventh anniversary checklist flyer, user confirms activity occurred.",
+      "showBeforeBonus": true
+    }
+  ],
+  "copyCorrections": {
+    "attendanceMode": {
+      "prompt": "How did you usually attend SLC Sunday services in 2026?",
+      "options": [
+        {
+          "id": "physical",
+          "label": "Mostly in person"
+        },
+        {
+          "id": "online",
+          "label": "Mostly online"
+        },
+        {
+          "id": "both",
+          "label": "A fairly even mix of in-person and online services"
+        },
+        {
+          "id": "none",
+          "label": "I did not attend Sunday services this year"
+        }
+      ],
+      "scored": false,
+      "migrationNote": "Do not auto-map legacy occasional attendance to a mode; ask again."
+    },
+    "sundayFrequency": {
+      "prompt": "How often did you attend SLC Sunday services in 2026?",
+      "options": [
+        {
+          "id": "every",
+          "label": "Every Sunday",
+          "rawScore": 10
+        },
+        {
+          "id": "most",
+          "label": "Most Sundays",
+          "description": "75% or more, but not all",
+          "rawScore": 8
+        },
+        {
+          "id": "some",
+          "label": "Some Sundays",
+          "description": "25% to less than 75%",
+          "rawScore": 5
+        },
+        {
+          "id": "few",
+          "label": "A few Sundays",
+          "description": "At least once, but less than 25%",
+          "rawScore": 2
+        },
+        {
+          "id": "none",
+          "label": "None",
+          "rawScore": 0
+        }
+      ],
+      "helper": "Think about the Sundays since you began participating in SLC this year. Count in-person and live online attendance equally."
+    },
+    "themeCorrections": {
+      "January": {
+        "label": null,
+        "candidate": "Focus",
+        "status": "provisional",
+        "approved": false,
+        "scoreEligible": false
+      },
+      "February": {
+        "label": "Sent by the King / On Assignment for the King",
+        "status": "provisional",
+        "approved": false,
+        "scoreEligible": false
+      },
+      "July": {
+        "label": "Refocus",
+        "status": "confirmed",
+        "approved": false
+      },
+      "December": {
+        "label": "Finishing Strong",
+        "scoreEligible": false
+      }
+    }
+  }
+}
