@@ -1,0 +1,957 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "2026-draft-001",
+  "note": "Draft bank. All items require editorial approval. Provisional or pending items cannot be published. The distractors are proposed choices, not church facts. Programme attendance questions are generated from approved event records. Explicit skip handled by UI separately.",
+  "questions": [
+    {
+      "id": "month-recall-01",
+      "category": "themes",
+      "format": "single_choice",
+      "prompt": "Which month had the theme \"Theme Focus\"?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "January"
+        },
+        {
+          "id": "o2",
+          "label": "April"
+        },
+        {
+          "id": "o3",
+          "label": "June"
+        },
+        {
+          "id": "o4",
+          "label": "September"
+        }
+      ],
+      "correctOptionId": "o1",
+      "maxScore": 1,
+      "status": "provisional",
+      "approved": false,
+      "eligibility": {
+        "sourceIds": [
+          "theme-01"
+        ],
+        "month": 1
+      },
+      "sourceNote": "User wording needs clarification."
+    },
+    {
+      "id": "month-recall-02",
+      "category": "themes",
+      "format": "single_choice",
+      "prompt": "Which month had the theme \"Sent by the King / On Assignment for the King\"?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "May"
+        },
+        {
+          "id": "o2",
+          "label": "February"
+        },
+        {
+          "id": "o3",
+          "label": "July"
+        },
+        {
+          "id": "o4",
+          "label": "October"
+        }
+      ],
+      "correctOptionId": "o2",
+      "maxScore": 1,
+      "status": "provisional",
+      "approved": false,
+      "eligibility": {
+        "sourceIds": [
+          "theme-02"
+        ],
+        "month": 2
+      },
+      "sourceNote": "Confirm whether these are interchangeable or combined."
+    },
+    {
+      "id": "month-recall-03",
+      "category": "themes",
+      "format": "single_choice",
+      "prompt": "Which month had the theme \"Walking in Kingdom Wealth\"?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "June"
+        },
+        {
+          "id": "o2",
+          "label": "August"
+        },
+        {
+          "id": "o3",
+          "label": "March"
+        },
+        {
+          "id": "o4",
+          "label": "November"
+        }
+      ],
+      "correctOptionId": "o3",
+      "maxScore": 1,
+      "status": "confirmed",
+      "approved": false,
+      "eligibility": {
+        "sourceIds": [
+          "theme-03"
+        ],
+        "month": 3
+      },
+      "sourceNote": "User supplied."
+    },
+    {
+      "id": "month-recall-04",
+      "category": "themes",
+      "format": "single_choice",
+      "prompt": "Which month had the theme \"Understanding Kingdom Culture\"?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "July"
+        },
+        {
+          "id": "o2",
+          "label": "September"
+        },
+        {
+          "id": "o3",
+          "label": "January"
+        },
+        {
+          "id": "o4",
+          "label": "April"
+        }
+      ],
+      "correctOptionId": "o4",
+      "maxScore": 1,
+      "status": "confirmed",
+      "approved": false,
+      "eligibility": {
+        "sourceIds": [
+          "theme-04"
+        ],
+        "month": 4
+      },
+      "sourceNote": "User supplied."
+    },
+    {
+      "id": "month-recall-05",
+      "category": "themes",
+      "format": "single_choice",
+      "prompt": "Which month had the theme \"Faith for Kingdom Exploits\"?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "May"
+        },
+        {
+          "id": "o2",
+          "label": "August"
+        },
+        {
+          "id": "o3",
+          "label": "October"
+        },
+        {
+          "id": "o4",
+          "label": "February"
+        }
+      ],
+      "correctOptionId": "o1",
+      "maxScore": 1,
+      "status": "confirmed",
+      "approved": false,
+      "eligibility": {
+        "sourceIds": [
+          "theme-05"
+        ],
+        "month": 5
+      },
+      "sourceNote": "User supplied."
+    },
+    {
+      "id": "month-recall-06",
+      "category": "themes",
+      "format": "single_choice",
+      "prompt": "Which month had the theme \"Prayer Power\"?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "September"
+        },
+        {
+          "id": "o2",
+          "label": "June"
+        },
+        {
+          "id": "o3",
+          "label": "November"
+        },
+        {
+          "id": "o4",
+          "label": "March"
+        }
+      ],
+      "correctOptionId": "o2",
+      "maxScore": 1,
+      "status": "confirmed",
+      "approved": false,
+      "eligibility": {
+        "sourceIds": [
+          "theme-06"
+        ],
+        "month": 6
+      },
+      "sourceNote": "User supplied."
+    },
+    {
+      "id": "month-recall-07",
+      "category": "themes",
+      "format": "single_choice",
+      "prompt": "Which month had the theme \"Refocus\"?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "October"
+        },
+        {
+          "id": "o2",
+          "label": "January"
+        },
+        {
+          "id": "o3",
+          "label": "July"
+        },
+        {
+          "id": "o4",
+          "label": "April"
+        }
+      ],
+      "correctOptionId": "o3",
+      "maxScore": 1,
+      "status": "confirmed",
+      "approved": false,
+      "eligibility": {
+        "sourceIds": [
+          "theme-07"
+        ],
+        "month": 7
+      },
+      "sourceNote": "User supplied."
+    },
+    {
+      "id": "month-recall-08",
+      "category": "themes",
+      "format": "single_choice",
+      "prompt": "Which month had the theme \"Understanding Healing and Health\"?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "November"
+        },
+        {
+          "id": "o2",
+          "label": "February"
+        },
+        {
+          "id": "o3",
+          "label": "May"
+        },
+        {
+          "id": "o4",
+          "label": "August"
+        }
+      ],
+      "correctOptionId": "o4",
+      "maxScore": 1,
+      "status": "confirmed",
+      "approved": false,
+      "eligibility": {
+        "sourceIds": [
+          "theme-08"
+        ],
+        "month": 8
+      },
+      "sourceNote": "User supplied."
+    },
+    {
+      "id": "month-recall-09",
+      "category": "themes",
+      "format": "single_choice",
+      "prompt": "Which month had the theme \"Building Kingdom Marriages\"?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "September"
+        },
+        {
+          "id": "o2",
+          "label": "January"
+        },
+        {
+          "id": "o3",
+          "label": "March"
+        },
+        {
+          "id": "o4",
+          "label": "June"
+        }
+      ],
+      "correctOptionId": "o1",
+      "maxScore": 1,
+      "status": "confirmed",
+      "approved": false,
+      "eligibility": {
+        "sourceIds": [
+          "theme-09"
+        ],
+        "month": 9
+      },
+      "sourceNote": "User supplied; spelling normalised."
+    },
+    {
+      "id": "month-recall-10",
+      "category": "themes",
+      "format": "single_choice",
+      "prompt": "Which month had the theme \"Inheritances and Privileges\"?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "February"
+        },
+        {
+          "id": "o2",
+          "label": "October"
+        },
+        {
+          "id": "o3",
+          "label": "April"
+        },
+        {
+          "id": "o4",
+          "label": "July"
+        }
+      ],
+      "correctOptionId": "o2",
+      "maxScore": 1,
+      "status": "confirmed",
+      "approved": false,
+      "eligibility": {
+        "sourceIds": [
+          "theme-10"
+        ],
+        "month": 10
+      },
+      "sourceNote": "User supplied."
+    },
+    {
+      "id": "month-recall-11",
+      "category": "themes",
+      "format": "single_choice",
+      "prompt": "Which month had the theme \"The Holy Spirit\"?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "March"
+        },
+        {
+          "id": "o2",
+          "label": "May"
+        },
+        {
+          "id": "o3",
+          "label": "November"
+        },
+        {
+          "id": "o4",
+          "label": "August"
+        }
+      ],
+      "correctOptionId": "o3",
+      "maxScore": 1,
+      "status": "confirmed",
+      "approved": false,
+      "eligibility": {
+        "sourceIds": [
+          "theme-11"
+        ],
+        "month": 11
+      },
+      "sourceNote": "User supplied; capitalisation and spacing normalised."
+    },
+    {
+      "id": "dna-church-name",
+      "category": "identity",
+      "format": "single_choice",
+      "prompt": "What does SLC stand for?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Supernatural Life Church"
+        },
+        {
+          "id": "o2",
+          "label": "Supernatural Light Church"
+        },
+        {
+          "id": "o3",
+          "label": "Spirit Life Centre"
+        },
+        {
+          "id": "o4",
+          "label": "Spirit Led Church"
+        }
+      ],
+      "correctOptionId": "o1",
+      "maxScore": 1,
+      "status": "confirmed",
+      "approved": false,
+      "eligibility": {
+        "sourceIds": [],
+        "month": null
+      },
+      "sourceNote": "Church name used throughout supplied context."
+    },
+    {
+      "id": "dna-annual-theme",
+      "category": "identity",
+      "format": "single_choice",
+      "prompt": "What was our annual theme for 2026?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Refocus"
+        },
+        {
+          "id": "o2",
+          "label": "Kingdom"
+        },
+        {
+          "id": "o3",
+          "label": "Finishing Strong"
+        },
+        {
+          "id": "o4",
+          "label": "Prayer Power"
+        }
+      ],
+      "correctOptionId": "o2",
+      "maxScore": 1,
+      "status": "confirmed",
+      "approved": false,
+      "eligibility": {
+        "sourceIds": [
+          "annualTheme"
+        ],
+        "month": null
+      },
+      "sourceNote": "Annual theme supplied by user."
+    },
+    {
+      "id": "dna-mission",
+      "category": "identity",
+      "format": "fill_in",
+      "prompt": null,
+      "options": [],
+      "acceptedAnswers": [],
+      "maxScore": 1,
+      "status": "pending",
+      "approved": false,
+      "eligibility": {
+        "sourceIds": [
+          "mission"
+        ],
+        "month": null
+      },
+      "sourceNote": "Wait for exact official statement and approved missing phrase. Never invent."
+    },
+    {
+      "id": "dna-vision",
+      "category": "identity",
+      "format": "fill_in",
+      "prompt": null,
+      "options": [],
+      "acceptedAnswers": [],
+      "maxScore": 1,
+      "status": "pending",
+      "approved": false,
+      "eligibility": {
+        "sourceIds": [
+          "vision"
+        ],
+        "month": null
+      },
+      "sourceNote": "Wait for exact official statement and approved missing phrase. Never invent."
+    },
+    {
+      "id": "trivia-wots-name",
+      "category": "trivia",
+      "format": "single_choice",
+      "prompt": "What does WOTS stand for?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Wonders of the Spirit"
+        },
+        {
+          "id": "o2",
+          "label": "Wind of the Spirit"
+        },
+        {
+          "id": "o3",
+          "label": "Worship of the Saints"
+        },
+        {
+          "id": "o4",
+          "label": "Word of the Spirit"
+        }
+      ],
+      "correctOptionId": "o2",
+      "maxScore": 1,
+      "status": "confirmed",
+      "approved": false,
+      "eligibility": {
+        "sourceIds": [
+          "wots"
+        ],
+        "month": 12
+      },
+      "sourceNote": "Official programme name from user."
+    },
+    {
+      "id": "trivia-wots-date",
+      "category": "trivia",
+      "format": "single_choice",
+      "prompt": "On which day in December did Wind of the Spirit happen?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "5 December"
+        },
+        {
+          "id": "o2",
+          "label": "11 December"
+        },
+        {
+          "id": "o3",
+          "label": "13 December"
+        },
+        {
+          "id": "o4",
+          "label": "15 December"
+        }
+      ],
+      "correctOptionId": "o2",
+      "maxScore": 1,
+      "status": "confirmed",
+      "approved": false,
+      "eligibility": {
+        "sourceIds": [
+          "wots"
+        ],
+        "month": 12
+      },
+      "sourceNote": "User explicitly corrected date to 11 December."
+    },
+    {
+      "id": "trivia-wots-theme",
+      "category": "trivia",
+      "format": "single_choice",
+      "prompt": "What was the theme of Wind of the Spirit 2026?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "The Sound of Revival"
+        },
+        {
+          "id": "o2",
+          "label": "Elshaddai: The God of All Possibilities"
+        },
+        {
+          "id": "o3",
+          "label": "Faith for Kingdom Exploits"
+        },
+        {
+          "id": "o4",
+          "label": "Finishing Strong"
+        }
+      ],
+      "correctOptionId": "o2",
+      "maxScore": 1,
+      "status": "provisional",
+      "approved": false,
+      "eligibility": {
+        "sourceIds": [
+          "wots",
+          "wots.theme"
+        ],
+        "month": 12
+      },
+      "sourceNote": "Theme from earlier WOTS context; verify against approved art before enabling."
+    },
+    {
+      "id": "trivia-trybe-month",
+      "category": "trivia",
+      "format": "single_choice",
+      "prompt": "Which month featured Trybe Sunday?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "May"
+        },
+        {
+          "id": "o2",
+          "label": "July"
+        },
+        {
+          "id": "o3",
+          "label": "August"
+        },
+        {
+          "id": "o4",
+          "label": "October"
+        }
+      ],
+      "correctOptionId": "o3",
+      "maxScore": 1,
+      "status": "confirmed",
+      "approved": false,
+      "eligibility": {
+        "sourceIds": [
+          "trybe-sunday"
+        ],
+        "month": 8
+      },
+      "sourceNote": "User confirmed last Sunday in August; verify official title spelling."
+    },
+    {
+      "id": "trivia-pastors-month",
+      "category": "trivia",
+      "format": "single_choice",
+      "prompt": "Which month featured Pastors Appreciation Sunday?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "February"
+        },
+        {
+          "id": "o2",
+          "label": "June"
+        },
+        {
+          "id": "o3",
+          "label": "October"
+        },
+        {
+          "id": "o4",
+          "label": "December"
+        }
+      ],
+      "correctOptionId": "o3",
+      "maxScore": 1,
+      "status": "confirmed",
+      "approved": false,
+      "eligibility": {
+        "sourceIds": [
+          "pastors-appreciation"
+        ],
+        "month": 10
+      },
+      "sourceNote": "User confirmed month."
+    },
+    {
+      "id": "trivia-thanksgiving-sequence",
+      "category": "trivia",
+      "format": "single_choice",
+      "prompt": "Which programme took place the Sunday after Wind of the Spirit?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Annual Thanksgiving"
+        },
+        {
+          "id": "o2",
+          "label": "Faith Conference"
+        },
+        {
+          "id": "o3",
+          "label": "Trybe Sunday"
+        },
+        {
+          "id": "o4",
+          "label": "Business Summit"
+        }
+      ],
+      "correctOptionId": "o1",
+      "maxScore": 1,
+      "status": "confirmed",
+      "approved": false,
+      "eligibility": {
+        "sourceIds": [
+          "wots",
+          "annual-thanksgiving"
+        ],
+        "month": 12
+      },
+      "sourceNote": "User confirmed sequence."
+    },
+    {
+      "id": "service-frequency",
+      "category": "regular",
+      "format": "single_choice",
+      "prompt": "How often did you join regular SLC services?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Almost every week / regularly",
+          "rawScore": 10
+        },
+        {
+          "id": "o2",
+          "label": "Most weeks",
+          "rawScore": 8
+        },
+        {
+          "id": "o3",
+          "label": "Sometimes",
+          "rawScore": 5
+        },
+        {
+          "id": "o4",
+          "label": "A few times",
+          "rawScore": 2
+        },
+        {
+          "id": "o5",
+          "label": "Not this year",
+          "rawScore": 0
+        }
+      ],
+      "correctOptionId": null,
+      "maxScore": 10,
+      "status": "provisional",
+      "approved": false,
+      "eligibility": {
+        "sourceIds": [],
+        "month": null
+      },
+      "sourceNote": "Proposed engagement prompt; approve rubric before launch."
+    },
+    {
+      "id": "prayer-frequency",
+      "category": "regular",
+      "format": "single_choice",
+      "prompt": "How often did you join Early Morning Prayers?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Almost every week / regularly",
+          "rawScore": 10
+        },
+        {
+          "id": "o2",
+          "label": "Most weeks",
+          "rawScore": 8
+        },
+        {
+          "id": "o3",
+          "label": "Sometimes",
+          "rawScore": 5
+        },
+        {
+          "id": "o4",
+          "label": "A few times",
+          "rawScore": 2
+        },
+        {
+          "id": "o5",
+          "label": "Not this year",
+          "rawScore": 0
+        }
+      ],
+      "correctOptionId": null,
+      "maxScore": 10,
+      "status": "provisional",
+      "approved": false,
+      "eligibility": {
+        "sourceIds": [],
+        "month": null
+      },
+      "sourceNote": "Proposed engagement prompt; approve rubric before launch."
+    },
+    {
+      "id": "message-replay",
+      "category": "regular",
+      "format": "single_choice",
+      "prompt": "How often did you revisit a message?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Often",
+          "rawScore": 10
+        },
+        {
+          "id": "o2",
+          "label": "Occasionally",
+          "rawScore": 5
+        },
+        {
+          "id": "o3",
+          "label": "Once",
+          "rawScore": 2
+        },
+        {
+          "id": "o4",
+          "label": "Not this year",
+          "rawScore": 0
+        }
+      ],
+      "correctOptionId": null,
+      "maxScore": 10,
+      "status": "provisional",
+      "approved": false,
+      "eligibility": {
+        "sourceIds": [],
+        "month": null
+      },
+      "sourceNote": "Proposed engagement prompt; approve rubric before launch."
+    },
+    {
+      "id": "shared-content",
+      "category": "community",
+      "format": "single_choice",
+      "prompt": "Did you share SLC content with someone?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Regularly",
+          "rawScore": 10
+        },
+        {
+          "id": "o2",
+          "label": "At least once",
+          "rawScore": 5
+        },
+        {
+          "id": "o3",
+          "label": "Not this year",
+          "rawScore": 0
+        }
+      ],
+      "correctOptionId": null,
+      "maxScore": 10,
+      "status": "provisional",
+      "approved": false,
+      "eligibility": {
+        "sourceIds": [],
+        "month": null
+      },
+      "sourceNote": "Proposed engagement prompt; approve rubric before launch."
+    },
+    {
+      "id": "invited",
+      "category": "community",
+      "format": "single_choice",
+      "prompt": "Did you invite someone to church?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Regularly",
+          "rawScore": 10
+        },
+        {
+          "id": "o2",
+          "label": "At least once",
+          "rawScore": 5
+        },
+        {
+          "id": "o3",
+          "label": "Not this year",
+          "rawScore": 0
+        }
+      ],
+      "correctOptionId": null,
+      "maxScore": 10,
+      "status": "provisional",
+      "approved": false,
+      "eligibility": {
+        "sourceIds": [],
+        "month": null
+      },
+      "sourceNote": "Proposed engagement prompt; approve rubric before launch."
+    },
+    {
+      "id": "cell",
+      "category": "community",
+      "format": "single_choice",
+      "prompt": "Did you take part in a cell group or community?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Regularly",
+          "rawScore": 10
+        },
+        {
+          "id": "o2",
+          "label": "At least once",
+          "rawScore": 5
+        },
+        {
+          "id": "o3",
+          "label": "Not this year",
+          "rawScore": 0
+        }
+      ],
+      "correctOptionId": null,
+      "maxScore": 10,
+      "status": "provisional",
+      "approved": false,
+      "eligibility": {
+        "sourceIds": [],
+        "month": null
+      },
+      "sourceNote": "Proposed engagement prompt; approve rubric before launch."
+    },
+    {
+      "id": "volunteered",
+      "category": "community",
+      "format": "single_choice",
+      "prompt": "Did you volunteer or help during a church activity?",
+      "options": [
+        {
+          "id": "o1",
+          "label": "Regularly",
+          "rawScore": 10
+        },
+        {
+          "id": "o2",
+          "label": "At least once",
+          "rawScore": 5
+        },
+        {
+          "id": "o3",
+          "label": "Not this year",
+          "rawScore": 0
+        }
+      ],
+      "correctOptionId": null,
+      "maxScore": 10,
+      "status": "provisional",
+      "approved": false,
+      "eligibility": {
+        "sourceIds": [],
+        "month": null
+      },
+      "sourceNote": "Proposed engagement prompt; approve rubric before launch."
+    }
+  ]
+}
