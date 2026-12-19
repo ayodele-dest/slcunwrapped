@@ -24,6 +24,15 @@ The root route is an internal status preview, not the public experience. With th
 
 Animation libraries are deliberately deferred until Milestone 2. The project will select one runtime only when a transition requires more than CSS, with scoped cleanup and reduced-motion support.
 
+## Journey preview
+
+- `/` is the public-safe route. It shows an editorial hold state while no content is approved.
+- `/?preview=1` enables the clearly labelled internal journey using structured draft content.
+- Progress is stored locally under `slc-unwrapped:2026:session` and is rejected when the schema or content version changes.
+- Restart requires confirmation and removes saved questionnaire progress from the device.
+
+Milestone 2 uses GSAP core plus `@gsap/react` only for scoped step entrances. CSS handles simple interaction states. Reduced-motion users receive the final state without the entrance transition.
+
 Codex-ready planning and development starter for an interactive global SLC year-in-review. This package contains agent guidance and content, not a runnable website yet.
 
 ## Start here

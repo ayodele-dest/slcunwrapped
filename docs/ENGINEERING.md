@@ -63,3 +63,8 @@ Run lint, typecheck, unit tests, production build, and mobile walkthrough. Add t
 
 ## Implemented foundation
 Milestone 1 uses Next.js App Router, React, TypeScript, Tailwind, Zod and Vitest. Domain logic lives under `src/features/unwrapped/domain` and has no dependency on React. Runtime content validation and public/preview filtering live under `src/features/unwrapped/data`. Public filtering requires confirmed and approved questions plus confirmed and approved source dependencies. Preview defaults remain proposals and are never presented as editorial approval.
+
+## Implemented journey
+Milestone 2 uses a client-side step model under `src/features/unwrapped/flow`. The route builds a serialisable journey configuration from filtered content. Profile changes rebuild conditional steps, while answer records remain keyed by stable IDs. Sessions are namespaced, version checked and stored locally with an in-memory fallback when storage is unavailable. The default route never exposes draft questions. Internal review uses `?preview=1` and is visibly labelled on every step.
+
+GSAP is isolated to the journey component and animates only transform and opacity during step entrances. It uses the React adapter for scoped cleanup. The animation is skipped when `prefers-reduced-motion` is enabled. No scroll-jacking or continuous decorative loop is used.
