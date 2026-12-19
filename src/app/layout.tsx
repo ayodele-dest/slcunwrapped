@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SLC Unwrapped 2026 | Preview",
+  title: "SLC Unwrapped 2026",
   description: "Unwrap your SLC story from 2026.",
 };
 
