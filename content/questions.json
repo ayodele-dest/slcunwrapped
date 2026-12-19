@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "2026-draft-001",
+  "contentVersion": "2026-draft-002",
   "note": "Draft bank. All items require editorial approval. Provisional or pending items cannot be published. The distractors are proposed choices, not church facts. Programme attendance questions are generated from approved event records. Explicit skip handled by UI separately.",
   "questions": [
     {
@@ -460,11 +460,13 @@
       "id": "dna-mission",
       "category": "identity",
       "format": "fill_in",
-      "prompt": null,
+      "prompt": "We lead men and women everywhere into a ______ with Jesus, teaching them to respond to God's unconditional love and to life he has made available in Christ.",
       "options": [],
-      "acceptedAnswers": [],
+      "acceptedAnswers": [
+        "personal relationship"
+      ],
       "maxScore": 1,
-      "status": "pending",
+      "status": "confirmed",
       "approved": false,
       "eligibility": {
         "sourceIds": [
@@ -472,17 +474,19 @@
         ],
         "month": null
       },
-      "sourceNote": "Wait for exact official statement and approved missing phrase. Never invent."
+      "sourceNote": "Source-verified against SLC Membership Manual (2023), page 10. Confirm current for 2026 before approval."
     },
     {
       "id": "dna-vision",
       "category": "identity",
       "format": "fill_in",
-      "prompt": null,
+      "prompt": "To raise a people who are touched by God's love, transformed by his word and empowered by his Spirit to ______.",
       "options": [],
-      "acceptedAnswers": [],
+      "acceptedAnswers": [
+        "influence the world for God"
+      ],
       "maxScore": 1,
-      "status": "pending",
+      "status": "confirmed",
       "approved": false,
       "eligibility": {
         "sourceIds": [
@@ -490,7 +494,43 @@
         ],
         "month": null
       },
-      "sourceNote": "Wait for exact official statement and approved missing phrase. Never invent."
+      "sourceNote": "Source-verified against SLC Membership Manual (2023), page 9. Confirm current for 2026 before approval."
+    },
+    {
+      "id": "dna-excellence-overlap",
+      "category": "identity",
+      "format": "single_choice",
+      "prompt": "Which of these appears under both SLC's core values and its culture?",
+      "options": [
+        { "id": "honour", "label": "Honour" },
+        { "id": "acceptance", "label": "Acceptance" },
+        { "id": "excellence", "label": "Excellence" },
+        { "id": "responsibility", "label": "Responsibility" }
+      ],
+      "correctOptionId": "excellence",
+      "maxScore": 1,
+      "status": "confirmed",
+      "approved": false,
+      "eligibility": { "sourceIds": ["identity-core-values", "identity-culture"], "month": null },
+      "sourceNote": "Source-verified against SLC Membership Manual (2023), pages 10-11."
+    },
+    {
+      "id": "dna-inaugural-year",
+      "category": "identity",
+      "format": "single_choice",
+      "prompt": "In what year did SLC hold its inaugural service?",
+      "options": [
+        { "id": "2017", "label": "2017" },
+        { "id": "2018", "label": "2018" },
+        { "id": "2019", "label": "2019" },
+        { "id": "2020", "label": "2020" }
+      ],
+      "correctOptionId": "2019",
+      "maxScore": 1,
+      "status": "confirmed",
+      "approved": false,
+      "eligibility": { "sourceIds": ["identity-inaugural-service"], "month": null },
+      "sourceNote": "Source-verified against SLC Membership Manual (2023), page 9."
     },
     {
       "id": "trivia-wots-name",

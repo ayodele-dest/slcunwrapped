@@ -28,10 +28,10 @@ Approval flag is editorial approval, distinct from factual confirmation; confirm
 
 ## Currently outstanding
 - Confirm exact January theme: Focus vs Theme Focus; February official wording or two accepted formulations.
-- Collect exact mission and vision statements and essential phrases; no invented wording.
+- Obtain editorial approval for the supplied mission, vision, core values and history wording before enabling it in public scoring.
 - Confirm final list of global programmes that actually held, dates, titles, audience and access.
 - Confirm Lagos Night of Wonders and first anniversary, Ibadan Night of Wonders, UK Night of Wonders; verify dates and whether anniversary is separate.
-- Confirm Abuja/HQ naming/inclusion. User named Lagos, Ibadan, UK and SLC Online Church explicitly.
+- Confirm whether any internal HQ alias should remain in source metadata. The selectable public-facing name is SLC Abuja.
 - Confirm whether targeted programmes were global or expression/audience specific.
 - Confirm guest ministers only after their appearances are verified; obtain approved programme flyers and photographs.
 - Church declarations are removed from critical path. Guest statements/sermon excerpts optional, no publication without exact approval.
@@ -46,3 +46,4 @@ Use content IDs for filenames, e.g. wots-2026-flyer.webp, wots-2026-photo-01.web
 | Date | Change |
 | --- | --- |
 | 2026-12-19 | Initial draft using user-provided annual/monthly themes, calendar candidates and corrections. Editorial approval not assumed. |
+| 2026-12-19 | Added supplied SLC DNA mission, vision, values and history as confirmed but not editorially approved records. Added SLC Abuja and Other / Visiting expression choices. |

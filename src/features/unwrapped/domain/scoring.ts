@@ -21,7 +21,7 @@ export function computeScore(items: readonly EligibleItem[], answers: ReadonlyMa
   const displayScore = score === null ? null : Math.min(100, Math.max(0, Math.round(score)));
   const monthCount = new Set(items.map((item) => item.calendarMonth).filter(Boolean)).size;
   const reasons: string[] = [];
-  if (profile.guest || profile.joinedMonth === null) reasons.push("known join period required");
+  if (profile.guest || profile.joinedYear === null || (profile.joinedYear === 2026 && profile.joinedMonth === null)) reasons.push("known join period required");
   if (monthCount < 2) reasons.push("at least two eligible calendar months required");
   if (categories.length < 3) reasons.push("at least three applicable categories required");
   if (items.length < 8) reasons.push("at least eight eligible scored items required");

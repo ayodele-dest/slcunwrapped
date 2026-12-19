@@ -1,0 +1,68 @@
+@media (min-width: 48rem) {
+  .campaign-stage {
+    height: 100dvh;
+    align-self: start;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .opening-copy h1 {
+    font-size: clamp(3rem, 12vw, 4.25rem);
+  }
+}
+
+@media (max-width: 25rem) {
+  .campaign-meta,
+  .progress-copy {
+    gap: 0.5rem;
+    font-size: 0.7rem;
+  }
+
+  .opening-copy h1 br {
+    display: none;
+  }
+
+  .opening-copy h1 {
+    font-size: 2.5rem;
+    line-height: 0.98;
+  }
+}
+
+@media (max-width: 47.99rem) and (max-height: 31.25rem) {
+  .campaign-stage {
+    height: 7.5rem;
+  }
+
+  .campaign-stage strong {
+    font-size: 4.5rem;
+  }
+
+  .story-column {
+    min-height: calc(100dvh - 7.5rem);
+  }
+
+  .journey-header {
+    margin-bottom: 1.5rem;
+  }
+}
+
+.recap-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.recap-details p {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+}
+
+.recap-details strong {
+  color: var(--blue);
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  line-height: 1;
+  overflow-wrap: anywhere;
+}

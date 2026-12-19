@@ -7,7 +7,7 @@ export default async function Home() {
   const mode="preview" as const;
   const {campaign,bank}=await loadContent();
   const sources=new Map<string,{status:string;approved:boolean}>();
-  for(const item of [...campaign.expressions,...campaign.themes,...campaign.events,...campaign.otherMilestones]) sources.set(item.id,item);
+  for(const item of [...campaign.expressions,...campaign.themes,...campaign.events,...campaign.otherMilestones,...campaign.identityFacts]) sources.set(item.id,item);
   sources.set("annualTheme",campaign.annualTheme); sources.set("mission",campaign.mission); sources.set("vision",campaign.vision);
   const config:JourneyConfig={
     mode,

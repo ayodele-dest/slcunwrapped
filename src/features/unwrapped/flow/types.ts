@@ -13,7 +13,8 @@ export interface JourneyConfig {
 export interface JourneyProfile {
   nickname: string;
   expressionIds: string[];
-  joined: "before-2026" | `2026-${number}` | "guest" | "unknown";
+  joinedYear: number | "guest" | "unknown";
+  joinedMonth: number | null;
   participationMode: "physical" | "online" | "both" | "visitor" | "";
   serviceTeam: "yes" | "part" | "no" | "unknown";
 }
@@ -28,4 +29,4 @@ export interface JourneyState {
   completed: boolean;
   updatedAt: string;
 }
-export interface JourneyStep { id: string; kind: "landing" | "onboarding" | "programmes" | "questions" | "reflection" | "complete" | "empty"; category?: Question["category"] }
+export interface JourneyStep { id: string; kind: "landing" | "onboarding" | "intermission" | "programmes" | "questions" | "reflection" | "complete" | "empty"; category?: Question["category"]; questionId?: string }

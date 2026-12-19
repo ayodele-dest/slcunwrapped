@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import "./responsive-fixes.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SLC Unwrapped 2026 | Internal Preview",
-  description: "Internal development preview for SLC Unwrapped 2026.",
+  title: "SLC Unwrapped 2026 | Preview",
+  description: "Unwrap your SLC story from 2026.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {

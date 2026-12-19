@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "2026-draft-001",
+  "contentVersion": "2026-draft-002",
   "year": 2026,
   "workingTitle": "SLC Unwrapped 2026",
   "churchName": "Supernatural Life Church",
@@ -20,16 +20,22 @@
     "sourceNote": "Earlier calendar discussion; confirm exact wording."
   },
   "mission": {
-    "text": null,
-    "status": "pending",
+    "text": "We lead men and women everywhere into a personal relationship with Jesus, teaching them to respond to God's unconditional love and to life he has made available in Christ.",
+    "status": "confirmed",
     "approved": false,
-    "acceptedPhrases": []
+    "acceptedPhrases": [
+      "personal relationship"
+    ],
+    "sourceNote": "Source-verified against SLC Membership Manual (2023), page 10. Confirm current for 2026 before editorial approval."
   },
   "vision": {
-    "text": null,
-    "status": "pending",
+    "text": "To raise a people who are touched by God's love, transformed by his word and empowered by his Spirit to influence the world for God.",
+    "status": "confirmed",
     "approved": false,
-    "acceptedPhrases": []
+    "acceptedPhrases": [
+      "influence the world for God"
+    ],
+    "sourceNote": "Source-verified against SLC Membership Manual (2023), page 9. Confirm current for 2026 before editorial approval."
   },
   "expressions": [
     {
@@ -66,11 +72,69 @@
     },
     {
       "id": "abuja-hq",
-      "label": "SLC Abuja / HQ",
+      "label": "SLC Abuja",
       "kind": "physical",
-      "status": "provisional",
+      "status": "confirmed",
       "approved": false,
-      "sourceNote": "Earlier context suggests Abuja/HQ; confirm exact inclusion and naming."
+      "sourceNote": "User explicitly requested SLC Abuja as a selectable expression on 19 December 2026."
+    },
+    {
+      "id": "other-visiting",
+      "label": "Other / Visiting",
+      "kind": "other",
+      "status": "confirmed",
+      "approved": false,
+      "sourceNote": "User explicitly requested a non-listed or visiting option on 19 December 2026."
+    }
+  ],
+  "identityFacts": [
+    {
+      "id": "identity-core-values",
+      "label": "Core values",
+      "values": ["Leadership Development", "Excellence", "Acceptance", "Purity"],
+      "status": "confirmed",
+      "approved": false,
+      "sourceNote": "Source-verified against SLC Membership Manual (2023), pages 10-11. Confirm current for 2026 before approval."
+    },
+    {
+      "id": "identity-culture",
+      "label": "Church culture",
+      "values": ["Honour", "Intentionality", "Responsibility", "Excellence"],
+      "status": "confirmed",
+      "approved": false,
+      "sourceNote": "Source-verified against SLC Membership Manual (2023), pages 10-11."
+    },
+    {
+      "id": "identity-inaugural-service",
+      "label": "Inaugural service",
+      "date": "2019-03-10",
+      "status": "confirmed",
+      "approved": false,
+      "sourceNote": "Source-verified against SLC Membership Manual (2023), page 9."
+    },
+    {
+      "id": "identity-first-conference",
+      "label": "First Supernatural Life Conference",
+      "year": 2017,
+      "status": "confirmed",
+      "approved": false,
+      "sourceNote": "Source-verified against SLC Membership Manual (2023), page 9."
+    },
+    {
+      "id": "identity-pioneering-team",
+      "label": "Pioneering team began",
+      "date": "2019-01",
+      "status": "confirmed",
+      "approved": false,
+      "sourceNote": "Source-verified against SLC Membership Manual (2023), page 9."
+    },
+    {
+      "id": "identity-responsibility-maxim",
+      "label": "Responsibility culture maxim",
+      "text": "If you see it, you own it.",
+      "status": "confirmed",
+      "approved": false,
+      "sourceNote": "Source-verified against SLC Membership Manual (2023), page 10."
     }
   ],
   "themes": [

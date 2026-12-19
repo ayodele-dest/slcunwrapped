@@ -37,9 +37,10 @@ expr_ids=unique(C["expressions"],"expressions")
 event_ids=unique(C["events"],"events")
 theme_ids=unique(C["themes"],"themes")
 milestone_ids=unique(C["otherMilestones"],"milestones")
+identity_ids=unique(C.get("identityFacts",[]),"identity facts")
 question_ids=unique(Q["questions"],"questions")
 refs={"annualTheme":C["annualTheme"],"tagline":C["tagline"],"mission":C["mission"],"vision":C["vision"]}
-for records in (C["expressions"], C["events"], C["themes"], C["otherMilestones"]):
+for records in (C["expressions"], C["events"], C["themes"], C["otherMilestones"], C.get("identityFacts",[])):
     for r in records:
         valid_record(r,r["id"])
         check(r["id"] not in refs, f"Duplicate source ID: {r['id']}")

@@ -5,7 +5,7 @@
 - Annual theme: Kingdom.
 - December official theme: Finishing Strong; focus was WOTS and Thanksgiving, so do not score it as a monthly theme.
 - Include mission and vision completion challenges only once official wording is supplied.
-- Scope is all SLC, not specifically Lagos. User named Lagos, Ibadan, UK and SLC Online Church.
+- Scope is all SLC, not specifically Lagos. Selectable expressions include Lagos, Ibadan, UK, SLC Abuja, SLC Online Church and Other / Visiting.
 - Trybe Sunday happened last Sunday of August (30 Aug 2026).
 - Pastors Appreciation Sunday occurred in October; exact day pending.
 - Wind of the Spirit occurred 11 December, not 5 December.
@@ -31,10 +31,10 @@
 | --- | --- | --- |
 | D01 | Official campaign name and public URL? | Working name; no fabricated URL on cards |
 | D02 | Approved visual identity and brand assets? | Clearly labelled internal preview |
-| D03 | Is Abuja/HQ a distinct selectable expression, and exact naming? | Provisional, other option available |
+| D03 | Is Abuja/HQ a distinct selectable expression, and exact naming? | Resolved for the experience as SLC Abuja; retain approval=false until editorial review |
 | D04 | January and February exact themes? | Unscored/hidden for production until clarified |
 | D05 | Final programme list, audience and dates? | Confirmed/approved registry only |
-| D06 | Exact mission, vision and acceptable variants? | Hide incomplete questions |
+| D06 | Exact mission, vision and acceptable variants? | Supplied manual wording integrated as confirmed; keep approval=false until editorial review |
 | D07 | Final cut-off and launch date? | Draft cut-off 19 Dec |
 | D08 | Approved scoring/rank labels and minimum evidence? | Implement as configurable proposals |
 | D09 | Data collection/analytics, consent and retention? | No server-side answers; analytics off |
