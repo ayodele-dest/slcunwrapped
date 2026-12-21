@@ -13,6 +13,8 @@ export default async function Home() {
     mode,
     title:campaign.workingTitle,
     contentVersion:campaign.contentVersion,
+    cutoffDate:campaign.draftCutoffDate,
+    weights:campaign.scoring.weights,
     expressions:campaign.expressions.filter((item)=>mode==="preview"?item.status==="confirmed":isPublishable(item)).map((item)=>({id:item.id,label:String(item.label)})),
     events:campaign.events.filter((item)=>item.status==="confirmed"&&(mode==="preview"||item.approved)&&item.scope==="global"&&item.audience==="general"&&item.scoreEligible).map((item)=>({id:item.id,label:String(item.label),month:typeof item.actualMonth==="number"?item.actualMonth:null})),
     questions:filterQuestions(bank.questions as Question[],sources,mode),

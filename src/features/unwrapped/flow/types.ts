@@ -1,4 +1,4 @@
-import type { Answer, Question } from "../domain";
+import type { Answer, Question, Weights } from "../domain";
 
 export interface JourneyExpression { id: string; label: string }
 export interface JourneyEvent { id: string; label: string; month: number | null; artworkUrl?: string | null; artworkAlt?: string }
@@ -9,6 +9,8 @@ export interface JourneyConfig {
   mode: "public" | "preview";
   title: string;
   contentVersion: string;
+  cutoffDate: string;
+  weights: Weights;
   expressions: JourneyExpression[];
   events: JourneyEvent[];
   questions: Question[];

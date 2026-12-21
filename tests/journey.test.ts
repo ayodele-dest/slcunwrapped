@@ -1,11 +1,11 @@
 import { describe,expect,it } from "vitest";
-import { buildJourneyPersonality,buildJourneyRecap,buildJourneySteps,clearSession,createJourneyState,eventsForProfile,loadSession,questionsForProfile,saveSession,sessionKey,sessionKeyFor,slcianRating } from "@/features/unwrapped/flow";
+import { buildJourneyPersonality,buildJourneyRecap,buildJourneyResult,buildJourneySteps,clearSession,createJourneyState,eventsForProfile,loadSession,questionsForProfile,saveSession,sessionKey,sessionKeyFor,slcianRating } from "@/features/unwrapped/flow";
 import type { JourneyConfig,JourneyProfile } from "@/features/unwrapped/flow";
 import { question } from "./fixtures";
 
 const profile:JourneyProfile={nickname:"",expressionIds:[],joinedYear:2019,joinedMonth:null,participationMode:"online",serviceTeam:"no"};
 const mockItems=Array.from({length:28},(_,index)=>({id:`legacy-${index+1}`,order:index+1,label:`Legacy ${index+1}`,group:"services" as const,sensitive:false}));
-const config:JourneyConfig={mode:"preview",title:"[Mock preview]",contentVersion:"test-1",expressions:[],events:[{id:"event",label:"[Mock event]",month:3}],questions:[question("theme","themes",3),question("community","community",8)],slcian:{title:"SLCian",items:mockItems,ratings:[{min:0,max:9,label:"The Story Continues"},{min:10,max:14,label:"Correct Guy"},{min:15,max:22,label:"Sharp Somebori"},{min:23,max:27,label:"OG"},{min:28,max:28,label:"I Dey Fear You"}]}};
+const config:JourneyConfig={mode:"preview",title:"[Mock preview]",contentVersion:"test-1",cutoffDate:"2026-12-19",weights:{programmes:25,regular:20,themes:20,identity:15,trivia:10,community:10},expressions:[],events:[{id:"event",label:"[Mock event]",month:3}],questions:[question("theme","themes",3),question("community","community",8)],slcian:{title:"SLCian",items:mockItems,ratings:[{min:0,max:9,label:"The Story Continues"},{min:10,max:14,label:"Correct Guy"},{min:15,max:22,label:"Sharp Somebori"},{min:23,max:27,label:"OG"},{min:28,max:28,label:"I Dey Fear You"}]}};
 class MemoryStorage { values=new Map<string,string>(); getItem(key:string){return this.values.get(key)??null} setItem(key:string,value:string){this.values.set(key,value)} removeItem(key:string){this.values.delete(key)} }
 
 describe("journey routing",()=>{
@@ -37,4 +37,10 @@ describe("journey personality",()=>{
   it("derives programme enthusiasm only from recorded programme answers",()=>{const state=createJourneyState("test-1");state.profile.joinedYear=2025;state.programmeAnswers={event:"physical",second:"online"};const withTwoEvents={...config,events:[...config.events,{id:"second",label:"Second",month:4}]};expect(buildJourneyPersonality(state,withTwoEvents).id).toBe("programmes")});
   it("uses New Chapter for a recent joiner without enough evidence",()=>{const state=createJourneyState("test-1");state.profile.joinedYear=2026;expect(buildJourneyPersonality(state,config).id).toBe("new")});
   it("uses a neutral fallback when answers do not support a type",()=>expect(buildJourneyPersonality(createJourneyState("test-1"),config).id).toBe("unfolding"));
+});
+
+describe("journey result",()=>{
+  it("scores live online and physical programme attendance equally",()=>{const physical=createJourneyState("test-1");physical.profile.joinedYear=2025;physical.programmeAnswers.event="physical";const online={...physical,programmeAnswers:{event:"online"}};expect(buildJourneyResult(physical,config).score.categories[0].ratio).toBe(buildJourneyResult(online,config).score.categories[0].ratio)});
+  it("does not include SLCian selections in the main score",()=>{const state=createJourneyState("test-1");state.profile.joinedYear=2025;state.programmeAnswers.event="physical";const before=buildJourneyResult(state,config).score.score;state.slcian.selectedIds=mockItems.map((item)=>item.id);expect(buildJourneyResult(state,config).score.score).toBe(before)});
+  it("keeps an unknown joining period unranked",()=>expect(buildJourneyResult(createJourneyState("test-1"),config).score.rankable).toBe(false));
 });

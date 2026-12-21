@@ -1,4 +1,4 @@
-import { derivePersonality, gradeItem, type PersonalitySignal, type Question } from "../domain";
+import { computeScore, deriveBadges, derivePersonality, getEligibleItems, gradeItem, type Answer, type PersonalitySignal, type Profile, type Question, type ScoreResult } from "../domain";
 import type { JourneyConfig, JourneyPersonality, JourneyProfile, JourneyState, JourneyStep } from "./types";
 
 const categoryOrder: Question["category"][] = ["themes", "identity", "trivia", "regular", "community"];
@@ -65,6 +65,44 @@ export function buildJourneyRecap(state: JourneyState) {
     oneWord: state.reflection.oneWord.trim() || null,
     rankingAvailable: state.profile.joinedYear !== "guest" && state.profile.joinedYear !== "unknown" && !(state.profile.joinedYear === 2026 && state.profile.joinedMonth === null),
   };
+}
+
+export interface JourneyResult {
+  score: ScoreResult;
+  badges: { id:string; label:string; description:string }[];
+  unrankedMessage: string | null;
+}
+
+const attendanceScores:Record<string,number>={physical:10,online:10,replay:7,highlights:3,missed:0,skip:0};
+const badgeCopy:Record<string,{label:string;description:string}>={
+  all_events:{label:"Programme Passport",description:"You joined every eligible programme live."},
+  theme_memory:{label:"Theme Keeper",description:"You remembered every eligible theme."},
+  fresh:{label:"New Chapter",description:"Your SLC story began in 2026."},
+  digital:{label:"Digital Disciple",description:"You stayed connected online."},
+  invite:{label:"The Inviter",description:"You brought someone into the story."},
+  builder:{label:"Kingdom Builder",description:"You served and helped make the moments happen."},
+};
+
+function scoreProfile(profile:JourneyProfile):Profile {
+  return {joinedYear:typeof profile.joinedYear==="number"?profile.joinedYear:null,joinedMonth:profile.joinedYear===2026?profile.joinedMonth:null,guest:profile.joinedYear==="guest",scoreMode:"score",expressions:profile.expressionIds,participationMode:profile.participationMode==="none"?undefined:profile.participationMode||undefined};
+}
+
+export function buildJourneyResult(state:JourneyState,config:JourneyConfig):JourneyResult {
+  const profile=scoreProfile(state.profile);
+  const eventQuestions:Question[]=config.events.map((event)=>({id:`programme-${event.id}`,category:"programmes",format:"single_choice",prompt:event.label,options:Object.entries(attendanceScores).map(([id,rawScore])=>({id,label:id,rawScore})),maxScore:10,status:"confirmed",approved:true,eligibility:{sourceIds:[event.id],month:event.month}}));
+  const eligibility=getEligibleItems(profile,[...config.questions,...eventQuestions],config.cutoffDate);
+  const answers=new Map<string,Answer>(Object.entries(state.answers));
+  for(const event of config.events){const value=state.programmeAnswers[event.id];if(value)answers.set(`programme-${event.id}`,{questionId:`programme-${event.id}`,state:value==="skip"?"skipped":"answered",selectedOptionId:value,firstAttemptOptionId:value});}
+  const score=computeScore(eligibility.items,answers,config.weights,profile);
+  const eligibleEvents=eligibility.items.filter((item)=>item.question.category==="programmes").map((item)=>item.question.id.replace(/^programme-/,""));
+  const liveEvents=eligibleEvents.filter((id)=>["physical","online"].includes(state.programmeAnswers[id]));
+  const experiencedEvents=eligibleEvents.filter((id)=>!["missed","skip",undefined].includes(state.programmeAnswers[id]));
+  const themes=eligibility.items.filter((item)=>item.question.category==="themes");
+  const correctThemeCount=themes.filter((item)=>gradeItem(item.question,answers.get(item.question.id)).rawEarned===item.question.maxScore).length;
+  const regular=score.categories.find((item)=>item.category==="regular");
+  const badgeIds=deriveBadges({liveEventIds:liveEvents,experiencedEventIds:experiencedEvents,eligibleEventIds:eligibleEvents,correctThemeCount,eligibleThemeCount:themes.length,joinedIn2026:state.profile.joinedYear===2026,primarilyOnline:state.profile.participationMode==="online",regularServiceScore:regular?regular.ratio*10:undefined});
+  const unrankedMessage=score.rankable?null:score.reasons.includes("known join period required")?"Your joining period was left open, so we have not assumed a full year or shown a score.":score.reasons.includes("all required prompts must be answered or skipped")?"Your recap is ready. Finish every eligible prompt to unlock a scored result.":"Your recap is ready. There is not enough eligible material for a fair score yet.";
+  return {score,badges:badgeIds.map((id)=>({id,...badgeCopy[id]})).filter((item)=>item.label),unrankedMessage};
 }
 
 const personalityCopy: Record<string, { label: string; copy: string }> = {
