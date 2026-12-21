@@ -1,5 +1,5 @@
 import { describe,expect,it } from "vitest";
-import { buildJourneyPersonality,buildJourneyRecap,buildJourneyResult,buildJourneySteps,buildShareCardSvg,clearSession,createJourneyState,eventsForProfile,loadSession,questionsForProfile,saveSession,sessionKey,sessionKeyFor,shareCardText,slcianRating } from "@/features/unwrapped/flow";
+import { buildJourneyPersonality,buildJourneyRecap,buildJourneyResult,buildJourneySteps,buildShareCardSvg,clearSession,createJourneyState,eventsForProfile,loadSession,questionsForProfile,reconcileStep,saveSession,sessionKey,sessionKeyFor,shareCardText,slcianRating } from "@/features/unwrapped/flow";
 import type { JourneyConfig,JourneyProfile } from "@/features/unwrapped/flow";
 import { question } from "./fixtures";
 
@@ -9,11 +9,12 @@ const config:JourneyConfig={mode:"preview",title:"[Mock preview]",contentVersion
 class MemoryStorage { values=new Map<string,string>(); getItem(key:string){return this.values.get(key)??null} setItem(key:string,value:string){this.values.set(key,value)} removeItem(key:string){this.values.delete(key)} }
 
 describe("journey routing",()=>{
-  it("builds the mixed story journey with programme memories later",()=>expect(buildJourneySteps(config,profile).map((step)=>step.id)).toEqual(["landing","onboarding-name","onboarding-expressions","onboarding-year","onboarding-mode","intermission-memory","question-theme","intermission-beyond","question-community","intermission-moments","programmes","reflection","complete","slcian-intro","slcian-services","slcian-community","slcian-fun","slcian-growth","slcian-history","slcian-result"]));
+  it("builds the mixed story journey without the removed programme attendance matrix",()=>expect(buildJourneySteps(config,profile).map((step)=>step.id)).toEqual(["landing","onboarding-name","onboarding-expressions","onboarding-year","onboarding-mode","intermission-memory","question-theme","intermission-beyond","question-community","reflection","complete","slcian-intro","slcian-services","slcian-community","slcian-fun","slcian-growth","slcian-history","slcian-result"]));
   it("shows a safe empty state when public content is unavailable",()=>expect(buildJourneySteps({...config,mode:"public",events:[],questions:[]},profile).map((step)=>step.id)).toEqual(["landing","empty"]));
   it("recomputes conditional content after a profile change",()=>{const july={...profile,joinedYear:2026,joinedMonth:7};expect(eventsForProfile(config.events,july)).toEqual([]);expect(questionsForProfile(config.questions,july).map((item)=>item.id)).toEqual(["community"])});
   it("asks for a month only when the joining year is 2026",()=>{expect(buildJourneySteps(config,{...profile,joinedYear:2026}).some((step)=>step.id==="onboarding-month")).toBe(true);expect(buildJourneySteps(config,{...profile,joinedYear:"unknown"}).some((step)=>step.id==="onboarding-month")).toBe(false)});
   it("does not infer a joining month from an unknown year",()=>expect(eventsForProfile(config.events,{...profile,joinedYear:"unknown",joinedMonth:null})).toEqual(config.events));
+  it("moves saved progress past the removed programme matrix",()=>expect(reconcileStep({...createJourneyState("test-1"),profile,stepId:"programmes"},config).stepId).toBe("reflection"));
 });
 
 describe("SLCian Challenge",()=>{
@@ -41,8 +42,7 @@ describe("journey personality",()=>{
 });
 
 describe("journey result",()=>{
-  it("scores live online and physical programme attendance equally",()=>{const physical=createJourneyState("test-1");physical.profile.joinedYear=2025;physical.programmeAnswers.event="physical";const online={...physical,programmeAnswers:{event:"online"}};expect(buildJourneyResult(physical,config).score.categories[0].ratio).toBe(buildJourneyResult(online,config).score.categories[0].ratio)});
-  it("scores watch-centre participation like other live attendance",()=>{const state=createJourneyState("test-1");state.profile.joinedYear=2025;state.programmeAnswers.event="watch-centre";expect(buildJourneyResult(state,config).score.categories[0].ratio).toBe(1)});
+  it("does not score archived programme-matrix answers after that screen is removed",()=>{const state=createJourneyState("test-1");state.profile.joinedYear=2025;state.programmeAnswers.event="physical";expect(buildJourneyResult(state,config).score.categories.some((item)=>item.category==="programmes")).toBe(false)});
   it("does not include SLCian selections in the main score",()=>{const state=createJourneyState("test-1");state.profile.joinedYear=2025;state.programmeAnswers.event="physical";const before=buildJourneyResult(state,config).score.score;state.slcian.selectedIds=mockItems.map((item)=>item.id);expect(buildJourneyResult(state,config).score.score).toBe(before)});
   it("keeps an unknown joining period unranked",()=>expect(buildJourneyResult(createJourneyState("test-1"),config).score.rankable).toBe(false));
 });

@@ -41,7 +41,6 @@ export function buildJourneySteps(config: JourneyConfig, profile: JourneyProfile
   steps.push(...questionSteps(interleaveQuestions(questions,["identity","trivia","themes"])));
   if(questions.some((question)=>["regular","community"].includes(question.category))) steps.push({id:"intermission-beyond",kind:"intermission"});
   steps.push(...questionSteps(interleaveQuestions(questions,["regular","community"])));
-  if(eventsForProfile(config.events,profile).length){steps.push({id:"intermission-moments",kind:"intermission"},{id:"programmes",kind:"programmes"});}
   steps.push({id:"reflection",kind:"reflection"},{id:"complete",kind:"complete"},{id:"slcian-intro",kind:"slcian-intro"});
   for(const group of ["services","community","fun","growth","history"] as const) steps.push({id:`slcian-${group}`,kind:"slcian-group",group});
   steps.push({id:"slcian-result",kind:"slcian-result"});
@@ -56,6 +55,10 @@ export function slcianRating(selectedIds: readonly string[], config: JourneyConf
 }
 export function reconcileStep(state: JourneyState, config: JourneyConfig): JourneyState {
   const steps = buildJourneySteps(config,state.profile);
+  if (["intermission-moments","programmes"].includes(state.stepId)) {
+    const reflection=steps.find((step)=>step.id==="reflection");
+    if(reflection)return {...state,stepId:reflection.id};
+  }
   return steps.some((step)=>step.id===state.stepId) ? state : {...state,stepId:steps[Math.min(1,steps.length-1)].id};
 }
 
@@ -77,7 +80,6 @@ export interface JourneyResult {
   unrankedMessage: string | null;
 }
 
-const attendanceScores:Record<string,number>={physical:10,online:10,"watch-centre":10,replay:7,highlights:3,missed:0,skip:0};
 const badgeCopy:Record<string,{label:string;description:string}>={
   all_events:{label:"Programme Passport",description:"You joined every eligible programme live."},
   theme_memory:{label:"Theme Keeper",description:"You remembered every eligible theme."},
@@ -93,12 +95,10 @@ function scoreProfile(profile:JourneyProfile):Profile {
 
 export function buildJourneyResult(state:JourneyState,config:JourneyConfig):JourneyResult {
   const profile=scoreProfile(state.profile);
-  const eventQuestions:Question[]=config.events.map((event)=>({id:`programme-${event.id}`,category:"programmes",format:"single_choice",prompt:event.label,options:Object.entries(attendanceScores).map(([id,rawScore])=>({id,label:id,rawScore})),maxScore:10,status:"confirmed",approved:true,eligibility:{sourceIds:[event.id],month:event.month}}));
-  const eligibility=getEligibleItems(profile,[...config.questions,...eventQuestions],config.cutoffDate);
+  const eligibility=getEligibleItems(profile,config.questions,config.cutoffDate);
   const answers=new Map<string,Answer>(Object.entries(state.answers));
-  for(const event of config.events){const value=state.programmeAnswers[event.id];if(value)answers.set(`programme-${event.id}`,{questionId:`programme-${event.id}`,state:value==="skip"?"skipped":"answered",selectedOptionId:value,firstAttemptOptionId:value});}
   const score=computeScore(eligibility.items,answers,config.weights,profile);
-  const eligibleEvents=eligibility.items.filter((item)=>item.question.category==="programmes").map((item)=>item.question.id.replace(/^programme-/,""));
+  const eligibleEvents=eventsForProfile(config.events,state.profile).map((event)=>event.id);
   const liveEvents=eligibleEvents.filter((id)=>["physical","online","watch-centre"].includes(state.programmeAnswers[id]));
   const experiencedEvents=eligibleEvents.filter((id)=>!["missed","skip",undefined].includes(state.programmeAnswers[id]));
   const themes=eligibility.items.filter((item)=>item.question.category==="themes");

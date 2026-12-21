@@ -4,12 +4,11 @@ import Image from "next/image";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import type { Answer, Question } from "../domain";
-import { buildJourneyPersonality, buildJourneyRecap, buildJourneyResult, buildJourneySteps, clearSession, createJourneyState, downloadShareCard, eventsForProfile, loadSession, questionsForProfile, reconcileStep, saveSession, sessionKeyFor, shareCardText, slcianRating } from ".";
+import { buildJourneyPersonality, buildJourneyRecap, buildJourneyResult, buildJourneySteps, clearSession, createJourneyState, downloadShareCard, loadSession, questionsForProfile, reconcileStep, saveSession, sessionKeyFor, shareCardText, slcianRating } from ".";
 import type { JourneyConfig, JourneyProfile, JourneyState, JourneyStep } from ".";
 
 const months=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const labels:Record<Question["category"],string>={programmes:"Programme memories",themes:"The themes",identity:"The SLC DNA Challenge",trivia:"Remember the moments",regular:"Beyond Sunday",community:"Life together"};
-const programmeOptions=[{id:"physical",label:"Attended in person"},{id:"online",label:"Joined live online"},{id:"watch-centre",label:"Joined at a watch centre"},{id:"replay",label:"Watched a replay"},{id:"highlights",label:"Saw highlights only"},{id:"missed",label:"Missed it"},{id:"skip",label:"Prefer not to answer"}];
 const modeReactions: Partial<Record<JourneyProfile["participationMode"], string>> = {both:"Best of both worlds."};
 const advanceDelay = 350;
 const storyChapters = [
@@ -94,7 +93,7 @@ export function Journey({config}:Readonly<{config:JourneyConfig}>) {
       const checked=panel.current?.querySelector<HTMLInputElement>(".choice-list input:checked");
       const option=target.matches(".choice-list input")?target:checked;
       if(option){event.preventDefault();option.click();}
-    }else if(canContinue(step,state,config)){event.preventDefault();go(1);}
+    }else if(canContinue(step,state)){event.preventDefault();go(1);}
   }
   return <main className="journey-shell story-experience" data-tone={tone} data-light={chapters[currentChapter]?.light} onKeyDown={handleKeys}>
     <div className="story-mesh" aria-hidden="true"/><div className="story-watermark" aria-hidden="true">2026</div>
@@ -120,7 +119,7 @@ export function Journey({config}:Readonly<{config:JourneyConfig}>) {
         {storageNote&&<p className="storage-note" role="status">{storageNote==="storage-unavailable"?"This browser cannot save progress, but you can still continue.":"We could not reuse the earlier saved journey, so this one starts fresh."}</p>}
         <section key={step.id} ref={panel} className="journey-panel" data-direction={direction} tabIndex={-1} aria-label="Current story step" onClick={(e)=>{const target=e.target as HTMLElement;if(auto&&target.matches('.choice-list input[type="radio"]'))scheduleAdvance();}}><StepContent step={step} config={config} state={state} update={update} advance={scheduleAdvance}/></section>
       </div>
-      <JourneyNavigation step={step} state={state} config={config} index={index} go={go} auto={auto}/>
+      <JourneyNavigation step={step} state={state} index={index} go={go} auto={auto}/>
     </div>
   </main>;
 }
@@ -130,16 +129,15 @@ function usesAutoAdvance(step:JourneyStep,config:JourneyConfig){
   return ["onboarding-year","onboarding-month","onboarding-mode"].includes(step.id)||config.questions.some((q)=>q.id===step.questionId&&q.format==="single_choice");
 }
 
-function JourneyNavigation({step,state,config,index,go,auto}:{step:JourneyStep;state:JourneyState;config:JourneyConfig;index:number;go:(offset:number)=>void;auto:boolean}){
+function JourneyNavigation({step,state,index,go,auto}:{step:JourneyStep;state:JourneyState;index:number;go:(offset:number)=>void;auto:boolean}){
   if(!hasNavigation(step))return null;
-  const allowed=canContinue(step,state,config);
+  const allowed=canContinue(step,state);
   return <nav className="journey-nav" aria-label="Journey navigation"><Button variant="secondary" onClick={()=>go(-1)} disabled={index<=0}><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m12 5-7 7 7 7M5 12h14"/></svg>Back</Button>{auto?<span className="continue-hint">Tap an answer to continue</span>:<div className="continue-group"><div className="continue-action"><Button onClick={()=>go(1)} disabled={!allowed}>{step.kind==="intermission"?"Let’s go":"Continue"}</Button>{allowed&&<kbd className="story-keycap" aria-hidden="true">Enter</kbd>}</div>{!allowed&&<span className="continue-hint">Choose an answer to continue.</span>}</div>}</nav>;
 }
 
-function canContinue(step:JourneyStep,state:JourneyState,config:JourneyConfig):boolean{
+function canContinue(step:JourneyStep,state:JourneyState):boolean{
   if(step.id==="onboarding-expressions")return state.profile.expressionIds.length>0;
   if(step.id==="onboarding-mode")return state.profile.participationMode!=="";
-  if(step.kind==="programmes")return eventsForProfile(config.events,state.profile).every((event)=>Boolean(state.programmeAnswers[event.id]));
   if(step.kind==="questions"&&step.questionId){const answer=state.answers[step.questionId];return answer?.state==="answered"||answer?.state==="skipped";}
   return true;
 }
@@ -150,7 +148,6 @@ function StepContent({step,config,state,update,advance}:{step:JourneyStep;config
   if(step.kind==="empty")return <><p className="chapter-kicker">Coming together</p><h2>Your journey is being prepared.</h2><p className="lede">The memories are still being reviewed. Please return soon.</p></>;
   if(step.kind==="intermission")return <Intermission id={step.id}/>;
   if(step.kind==="onboarding")return <Onboarding step={step} profile={state.profile} expressions={config.expressions} skipName={()=>{update((s)=>({...s,profile:{...s.profile,nickname:""}}));advance();}} onChange={(profile)=>update((s)=>{const answers={...s.answers};if(profile.participationMode==="none")answers["service-frequency"]={questionId:"service-frequency",state:"answered",selectedOptionId:"o5",firstAttemptOptionId:"o5"};else if(s.profile.participationMode==="none"&&answers["service-frequency"]?.selectedOptionId==="o5")delete answers["service-frequency"];return {...s,profile,answers}})}/>;
-  if(step.kind==="programmes")return <Programmes config={config} state={state} update={update}/>;
   if(step.kind==="questions"){const question=questionsForProfile(config.questions,state.profile).find((item)=>item.id===step.questionId);return question?<QuestionScreen category={step.category!} question={question} state={state} update={update} advance={advance}/>:null;}
   if(step.kind==="reflection")return <Reflection state={state} update={update}/>;
   if(step.kind==="slcian-intro")return <div className="slcian-intro"><p className="chapter-kicker">One more thing</p><h2>Ready for the SLCian Challenge?</h2><p className="lede">Remember this from our seventh anniversary? Let’s see how many of these SLC memories you can tick off.</p><p className="question-support">Think about your whole SLC journey, not only 2026. This playful checklist is not a measure of faith.</p><div className="intro-actions"><Button onClick={()=>update((s)=>({...s,stepId:"slcian-services",slcian:{...s.slcian,skipped:false}}))}>Start the challenge</Button><Button variant="text" onClick={()=>update((s)=>({...s,stepId:"complete",slcian:{...s.slcian,skipped:true}}))}>Not now</Button></div></div>;
@@ -173,7 +170,7 @@ function ResultExperience({recap,personality,result,state,update}:{recap:RecapDa
   const cards=[
     {id:"personality",eyebrow:"Your 2026 personality",value:personality.label,sentence:personality.copy,tone:"coral"},
     ...(result.score.rankable&&result.score.displayScore!==null?[{id:"score",eyebrow:"Your year score",value:String(result.score.displayScore),suffix:"out of 100",sentence:result.score.rank??"Your SLC year",tone:"blue"}]:[]),
-    {id:"programmes",eyebrow:"The moments you remembered",value:String(recap.programmeMemories),suffix:"programme memories",sentence:"The moments that became part of your 2026 story.",tone:"yellow"},
+    ...(recap.programmeMemories>0?[{id:"programmes",eyebrow:"The moments you remembered",value:String(recap.programmeMemories),suffix:"programme memories",sentence:"The moments that became part of your 2026 story.",tone:"yellow"}]:[]),
     ...(recap.oneWord?[{id:"word",eyebrow:"Your word for 2026",value:recap.oneWord,sentence:"One word to carry the feeling of your year.",tone:"coral"}]:[]),
     ...(result.badges.length?[{id:"badges",eyebrow:"Badges from your year",value:result.badges[0].label,sentence:result.badges[0].description,tone:"blue"}]:[]),
   ];
@@ -186,7 +183,7 @@ function ResultExperience({recap,personality,result,state,update}:{recap:RecapDa
         {personality.secondaryLabel&&<p className="secondary-personality">With a little {personality.secondaryLabel} energy too.</p>}
         </div>{result.score.rankable&&result.score.displayScore!==null?<div className="hero-score" aria-label={`Your year score is ${result.score.displayScore} out of 100`}><CountUp value={result.score.displayScore} reduceMotion={reduceMotion}/><span>out of 100</span><b>{result.score.rank}</b><small>For fun, based on your eligible 2026 responses.</small></div>:<p className="context-note">{result.unrankedMessage}</p>}
       </section>
-      <RecapStat name="recap-programmes" value={recap.programmeMemories}>programme memories recorded</RecapStat>
+      {recap.programmeMemories>0&&<RecapStat name="recap-programmes" value={recap.programmeMemories}>programme memories recorded</RecapStat>}
       <RecapStat name="recap-answered" value={recap.questionsAnswered}>memories and questions answered</RecapStat>
       {recap.oneWord&&<RecapStat name="recap-word" value={recap.oneWord}>your word for 2026</RecapStat>}
       {result.score.categories.length>0&&<details className="score-breakdown"><summary><span aria-hidden="true">›</span>See category breakdown</summary><div>{result.score.categories.map((category)=><p key={category.category}><span>{labels[category.category]}</span><strong>{Math.round(category.ratio*100)}%</strong></p>)}</div></details>}
@@ -279,8 +276,6 @@ function Onboarding({step,profile,expressions,onChange,skipName}:{step:JourneySt
   if(step.id==="onboarding-month")return <><StoryTitle eyebrow="A little more context" helper="Optional. This helps us avoid asking about moments before you arrived.">About which <Accent>month</Accent> did you join?</StoryTitle><div className="choice-list month-grid" role="radiogroup" aria-labelledby="step-title">{months.map((month,index)=><ChoiceCard name="join-month" key={month} checked={profile.joinedMonth===index+1} onChange={()=>patch({joinedMonth:index+1})}>{month}</ChoiceCard>)}<ChoiceCard name="join-month" quiet checked={profile.joinedMonth===null} onChange={()=>patch({joinedMonth:null})}>Not sure</ChoiceCard></div></>;
   return <><StoryTitle helper="Choose the option that best describes your experience. Online and in-person attendance count equally.">How did you usually attend <Accent>SLC Sunday services</Accent> in 2026?</StoryTitle><div className="choice-list" role="radiogroup" aria-labelledby="step-title">{([["physical","Mostly in person"],["online","Mostly online"],["both","A fairly even mix of in-person and online services"],["none","I did not attend Sunday services this year"]] as const).map(([id,label])=><ChoiceCard name="mode" key={id} checked={profile.participationMode===id} onChange={()=>patch({participationMode:id})}>{label}</ChoiceCard>)}</div><p className="reaction story-accent" role="status">{modeReactions[profile.participationMode]}</p></>;
 }
-
-function Programmes({config,state,update}:{config:JourneyConfig;state:JourneyState;update:(recipe:(s:JourneyState)=>JourneyState)=>void}){const events=eventsForProfile(config.events,state.profile);return <><StoryTitle eyebrow="Your programme memories" helper="Choose one response for each confirmed programme. Live online, watch-centre and in-person participation belong equally in the story.">How did these moments become part of <Accent>your year?</Accent></StoryTitle><div className="programme-list">{events.map((event,index)=><fieldset className={`programme-card artwork-${index%4}`} key={event.id}><legend><span className="programme-art">{event.artworkUrl?<Image src={event.artworkUrl} alt={event.artworkAlt??""} width={400} height={300}/>:<b aria-hidden="true">{String(index+1).padStart(2,"0")}</b>}</span><span><strong>{event.label}</strong>{event.month&&<small>{months[event.month-1]}</small>}</span></legend><div className="attendance-grid">{programmeOptions.map((option)=><label className="attendance-choice" key={option.id}><input type="radio" name={`programme-${event.id}`} value={option.id} checked={state.programmeAnswers[event.id]===option.id} onChange={()=>update((s)=>({...s,programmeAnswers:{...s.programmeAnswers,[event.id]:option.id}}))}/><span>{option.label}</span></label>)}</div></fieldset>)}</div></>}
 
 function QuestionScreen({category,question,state,update,advance}:{category:Question["category"];question:Question;state:JourneyState;update:(recipe:(s:JourneyState)=>JourneyState)=>void;advance:()=>void}){
   function answer(value:string){const current=state.answers[question.id];const next:Answer=question.format==="fill_in"?{questionId:question.id,state:"answered",text:value,firstAttemptText:current?.firstAttemptText??value}:{questionId:question.id,state:"answered",selectedOptionId:value,firstAttemptOptionId:current?.firstAttemptOptionId??value};update((s)=>({...s,answers:{...s.answers,[question.id]:next}}));}
