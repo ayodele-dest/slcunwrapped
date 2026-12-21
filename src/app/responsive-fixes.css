@@ -1201,6 +1201,8 @@
 }
 .recap-answered { background: radial-gradient(90% 100% at 100% 0,#2f64e080,transparent 68%),linear-gradient(145deg,#e86f52,#8e3f49); }
 .recap-word { grid-column: 1 / -1; background: radial-gradient(90% 100% at 100% 0,#e86f527a,transparent 65%),linear-gradient(145deg,#f2be3e,#b8643f); }
+.recap-slcian { grid-column: 1 / -1; background: radial-gradient(90% 100% at 100% 0,#f2be3e75,transparent 65%),linear-gradient(145deg,#2f64e0,#563f8c); }
+.recap-stat.recap-slcian strong { max-width: none; overflow-wrap: normal; word-break: normal; font-size: clamp(1.5rem,3vw,2.25rem); line-height: 1; }
 .recap-stat strong { overflow-wrap: anywhere; color: var(--cream); font: 800 var(--result-stat)/.92 var(--font-display); letter-spacing: -.045em; }
 .recap-word strong { font-size: clamp(2rem,9vw,4.5rem); }
 .recap-stat span { max-width: 18ch; color: #fbf3dfd9; font-size: var(--result-body); line-height: 1.3; }
@@ -1296,6 +1298,7 @@ html::-webkit-scrollbar-thumb { border: 2px solid #0f1226; border-radius: 99px; 
   .recap-programmes { grid-column: span 4; min-height: 14rem; }
   .recap-answered { grid-column: span 4; min-height: 14rem; }
   .recap-word { grid-column: span 4; min-height: 14rem; }
+  .recap-slcian { grid-column: span 4; min-height: 14rem; }
   .score-breakdown { grid-column: 9 / -1; align-self: start; }
   .recap-share { grid-template-columns: 1fr auto; align-items: center; padding: 2rem; }
   .recap-share :is(.share-options,.share-status,.reflection-field) { grid-column: 1 / -1; }
@@ -1311,7 +1314,8 @@ html::-webkit-scrollbar-thumb { border: 2px solid #0f1226; border-radius: 99px; 
   .hero-score { min-width: 0; }
   .recap-bento > :is(.badge-section,.recap-stat,.score-breakdown) { order: 0; }
   .recap-bento:has(.recap-word) .recap-answered,
-  .recap-bento .recap-word { grid-column: span 4; }
+  .recap-bento .recap-word,
+  .recap-bento .recap-slcian { grid-column: span 4; }
   .result-action-bar { position: static; grid-column: 1 / -1; display: flex; padding: 0; background: transparent; backdrop-filter: none; }
   .result-action-bar .button:first-child { min-width: 16rem; }
   .result-action-bar .button.secondary { display: none; }

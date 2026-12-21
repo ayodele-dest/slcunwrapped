@@ -20,6 +20,7 @@ describe("journey routing",()=>{
 describe("SLCian Challenge",()=>{
   it.each([[0,"The Story Continues"],[9,"The Story Continues"],[10,"Correct Guy"],[14,"Correct Guy"],[15,"Sharp Somebori"],[22,"Sharp Somebori"],[23,"OG"],[27,"OG"],[28,"I Dey Fear You"]])("maps %i unique memories to %s",(count,label)=>expect(slcianRating(mockItems.slice(0,count).map((item)=>item.id),config)).toEqual({count,label}));
   it("deduplicates IDs and ignores unknown items",()=>expect(slcianRating(["legacy-1","legacy-1","unknown"],config).count).toBe(1));
+  it("restores the completed rating from saved selections",()=>{const state=createJourneyState("test-1");state.slcian={selectedIds:mockItems.slice(0,15).map((item)=>item.id),completed:true,skipped:false};expect(slcianRating(state.slcian.selectedIds,config)).toEqual({count:15,label:"Sharp Somebori"})});
 });
 
 describe("local session recovery",()=>{

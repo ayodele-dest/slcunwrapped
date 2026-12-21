@@ -156,14 +156,15 @@ function StepContent({step,config,state,update,advance}:{step:JourneyStep;config
   const recap=buildJourneyRecap(state);
   const personality=buildJourneyPersonality(state,config);
   const result=buildJourneyResult(state,config);
-  return <ResultExperience recap={recap} personality={personality} result={result} state={state} update={update}/>;
+  const completedSLCian=slcian.completed?slcianRating(slcian.selectedIds,config):null;
+  return <ResultExperience recap={recap} personality={personality} result={result} slcianResult={completedSLCian} state={state} update={update}/>;
 }
 
 type ResultData=ReturnType<typeof buildJourneyResult>;
 type PersonalityData=ReturnType<typeof buildJourneyPersonality>;
 type RecapData=ReturnType<typeof buildJourneyRecap>;
 
-function ResultExperience({recap,personality,result,state,update}:{recap:RecapData;personality:PersonalityData;result:ResultData;state:JourneyState;update:(recipe:(current:JourneyState)=>JourneyState)=>void}){
+function ResultExperience({recap,personality,result,slcianResult,state,update}:{recap:RecapData;personality:PersonalityData;result:ResultData;slcianResult:{count:number;label:string}|null;state:JourneyState;update:(recipe:(current:JourneyState)=>JourneyState)=>void}){
   const [revealComplete,setRevealComplete]=useState(false);
   const reduceMotion=useReducedMotion();
   useEffect(()=>{if(revealComplete)requestAnimationFrame(()=>window.scrollTo({top:0,behavior:"instant"}));},[revealComplete]);
@@ -186,10 +187,11 @@ function ResultExperience({recap,personality,result,state,update}:{recap:RecapDa
       {recap.programmeMemories>0&&<RecapStat name="recap-programmes" value={recap.programmeMemories}>programme memories recorded</RecapStat>}
       <RecapStat name="recap-answered" value={recap.questionsAnswered}>memories and questions answered</RecapStat>
       {recap.oneWord&&<RecapStat name="recap-word" value={recap.oneWord}>your word for 2026</RecapStat>}
+      {slcianResult&&<RecapStat name="recap-slcian" value={slcianResult.label}>{slcianResult.count} of 28 SLCian memories</RecapStat>}
       {result.score.categories.length>0&&<details className="score-breakdown"><summary><span aria-hidden="true">›</span>See category breakdown</summary><div>{result.score.categories.map((category)=><p key={category.category}><span>{labels[category.category]}</span><strong>{Math.round(category.ratio*100)}%</strong></p>)}</div></details>}
       {result.badges.length>0&&<section className="badge-section" aria-labelledby="badge-title"><p id="badge-title" className="step-label">Badges from your year</p><div className="badge-grid">{result.badges.slice(0,3).map((badge)=><article key={badge.id}><span aria-hidden="true">✦</span><div><strong>{badge.label}</strong><p>{badge.description}</p></div></article>)}</div></section>}
     </div>
-    <ShareRecap nickname={state.profile.nickname} personality={personality.label} memories={recap.programmeMemories} score={result.score.rankable?result.score.displayScore:null} rank={result.score.rank} bonusLabel="See my SLCian rating" onBonus={()=>update((s)=>({...s,stepId:"slcian-intro"}))}/>
+    <ShareRecap nickname={state.profile.nickname} personality={personality.label} memories={recap.programmeMemories} score={result.score.rankable?result.score.displayScore:null} rank={result.score.rank} bonusLabel="See my SLCian rating" onBonus={()=>update((s)=>({...s,stepId:slcianResult?"slcian-result":"slcian-intro"}))}/>
     <p className="privacy-note">Your answers stay on this device. Private reflection text is never shared by default.</p>
   </div>;
 }
