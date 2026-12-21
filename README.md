@@ -2,7 +2,7 @@
 
 ## Development
 
-Milestone 1 provides the runnable Next.js foundation, validated content loading, public and preview filtering, and pure domain functions for eligibility, grading, scoring, rankability, personalities and badges.
+The project provides a runnable Next.js experience with validated content loading and pure domain functions for eligibility, grading, scoring, rankability, personalities and badges.
 
 ```powershell
 npm install
@@ -13,7 +13,7 @@ npm run typecheck
 npm run build
 ```
 
-The root route is an internal status preview, not the public experience. With the current draft content, public filtering intentionally returns zero questions because nothing has received editorial approval. Synthetic test fixtures are labelled as mock preview data and are not part of production content.
+The root route is the live-facing SLC Unwrapped experience. It includes confirmed registry records and excludes pending, provisional, upcoming, cancelled and likely-cancelled material. Synthetic test fixtures remain test-only.
 
 ### Architecture
 
@@ -22,16 +22,15 @@ The root route is an internal status preview, not the public experience. With th
 - `tests`: documented numerical and eligibility fixtures
 - `content`: authoritative structured content, unchanged by the application scaffold
 
-Animation libraries are deliberately deferred until Milestone 2. The project will select one runtime only when a transition requires more than CSS, with scoped cleanup and reduced-motion support.
+The story interface uses short CSS transitions with reduced-motion support.
 
-## Journey preview
+## Live journey
 
-- `/` opens the clearly labelled preview journey using structured draft content. This is publicly reachable preview behaviour, not editorial approval.
-- The production content filter remains available in the data layer for the later release gate.
+- `/` opens the live-facing journey using confirmed structured content.
+- Strict editorial-approval filtering remains available as `public` mode for a later formal release gate.
 - Progress is stored locally under `slc-unwrapped:2026:session` and is rejected when the schema or content version changes.
+- Compatible progress from the former preview storage key is recovered and migrated on the next save.
 - Restart requires confirmation and removes saved questionnaire progress from the device.
-
-Milestone 2 uses GSAP core plus `@gsap/react` only for scoped step entrances. CSS handles simple interaction states. Reduced-motion users receive the final state without the entrance transition.
 
 ## Design governance
 

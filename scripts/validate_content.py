@@ -60,9 +60,13 @@ for e in C["events"]:
             errors.append(f"{e['id']}: invalid actual date")
     if e.get("actualMonth") is not None:
         check(1<=e["actualMonth"]<=12,f"{e['id']}: invalid month")
-    if e.get("theme"):
-        valid_record(e["theme"],e["id"]+".theme")
-        refs[e["id"]+".theme"]=e["theme"]
+    theme = e.get("theme")
+    if isinstance(theme, dict):
+        valid_record(theme,e["id"]+".theme")
+        refs[e["id"]+".theme"]=theme
+    elif theme is not None:
+        # A display-only event theme is not an independently approved quiz source.
+        check(isinstance(theme, str) and bool(theme.strip()), f"{e['id']}: invalid theme")
 for q in Q["questions"]:
     qid=q["id"]
     valid_record(q,qid)

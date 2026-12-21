@@ -2,10 +2,11 @@ import { createJourneyState } from "./model";
 import type { JourneyState } from "./types";
 
 export const sessionKey = "slc-unwrapped:2026:session";
-export function sessionKeyFor(mode: "public"|"preview"): string { return mode==="preview"?`${sessionKey}:preview`:sessionKey; }
+const legacyPreviewKey = `${sessionKey}:preview`;
+export function sessionKeyFor(mode: "live"|"public"|"preview"): string { return mode==="preview"?legacyPreviewKey:sessionKey; }
 export function loadSession(storage: Pick<Storage,"getItem">, contentVersion: string, key=sessionKey): { state: JourneyState; recovered: boolean; reason?: string } {
   try {
-    const raw=storage.getItem(key);
+    const raw=storage.getItem(key)??(key===sessionKey?storage.getItem(legacyPreviewKey):null);
     if(!raw) return {state:createJourneyState(contentVersion),recovered:false};
     const parsed=JSON.parse(raw) as Partial<JourneyState>;
     if(parsed.schemaVersion!==1 || parsed.contentVersion!==contentVersion || !parsed.profile || !parsed.answers) return {state:createJourneyState(contentVersion),recovered:false,reason:"saved-version-mismatch"};

@@ -1,7 +1,15 @@
 import { computeScore, deriveBadges, derivePersonality, getEligibleItems, gradeItem, type Answer, type PersonalitySignal, type Profile, type Question, type ScoreResult } from "../domain";
 import type { JourneyConfig, JourneyPersonality, JourneyProfile, JourneyState, JourneyStep } from "./types";
 
-const categoryOrder: Question["category"][] = ["themes", "identity", "trivia", "regular", "community"];
+function interleaveQuestions(questions:readonly Question[],categories:readonly Question["category"][]):Question[] {
+  const queues=categories.map((category)=>questions.filter((question)=>question.category===category));
+  const mixed:Question[]=[];
+  while(queues.some((queue)=>queue.length)) for(const queue of queues){const question=queue.shift();if(question)mixed.push(question);}
+  return mixed;
+}
+function questionSteps(questions:readonly Question[]):JourneyStep[] {
+  return questions.map((question)=>({id:`question-${question.id}`,kind:"questions",category:question.category,questionId:question.id}));
+}
 export function createJourneyState(contentVersion: string): JourneyState {
   return { schemaVersion:1, contentVersion, stepId:"landing", profile:{ nickname:"", expressionIds:[], joinedYear:"unknown", joinedMonth:null, participationMode:"", serviceTeam:"unknown" }, answers:{}, programmeAnswers:{}, reflection:{oneWord:"",gratitude:""}, slcian:{selectedIds:[],completed:false,skipped:false}, completed:false, updatedAt:new Date(0).toISOString() };
 }
@@ -28,16 +36,12 @@ export function buildJourneySteps(config: JourneyConfig, profile: JourneyProfile
     {id:"onboarding-year",kind:"onboarding"},
     ...(profile.joinedYear===2026?[{id:"onboarding-month",kind:"onboarding"} as JourneyStep]:[]),
     {id:"onboarding-mode",kind:"onboarding"},
-    {id:"intermission-moments",kind:"intermission"},
+    {id:"intermission-memory",kind:"intermission"},
   ];
-  if (eventsForProfile(config.events, profile).length) steps.push({id:"programmes",kind:"programmes"});
-  for (const category of categoryOrder) {
-    if (questions.some((question) => question.category === category)) {
-      if(category==="themes") steps.push({id:"intermission-memory",kind:"intermission"});
-      if(category==="regular") steps.push({id:"intermission-beyond",kind:"intermission"});
-      for(const question of questions.filter((item)=>item.category===category)) steps.push({id:`question-${question.id}`,kind:"questions",category,questionId:question.id});
-    }
-  }
+  steps.push(...questionSteps(interleaveQuestions(questions,["identity","trivia","themes"])));
+  if(questions.some((question)=>["regular","community"].includes(question.category))) steps.push({id:"intermission-beyond",kind:"intermission"});
+  steps.push(...questionSteps(interleaveQuestions(questions,["regular","community"])));
+  if(eventsForProfile(config.events,profile).length){steps.push({id:"intermission-moments",kind:"intermission"},{id:"programmes",kind:"programmes"});}
   steps.push({id:"reflection",kind:"reflection"},{id:"complete",kind:"complete"},{id:"slcian-intro",kind:"slcian-intro"});
   for(const group of ["services","community","fun","growth","history"] as const) steps.push({id:`slcian-${group}`,kind:"slcian-group",group});
   steps.push({id:"slcian-result",kind:"slcian-result"});
@@ -73,7 +77,7 @@ export interface JourneyResult {
   unrankedMessage: string | null;
 }
 
-const attendanceScores:Record<string,number>={physical:10,online:10,replay:7,highlights:3,missed:0,skip:0};
+const attendanceScores:Record<string,number>={physical:10,online:10,"watch-centre":10,replay:7,highlights:3,missed:0,skip:0};
 const badgeCopy:Record<string,{label:string;description:string}>={
   all_events:{label:"Programme Passport",description:"You joined every eligible programme live."},
   theme_memory:{label:"Theme Keeper",description:"You remembered every eligible theme."},
@@ -95,7 +99,7 @@ export function buildJourneyResult(state:JourneyState,config:JourneyConfig):Jour
   for(const event of config.events){const value=state.programmeAnswers[event.id];if(value)answers.set(`programme-${event.id}`,{questionId:`programme-${event.id}`,state:value==="skip"?"skipped":"answered",selectedOptionId:value,firstAttemptOptionId:value});}
   const score=computeScore(eligibility.items,answers,config.weights,profile);
   const eligibleEvents=eligibility.items.filter((item)=>item.question.category==="programmes").map((item)=>item.question.id.replace(/^programme-/,""));
-  const liveEvents=eligibleEvents.filter((id)=>["physical","online"].includes(state.programmeAnswers[id]));
+  const liveEvents=eligibleEvents.filter((id)=>["physical","online","watch-centre"].includes(state.programmeAnswers[id]));
   const experiencedEvents=eligibleEvents.filter((id)=>!["missed","skip",undefined].includes(state.programmeAnswers[id]));
   const themes=eligibility.items.filter((item)=>item.question.category==="themes");
   const correctThemeCount=themes.filter((item)=>gradeItem(item.question,answers.get(item.question.id)).rawEarned===item.question.maxScore).length;

@@ -1,6 +1,6 @@
 export const categoryIds = ["programmes", "regular", "themes", "identity", "trivia", "community"] as const;
 export type CategoryId = (typeof categoryIds)[number];
-export type ContentMode = "public" | "preview";
+export type ContentMode = "live" | "public" | "preview";
 export type AnswerState = "answered" | "skipped" | "unanswered";
 
 export interface Profile {

@@ -25,6 +25,7 @@ export function filterQuestions(
 ): Question[] {
   return questions.filter((question) => {
     if (mode === "preview") return !["cancelled", "likely_cancelled", "upcoming", "pending"].includes(question.status);
+    if (mode === "live") return question.status === "confirmed" && question.eligibility.sourceIds.every((id) => sourceById.get(id)?.status === "confirmed");
     return isPublishable(question) && question.eligibility.sourceIds.every((id) => {
       const source = sourceById.get(id);
       return Boolean(source && isPublishable(source));

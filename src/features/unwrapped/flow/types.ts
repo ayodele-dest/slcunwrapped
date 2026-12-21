@@ -6,7 +6,7 @@ export interface JourneyPersonality { id: string; label: string; copy: string; s
 export interface SLCianItem { id:string; order:number; label:string; group:"services"|"community"|"fun"|"growth"|"history"; sensitive:boolean }
 export interface SLCianRating { min:number; max:number; label:string }
 export interface JourneyConfig {
-  mode: "public" | "preview";
+  mode: "live" | "public" | "preview";
   title: string;
   contentVersion: string;
   cutoffDate: string;

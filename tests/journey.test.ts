@@ -9,7 +9,7 @@ const config:JourneyConfig={mode:"preview",title:"[Mock preview]",contentVersion
 class MemoryStorage { values=new Map<string,string>(); getItem(key:string){return this.values.get(key)??null} setItem(key:string,value:string){this.values.set(key,value)} removeItem(key:string){this.values.delete(key)} }
 
 describe("journey routing",()=>{
-  it("builds the configured journey and optional challenge",()=>expect(buildJourneySteps(config,profile).map((step)=>step.id)).toEqual(["landing","onboarding-name","onboarding-expressions","onboarding-year","onboarding-mode","intermission-moments","programmes","intermission-memory","question-theme","question-community","reflection","complete","slcian-intro","slcian-services","slcian-community","slcian-fun","slcian-growth","slcian-history","slcian-result"]));
+  it("builds the mixed story journey with programme memories later",()=>expect(buildJourneySteps(config,profile).map((step)=>step.id)).toEqual(["landing","onboarding-name","onboarding-expressions","onboarding-year","onboarding-mode","intermission-memory","question-theme","intermission-beyond","question-community","intermission-moments","programmes","reflection","complete","slcian-intro","slcian-services","slcian-community","slcian-fun","slcian-growth","slcian-history","slcian-result"]));
   it("shows a safe empty state when public content is unavailable",()=>expect(buildJourneySteps({...config,mode:"public",events:[],questions:[]},profile).map((step)=>step.id)).toEqual(["landing","empty"]));
   it("recomputes conditional content after a profile change",()=>{const july={...profile,joinedYear:2026,joinedMonth:7};expect(eventsForProfile(config.events,july)).toEqual([]);expect(questionsForProfile(config.questions,july).map((item)=>item.id)).toEqual(["community"])});
   it("asks for a month only when the joining year is 2026",()=>{expect(buildJourneySteps(config,{...profile,joinedYear:2026}).some((step)=>step.id==="onboarding-month")).toBe(true);expect(buildJourneySteps(config,{...profile,joinedYear:"unknown"}).some((step)=>step.id==="onboarding-month")).toBe(false)});
@@ -26,6 +26,7 @@ describe("local session recovery",()=>{
   it("rejects outdated and corrupt state",()=>{const storage=new MemoryStorage();storage.setItem(sessionKey,"not-json");expect(loadSession(storage,"test-1").reason).toBe("saved-session-invalid");storage.setItem(sessionKey,JSON.stringify(createJourneyState("old")));expect(loadSession(storage,"test-1").reason).toBe("saved-version-mismatch")});
   it("clears a saved session",()=>{const storage=new MemoryStorage();storage.setItem(sessionKey,"saved");expect(clearSession(storage)).toBe(true);expect(storage.getItem(sessionKey)).toBeNull()});
   it("keeps public and internal-preview sessions isolated",()=>expect(sessionKeyFor("preview")).not.toBe(sessionKeyFor("public")));
+  it("migrates saved preview progress into the live session",()=>{const storage=new MemoryStorage();const state={...createJourneyState("test-1"),stepId:"onboarding-year"};storage.setItem(sessionKeyFor("preview"),JSON.stringify(state));expect(loadSession(storage,"test-1",sessionKeyFor("live"))).toMatchObject({recovered:true,state:{stepId:"onboarding-year"}})});
 });
 
 describe("journey recap",()=>{
@@ -41,6 +42,7 @@ describe("journey personality",()=>{
 
 describe("journey result",()=>{
   it("scores live online and physical programme attendance equally",()=>{const physical=createJourneyState("test-1");physical.profile.joinedYear=2025;physical.programmeAnswers.event="physical";const online={...physical,programmeAnswers:{event:"online"}};expect(buildJourneyResult(physical,config).score.categories[0].ratio).toBe(buildJourneyResult(online,config).score.categories[0].ratio)});
+  it("scores watch-centre participation like other live attendance",()=>{const state=createJourneyState("test-1");state.profile.joinedYear=2025;state.programmeAnswers.event="watch-centre";expect(buildJourneyResult(state,config).score.categories[0].ratio).toBe(1)});
   it("does not include SLCian selections in the main score",()=>{const state=createJourneyState("test-1");state.profile.joinedYear=2025;state.programmeAnswers.event="physical";const before=buildJourneyResult(state,config).score.score;state.slcian.selectedIds=mockItems.map((item)=>item.id);expect(buildJourneyResult(state,config).score.score).toBe(before)});
   it("keeps an unknown joining period unranked",()=>expect(buildJourneyResult(createJourneyState("test-1"),config).score.rankable).toBe(false));
 });
