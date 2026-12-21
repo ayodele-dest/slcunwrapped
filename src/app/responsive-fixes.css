@@ -1310,6 +1310,8 @@ html::-webkit-scrollbar-thumb { border: 2px solid #0f1226; border-radius: 99px; 
   .recap-hero h2 { max-width: 16ch; font-size: clamp(3.5rem,5vw,4.5rem); }
   .hero-score { min-width: 0; }
   .recap-bento > :is(.badge-section,.recap-stat,.score-breakdown) { order: 0; }
+  .recap-bento:has(.recap-word) .recap-answered,
+  .recap-bento .recap-word { grid-column: span 4; }
   .result-action-bar { position: static; grid-column: 1 / -1; display: flex; padding: 0; background: transparent; backdrop-filter: none; }
   .result-action-bar .button:first-child { min-width: 16rem; }
   .result-action-bar .button.secondary { display: none; }
