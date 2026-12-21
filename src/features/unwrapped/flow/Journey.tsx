@@ -159,31 +159,74 @@ function StepContent({step,config,state,update,advance}:{step:JourneyStep;config
   const recap=buildJourneyRecap(state);
   const personality=buildJourneyPersonality(state,config);
   const result=buildJourneyResult(state,config);
+  return <ResultExperience recap={recap} personality={personality} result={result} state={state} update={update}/>;
+}
+
+type ResultData=ReturnType<typeof buildJourneyResult>;
+type PersonalityData=ReturnType<typeof buildJourneyPersonality>;
+type RecapData=ReturnType<typeof buildJourneyRecap>;
+
+function ResultExperience({recap,personality,result,state,update}:{recap:RecapData;personality:PersonalityData;result:ResultData;state:JourneyState;update:(recipe:(current:JourneyState)=>JourneyState)=>void}){
+  const [revealComplete,setRevealComplete]=useState(false);
+  const reduceMotion=useReducedMotion();
+  useEffect(()=>{if(revealComplete)requestAnimationFrame(()=>window.scrollTo({top:0,behavior:"instant"}));},[revealComplete]);
+  const cards=[
+    {id:"personality",eyebrow:"Your 2026 personality",value:personality.label,sentence:personality.copy,tone:"coral"},
+    ...(result.score.rankable&&result.score.displayScore!==null?[{id:"score",eyebrow:"Your year score",value:String(result.score.displayScore),suffix:"out of 100",sentence:result.score.rank??"Your SLC year",tone:"blue"}]:[]),
+    {id:"programmes",eyebrow:"The moments you remembered",value:String(recap.programmeMemories),suffix:"programme memories",sentence:"The moments that became part of your 2026 story.",tone:"yellow"},
+    ...(recap.oneWord?[{id:"word",eyebrow:"Your word for 2026",value:recap.oneWord,sentence:"One word to carry the feeling of your year.",tone:"coral"}]:[]),
+    ...(result.badges.length?[{id:"badges",eyebrow:"Badges from your year",value:result.badges[0].label,sentence:result.badges[0].description,tone:"blue"}]:[]),
+  ];
+  if(!revealComplete)return <ResultReveal cards={cards} reduceMotion={reduceMotion} onComplete={()=>setRevealComplete(true)}/>;
   return <div className="closing-copy story-recap">
     <div className="recap-bento">
       <section className="recap-tile recap-hero" aria-labelledby="recap-title">
         <StoryLogo className="result-logo" src="/brand/slc-experience-logo.svg" alt="SLC Experience" width={666} height={207}/>
-        <p className="chapter-kicker">Your 2026 personality</p><h2 id="recap-title">{personality.label}</h2><p className="personality-copy">{personality.copy}</p><p className="personality-reason">{personality.reason}</p>
+        <div className="recap-hero-copy"><p className="chapter-kicker">Your 2026 personality</p><h2 id="recap-title">{personality.label}</h2><p className="personality-copy">{personality.copy}</p>
         {personality.secondaryLabel&&<p className="secondary-personality">With a little {personality.secondaryLabel} energy too.</p>}
-        {result.score.rankable&&result.score.displayScore!==null?<section className="score-reveal" aria-label="Your year score"><div><strong>{result.score.displayScore}</strong><span>out of 100</span></div><p><b>{result.score.rank}</b><span>For fun, based on your eligible 2026 responses.</span></p></section>:<p className="context-note">{result.unrankedMessage}</p>}
+        </div>{result.score.rankable&&result.score.displayScore!==null?<div className="hero-score" aria-label={`Your year score is ${result.score.displayScore} out of 100`}><CountUp value={result.score.displayScore} reduceMotion={reduceMotion}/><span>out of 100</span><b>{result.score.rank}</b><small>For fun, based on your eligible 2026 responses.</small></div>:<p className="context-note">{result.unrankedMessage}</p>}
       </section>
       <RecapStat name="recap-programmes" value={recap.programmeMemories}>programme memories recorded</RecapStat>
       <RecapStat name="recap-answered" value={recap.questionsAnswered}>memories and questions answered</RecapStat>
       {recap.oneWord&&<RecapStat name="recap-word" value={recap.oneWord}>your word for 2026</RecapStat>}
-      {result.badges.length>0&&<section className="recap-tile badge-section" aria-labelledby="badge-title"><p id="badge-title" className="step-label">Badges from your year</p><div className="badge-grid">{result.badges.slice(0,3).map((badge)=><article key={badge.id}><span aria-hidden="true">✦</span><strong>{badge.label}</strong><p>{badge.description}</p></article>)}</div></section>}
-      {result.score.categories.length>0&&<details className="recap-tile score-breakdown"><summary>See category breakdown</summary><div>{result.score.categories.map((category)=><p key={category.category}><span>{labels[category.category]}</span><strong>{Math.round(category.ratio*100)}%</strong></p>)}</div></details>}
+      {result.score.categories.length>0&&<details className="score-breakdown"><summary><span aria-hidden="true">›</span>See category breakdown</summary><div>{result.score.categories.map((category)=><p key={category.category}><span>{labels[category.category]}</span><strong>{Math.round(category.ratio*100)}%</strong></p>)}</div></details>}
+      {result.badges.length>0&&<section className="badge-section" aria-labelledby="badge-title"><p id="badge-title" className="step-label">Badges from your year</p><div className="badge-grid">{result.badges.slice(0,3).map((badge)=><article key={badge.id}><span aria-hidden="true">✦</span><div><strong>{badge.label}</strong><p>{badge.description}</p></div></article>)}</div></section>}
     </div>
-    <ShareRecap nickname={state.profile.nickname} personality={personality.label} memories={recap.programmeMemories} score={result.score.rankable?result.score.displayScore:null} rank={result.score.rank}/>
+    <ShareRecap nickname={state.profile.nickname} personality={personality.label} memories={recap.programmeMemories} score={result.score.rankable?result.score.displayScore:null} rank={result.score.rank} bonusLabel="See my SLCian rating" onBonus={()=>update((s)=>({...s,stepId:"slcian-intro"}))}/>
     <p className="privacy-note">Your answers stay on this device. Private reflection text is never shared by default.</p>
-    <Button className="bonus-cta" onClick={()=>update((s)=>({...s,stepId:"slcian-intro"}))}>{slcian.completed?"See my SLCian rating":"Try the SLCian Challenge"}</Button>
   </div>;
+}
+
+function ResultReveal({cards,reduceMotion,onComplete}:{cards:Array<{id:string;eyebrow:string;value:string;suffix?:string;sentence:string;tone:string}>;reduceMotion:boolean;onComplete:()=>void}){
+  const [index,setIndex]=useState(0);
+  const card=cards[index];
+  const advance=()=>index>=cards.length-1?onComplete():setIndex((value)=>value+1);
+  useEffect(()=>{if(reduceMotion||index>=cards.length-1)return;const timer=window.setTimeout(()=>setIndex((value)=>value+1),3200);return()=>window.clearTimeout(timer);},[index,reduceMotion,cards.length]);
+  return <section className="result-reveal" data-tone={card.tone} tabIndex={0} aria-label={`${card.eyebrow}. ${card.value}`} onClick={advance} onKeyDown={(event)=>{if(["ArrowRight"," ","Enter"].includes(event.key)){event.preventDefault();advance();}else if(event.key==="ArrowLeft"&&index>0){event.preventDefault();setIndex((value)=>value-1);}}}>
+    <div className="reveal-progress" aria-label={`Story ${index+1} of ${cards.length}`}>{cards.map((item,i)=><i key={item.id} data-active={i<=index}/>)}</div>
+    <button className="reveal-skip" type="button" onClick={(event)=>{event.stopPropagation();onComplete();}}>Skip</button>
+    <div className="reveal-card" key={card.id}><p>{card.eyebrow}</p>{card.id==="score"?<CountUp value={Number(card.value)} reduceMotion={reduceMotion}/>:<strong>{card.value}</strong>}{card.suffix&&<span>{card.suffix}</span>}<small>{card.sentence}</small></div>
+    <p className="reveal-hint">Tap or press an arrow to continue</p>
+  </section>;
+}
+
+function CountUp({value,reduceMotion}:{value:number;reduceMotion:boolean}){
+  const [display,setDisplay]=useState(0);
+  useEffect(()=>{if(reduceMotion)return;const start=performance.now();let frame=0;const tick=(now:number)=>{const progress=Math.min(1,(now-start)/900);setDisplay(Math.round(value*(1-Math.pow(1-progress,3))));if(progress<1)frame=requestAnimationFrame(tick);};frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame);},[value,reduceMotion]);
+  return <strong>{reduceMotion?value:display}</strong>;
+}
+
+function useReducedMotion(){
+  const [reduced,setReduced]=useState(false);
+  useEffect(()=>{const media=window.matchMedia("(prefers-reduced-motion: reduce)");const sync=()=>setReduced(media.matches);sync();media.addEventListener("change",sync);return()=>media.removeEventListener("change",sync);},[]);
+  return reduced;
 }
 
 function RecapStat({name,value,children}:{name:string;value:string|number;children:ReactNode}){
   return <div className={`recap-tile recap-stat ${name}`}><strong>{value}</strong><span>{children}</span></div>;
 }
 
-function ShareRecap({nickname,personality,memories,score,rank}:{nickname:string;personality:string;memories:number;score:number|null;rank:string|null}){
+function ShareRecap({nickname,personality,memories,score,rank,bonusLabel,onBonus}:{nickname:string;personality:string;memories:number;score:number|null;rank:string|null;bonusLabel:string;onBonus:()=>void}){
   const [status,setStatus]=useState<"idle"|"copied"|"manual"|"downloading"|"downloaded"|"error">("idle");
   const [includeName,setIncludeName]=useState(Boolean(nickname.trim()));
   const [includeScore,setIncludeScore]=useState(score!==null);
@@ -195,9 +238,10 @@ function ShareRecap({nickname,personality,memories,score,rank}:{nickname:string;
   }
   async function download(){try{setStatus("downloading");await downloadShareCard(card);setStatus("downloaded");}catch{setStatus("error");}}
   return <section className="recap-tile recap-share" aria-labelledby="share-title">
-    <div><p className="step-label">SLC Unwrapped 2026</p><h3 id="share-title">Share your recap</h3><p>{personality} · {memories} programme {memories===1?"memory":"memories"} recorded</p></div>
+    <div><p className="step-label">SLC Unwrapped 2026</p><h3 id="share-title">Share your recap</h3><p>Make a card from your year, or copy a text recap.</p></div>
     <fieldset className="share-options"><legend>Card details</legend>{nickname.trim()&&<label><input type="checkbox" checked={includeName} onChange={(event)=>setIncludeName(event.target.checked)}/><span>Include my nickname</span></label>}{score!==null&&<label><input type="checkbox" checked={includeScore} onChange={(event)=>setIncludeScore(event.target.checked)}/><span>Include my score</span></label>}</fieldset>
-    <div className="share-actions"><Button onClick={download} disabled={status==="downloading"}>{status==="downloading"?"Preparing card…":"Download card"}</Button><Button variant="secondary" onClick={copy}>Copy recap</Button></div>
+    <div className="share-actions"><Button onClick={download} disabled={status==="downloading"}>{status==="downloading"?"Preparing card…":"Download card"}</Button><Button className="desktop-copy" variant="secondary" onClick={copy}>Copy recap</Button></div>
+    <div className="result-action-bar"><Button onClick={onBonus}>{bonusLabel}</Button><Button variant="secondary" onClick={copy}>Copy recap</Button></div>
     {status==="manual"&&<label className="reflection-field"><span>Select and copy your recap</span><textarea readOnly value={text} rows={3}/></label>}
     <p role="status" className={["copied","downloaded","error"].includes(status)?"share-status":"sr-only"}>{status==="copied"?"Recap copied.":status==="downloaded"?"Your 1080 × 1350 card was downloaded.":status==="error"?"We could not create the card. You can still copy your recap.":status==="manual"?"Automatic copying is unavailable.":""}</p>
   </section>;
