@@ -1332,3 +1332,18 @@ html::-webkit-scrollbar-thumb { border: 2px solid #0f1226; border-radius: 99px; 
   .recap-tile,.reveal-card,.score-breakdown>div { animation: none; }
   .recap-stat,.score-breakdown summary>span { transition: none; }
 }
+
+/* Let every desktop chapter composition live in the page atmosphere, not a framed panel. */
+@media (min-width:64rem) {
+  .story-experience .story-stage {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .story-experience .story-stage::before,
+  .story-experience .story-stage::after {
+    display: none;
+  }
+}
