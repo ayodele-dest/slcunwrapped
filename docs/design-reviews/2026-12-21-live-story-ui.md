@@ -29,6 +29,6 @@ Reviewed the fresh journey and migrated recap at 390 x 844, 768 x 1024 and 1440 
 ## Outstanding verification
 
 - Real-device software keyboard, touch gesture, screen-reader, forced-colour and cross-browser testing remain open.
-- Downloadable image-card export is not implemented; the current recap offers a privacy-safe text-copy fallback.
+- Downloadable image-card export was completed in the following share-card milestone; the text-copy fallback remains available.
 - Moga remains disabled because the supplied licence does not permit this public promotional web use without additional permission.
 - Unconfirmed sermon, programme, history and media candidates remain outside the live bank pending the verification queue in the master content document.

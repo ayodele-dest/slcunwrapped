@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import type { Answer, Question } from "../domain";
-import { buildJourneyPersonality, buildJourneyRecap, buildJourneyResult, buildJourneySteps, clearSession, createJourneyState, eventsForProfile, loadSession, questionsForProfile, reconcileStep, saveSession, sessionKeyFor, slcianRating } from ".";
+import { buildJourneyPersonality, buildJourneyRecap, buildJourneyResult, buildJourneySteps, clearSession, createJourneyState, downloadShareCard, eventsForProfile, loadSession, questionsForProfile, reconcileStep, saveSession, sessionKeyFor, shareCardText, slcianRating } from ".";
 import type { JourneyConfig, JourneyProfile, JourneyState, JourneyStep } from ".";
 
 const months=["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -173,7 +173,7 @@ function StepContent({step,config,state,update,advance}:{step:JourneyStep;config
       {result.badges.length>0&&<section className="recap-tile badge-section" aria-labelledby="badge-title"><p id="badge-title" className="step-label">Badges from your year</p><div className="badge-grid">{result.badges.slice(0,3).map((badge)=><article key={badge.id}><span aria-hidden="true">✦</span><strong>{badge.label}</strong><p>{badge.description}</p></article>)}</div></section>}
       {result.score.categories.length>0&&<details className="recap-tile score-breakdown"><summary>See category breakdown</summary><div>{result.score.categories.map((category)=><p key={category.category}><span>{labels[category.category]}</span><strong>{Math.round(category.ratio*100)}%</strong></p>)}</div></details>}
     </div>
-    <ShareRecap personality={personality.label} memories={recap.programmeMemories}/>
+    <ShareRecap nickname={state.profile.nickname} personality={personality.label} memories={recap.programmeMemories} score={result.score.rankable?result.score.displayScore:null} rank={result.score.rank}/>
     <p className="privacy-note">Your answers stay on this device. Private reflection text is never shared by default.</p>
     <Button className="bonus-cta" onClick={()=>update((s)=>({...s,stepId:"slcian-intro"}))}>{slcian.completed?"See my SLCian rating":"Try the SLCian Challenge"}</Button>
   </div>;
@@ -183,18 +183,23 @@ function RecapStat({name,value,children}:{name:string;value:string|number;childr
   return <div className={`recap-tile recap-stat ${name}`}><strong>{value}</strong><span>{children}</span></div>;
 }
 
-function ShareRecap({personality,memories}:{personality:string;memories:number}){
-  const [status,setStatus]=useState<"idle"|"copied"|"manual">("idle");
-  const text=`SLC Unwrapped 2026\nMy 2026 personality: ${personality}\n${memories} programme ${memories===1?"memory":"memories"} recorded.`;
+function ShareRecap({nickname,personality,memories,score,rank}:{nickname:string;personality:string;memories:number;score:number|null;rank:string|null}){
+  const [status,setStatus]=useState<"idle"|"copied"|"manual"|"downloading"|"downloaded"|"error">("idle");
+  const [includeName,setIncludeName]=useState(Boolean(nickname.trim()));
+  const [includeScore,setIncludeScore]=useState(score!==null);
+  const card={nickname,personality,memories,score,rank,includeName,includeScore};
+  const text=shareCardText(card);
   async function copy(){
     try{await navigator.clipboard.writeText(text);setStatus("copied");}
     catch{setStatus("manual");}
   }
+  async function download(){try{setStatus("downloading");await downloadShareCard(card);setStatus("downloaded");}catch{setStatus("error");}}
   return <section className="recap-tile recap-share" aria-labelledby="share-title">
     <div><p className="step-label">SLC Unwrapped 2026</p><h3 id="share-title">Share your recap</h3><p>{personality} · {memories} programme {memories===1?"memory":"memories"} recorded</p></div>
-    <Button variant="secondary" onClick={copy}>Copy recap</Button>
+    <fieldset className="share-options"><legend>Card details</legend>{nickname.trim()&&<label><input type="checkbox" checked={includeName} onChange={(event)=>setIncludeName(event.target.checked)}/><span>Include my nickname</span></label>}{score!==null&&<label><input type="checkbox" checked={includeScore} onChange={(event)=>setIncludeScore(event.target.checked)}/><span>Include my score</span></label>}</fieldset>
+    <div className="share-actions"><Button onClick={download} disabled={status==="downloading"}>{status==="downloading"?"Preparing card…":"Download card"}</Button><Button variant="secondary" onClick={copy}>Copy recap</Button></div>
     {status==="manual"&&<label className="reflection-field"><span>Select and copy your recap</span><textarea readOnly value={text} rows={3}/></label>}
-    <p role="status" className={status==="copied"?"share-status":"sr-only"}>{status==="copied"?"Recap copied.":status==="manual"?"Automatic copying is unavailable.":""}</p>
+    <p role="status" className={["copied","downloaded","error"].includes(status)?"share-status":"sr-only"}>{status==="copied"?"Recap copied.":status==="downloaded"?"Your 1080 × 1350 card was downloaded.":status==="error"?"We could not create the card. You can still copy your recap.":status==="manual"?"Automatic copying is unavailable.":""}</p>
   </section>;
 }
 

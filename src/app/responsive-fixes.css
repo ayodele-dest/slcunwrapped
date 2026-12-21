@@ -881,6 +881,7 @@
 }
 .recap-share h3 { font: 800 clamp(1.5rem,3vw,2rem)/1.1 var(--font-display); }
 .recap-share :is(.reflection-field,.share-status) { flex-basis: 100%; }
+.share-options{display:flex;flex-wrap:wrap;gap:.65rem 1rem;margin:0;padding:0;border:0}.share-options legend{width:100%;margin-bottom:.25rem;color:var(--muted);font-size:.8125rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em}.share-options label{position:relative;display:flex;align-items:center;gap:.625rem;min-height:44px;padding:.55rem .8rem;border:1px solid #fbf3df33;border-radius:.75rem;background:#0f122680;cursor:pointer}.share-options input{width:1.15rem;height:1.15rem;accent-color:var(--gold)}.share-options label:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:3px}.share-actions{display:flex;flex-wrap:wrap;gap:.75rem}.share-actions .button{flex:1 1 10rem}.share-status{margin:0;color:var(--gold);font-weight:750}
 @media (min-width: 48rem) {
   .story-experience :is(h1, h2) { font-size: clamp(2.75rem, 5.25vw, 4rem); }
 }

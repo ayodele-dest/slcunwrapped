@@ -1,5 +1,5 @@
 import { describe,expect,it } from "vitest";
-import { buildJourneyPersonality,buildJourneyRecap,buildJourneyResult,buildJourneySteps,clearSession,createJourneyState,eventsForProfile,loadSession,questionsForProfile,saveSession,sessionKey,sessionKeyFor,slcianRating } from "@/features/unwrapped/flow";
+import { buildJourneyPersonality,buildJourneyRecap,buildJourneyResult,buildJourneySteps,buildShareCardSvg,clearSession,createJourneyState,eventsForProfile,loadSession,questionsForProfile,saveSession,sessionKey,sessionKeyFor,shareCardText,slcianRating } from "@/features/unwrapped/flow";
 import type { JourneyConfig,JourneyProfile } from "@/features/unwrapped/flow";
 import { question } from "./fixtures";
 
@@ -45,4 +45,11 @@ describe("journey result",()=>{
   it("scores watch-centre participation like other live attendance",()=>{const state=createJourneyState("test-1");state.profile.joinedYear=2025;state.programmeAnswers.event="watch-centre";expect(buildJourneyResult(state,config).score.categories[0].ratio).toBe(1)});
   it("does not include SLCian selections in the main score",()=>{const state=createJourneyState("test-1");state.profile.joinedYear=2025;state.programmeAnswers.event="physical";const before=buildJourneyResult(state,config).score.score;state.slcian.selectedIds=mockItems.map((item)=>item.id);expect(buildJourneyResult(state,config).score.score).toBe(before)});
   it("keeps an unknown joining period unranked",()=>expect(buildJourneyResult(createJourneyState("test-1"),config).score.rankable).toBe(false));
+});
+
+describe("share card",()=>{
+  const card={nickname:"Grace",personality:"The Programme Enthusiast",memories:4,score:78,rank:"Certified SLC Original",includeName:true,includeScore:true};
+  it("builds an exact 1080 by 1350 export",()=>{const svg=buildShareCardSvg(card);expect(svg).toContain('width="1080" height="1350"');expect(svg).toContain("Grace, this was your story.");expect(svg).toContain("78")});
+  it("omits hidden name and score from share output",()=>{const hidden={...card,includeName:false,includeScore:false};expect(shareCardText(hidden)).not.toMatch(/Grace|78|Certified/);expect(buildShareCardSvg(hidden)).not.toMatch(/Grace|Certified/)});
+  it("escapes user text before placing it in SVG",()=>expect(buildShareCardSvg({...card,nickname:'<script>alert("x")</script>'})).not.toContain("<script>"));
 });
