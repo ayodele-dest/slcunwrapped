@@ -52,7 +52,7 @@ export function slcianRating(selectedIds: readonly string[], config: JourneyConf
   const allowed=new Set(config.slcian.items.map((item)=>item.id));
   const count=new Set(selectedIds.filter((id)=>allowed.has(id))).size;
   const rating=config.slcian.ratings.find((item)=>count>=item.min&&count<=item.max);
-  return {count,label:rating?.label??"The Story Continues"};
+  return {count,label:rating?.label??"Just Getting Started"};
 }
 export function reconcileStep(state: JourneyState, config: JourneyConfig): JourneyState {
   const steps = buildJourneySteps(config,state.profile);

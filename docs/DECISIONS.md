@@ -18,6 +18,7 @@
 - Visual direction: Year in arcs, chosen on 25 December 2026 over Wrapping paper and Light the tree. The campaign look is not limited to Christmas.
 
 - Results are the end of the journey. The SLCian Challenge comes before them, stays optional, and its rating appears in the results and on the share card. It still does not affect the main score.
+- The lowest SLCian rating (0 to 9) is "Just Getting Started", agreed on 25 December 2026, so it no longer repeats the lowest score rank, "The Story Continues".
 - People share an image, not text. The card carries the SLC Experience logo and offers a few designs and colours.
 
 - Personalities and badges: 11 and 12, as listed in PERSONALISATION.md, supported by two optional unscored questions. No programme badges.

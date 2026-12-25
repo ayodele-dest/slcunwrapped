@@ -5,7 +5,7 @@ import { question } from "./fixtures";
 
 const profile:JourneyProfile={nickname:"",expressionIds:[],joinedYear:2019,joinedMonth:null,participationMode:"online",serviceTeam:"no"};
 const mockItems=Array.from({length:28},(_,index)=>({id:`legacy-${index+1}`,order:index+1,label:`Legacy ${index+1}`,group:"services" as const,sensitive:false}));
-const config:JourneyConfig={mode:"preview",title:"[Mock preview]",contentVersion:"test-1",cutoffDate:"2026-12-19",weights:{programmes:25,regular:20,themes:20,identity:15,trivia:10,community:10},expressions:[],events:[{id:"event",label:"[Mock event]",month:3}],questions:[question("theme","themes",3),question("community","community",8)],slcian:{title:"SLCian",items:mockItems,ratings:[{min:0,max:9,label:"The Story Continues"},{min:10,max:14,label:"Correct Guy"},{min:15,max:22,label:"Sharp Somebori"},{min:23,max:27,label:"OG"},{min:28,max:28,label:"I Dey Fear You"}]}};
+const config:JourneyConfig={mode:"preview",title:"[Mock preview]",contentVersion:"test-1",cutoffDate:"2026-12-19",weights:{programmes:25,regular:20,themes:20,identity:15,trivia:10,community:10},expressions:[],events:[{id:"event",label:"[Mock event]",month:3}],questions:[question("theme","themes",3),question("community","community",8)],slcian:{title:"SLCian",items:mockItems,ratings:[{min:0,max:9,label:"Just Getting Started"},{min:10,max:14,label:"Correct Guy"},{min:15,max:22,label:"Sharp Somebori"},{min:23,max:27,label:"OG"},{min:28,max:28,label:"I Dey Fear You"}]}};
 class MemoryStorage { values=new Map<string,string>(); getItem(key:string){return this.values.get(key)??null} setItem(key:string,value:string){this.values.set(key,value)} removeItem(key:string){this.values.delete(key)} }
 
 describe("journey routing",()=>{
@@ -19,7 +19,7 @@ describe("journey routing",()=>{
 });
 
 describe("SLCian Challenge",()=>{
-  it.each([[0,"The Story Continues"],[9,"The Story Continues"],[10,"Correct Guy"],[14,"Correct Guy"],[15,"Sharp Somebori"],[22,"Sharp Somebori"],[23,"OG"],[27,"OG"],[28,"I Dey Fear You"]])("maps %i unique memories to %s",(count,label)=>expect(slcianRating(mockItems.slice(0,count).map((item)=>item.id),config)).toEqual({count,label}));
+  it.each([[0,"Just Getting Started"],[9,"Just Getting Started"],[10,"Correct Guy"],[14,"Correct Guy"],[15,"Sharp Somebori"],[22,"Sharp Somebori"],[23,"OG"],[27,"OG"],[28,"I Dey Fear You"]])("maps %i unique memories to %s",(count,label)=>expect(slcianRating(mockItems.slice(0,count).map((item)=>item.id),config)).toEqual({count,label}));
   it("deduplicates IDs and ignores unknown items",()=>expect(slcianRating(["legacy-1","legacy-1","unknown"],config).count).toBe(1));
   it("restores the completed rating from saved selections",()=>{const state=createJourneyState("test-1");state.slcian={selectedIds:mockItems.slice(0,15).map((item)=>item.id),completed:true,skipped:false};expect(slcianRating(state.slcian.selectedIds,config)).toEqual({count:15,label:"Sharp Somebori"})});
 });
