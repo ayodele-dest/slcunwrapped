@@ -10,6 +10,9 @@ Create a proprietary SLC campaign identity, not a replica of another service's y
 - Night (#1e0620) is for opening, chapter, reflection and result screens. Questions use flat lilac, yellow or sky, set by category. Blue (#0b57d0) means selected.
 - Type is Anybody only: narrow widths for long names, wide for numbers. Square corners and solid 2px rules, with no cards, glows or faded watermark numbers.
 - Share cards come in three designs (Corner, Sunrise, Poster) and five colours (Night, Lilac, Yellow, Orange, Blue). The SLC Experience logo always sits on the Night header, because its lettering is white. Do not recolour it. The round SLC logo is also on every card: white on Night and Blue, black on Lilac, Yellow and Orange.
+- Card hierarchy, from the user's mockups of 25 December 2026: personality and score first, results in bold second, labels in a lighter weight last. Everything shares one 80px left margin. Facts beside a score match the height of its digits. Hairlines separate sections on Sunrise, and a fading campaign line on Poster.
+- Corner sets its supporting text at full width, with "out of 100" on the same left margin as everything else. The user's mockups are suggestions, not specifications.
+- Card text is fitted with measured letter widths in `shareCard.ts`. Measure again if the typeface changes.
 - Colours and typeface are proposals until SLC approves them (D02).
 
 ## Visual concepts (earlier exploration)

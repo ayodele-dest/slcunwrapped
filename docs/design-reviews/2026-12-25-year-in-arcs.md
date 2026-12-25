@@ -44,4 +44,17 @@ The short-screen rules, long-name sizing and recap row widths changed after the 
 - Fixed: typed answers were marked on their first letter, so they always scored zero.
 - Fixed: question titles ran over the corner arcs. Measured clear on 10 screens at 320, 390 and 1440, with no overflow, small targets or axe violations.
 
+## Follow-up: badges on the share card
+- Up to three badges, with the total when there are more, and a switch to hide them.
+- Measured 48 combinations of design and hidden items with a 30-character nickname and a score of 100: no text left the card or touched the fan, the logo or other text.
+
+## Follow-up: share card hierarchy
+- Rebuilt the three cards from the user's mockups and compared them side by side with the same content.
+- Measured 2,376 combinations of design, personality, score, nickname, badges and rating. No text left the margins or touched the fan, the logo or other text.
+- Inspected every design in all five colours.
+
+## Follow-up: Corner, second pass
+- Widened the supporting text, strengthened "out of 100" and moved it onto the left margin, and opened the gap above the title.
+- Measured 336 Corner combinations with no collisions and inspected all five colours.
+
 Status: OPEN until the unverified rows are checked.

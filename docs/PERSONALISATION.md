@@ -29,7 +29,7 @@ Each signal is 0 to 10. A type needs a score of 5 and two pieces of evidence. A 
 All-Rounder is checked first. Otherwise the highest score wins, then the chosen favourite, then ID order. A second type within 1 point, scoring at least 6, is mentioned in the recap.
 
 ## Badges
-Skipped and missing answers count against the knowledge badges. The recap lists every badge earned. Badges are not on the share card.
+Skipped and missing answers count against the knowledge badges. The recap lists every badge earned. The share card names up to three, with the total when there are more, and people can hide them.
 
 | ID | Label | Criteria |
 | --- | --- | --- |

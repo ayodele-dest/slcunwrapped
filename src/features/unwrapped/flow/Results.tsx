@@ -59,7 +59,7 @@ export function ResultExperience({recap,personality,result,slcianResult,arcs,sta
         ?<div className="recap-score"><strong>{score}</strong><p><b>{result.score.rank}</b><span>Out of 100. For fun, based on your eligible 2026 responses.</span></p></div>
         :<p className="recap-note">{result.unrankedMessage}</p>}
     </section>
-    <ShareRecap card={{nickname:state.profile.nickname,personality:personality.label,memories:recap.programmeMemories,score,rank:score===null?null:result.score.rank,themes:remembered,slcianRating:slcianResult?.label??null}}/>
+    <ShareRecap card={{nickname:state.profile.nickname,personality:personality.label,memories:recap.programmeMemories,score,rank:score===null?null:result.score.rank,themes:remembered,slcianRating:slcianResult?.label??null,badges:result.badges.map((badge)=>badge.label)}}/>
     <dl className="recap-facts">
       {themeFan&&<Fact term="Themes remembered">{rememberedCount} of {arcs.length}</Fact>}
       {recap.programmeMemories>0&&<Fact term="Programme memories">{recap.programmeMemories}</Fact>}
@@ -125,13 +125,15 @@ function useReducedMotion():boolean {
 type ShareStatus="idle"|"shared"|"downloaded"|"share-failed"|"download-failed";
 const shareMessages:Record<ShareStatus,string>={idle:"",shared:"Your card was shared.",downloaded:"Your card was downloaded.","share-failed":"Sharing did not work. Download your card and post it instead.","download-failed":"We could not download the card. Please try again."};
 
-function ShareRecap({card:base}:Readonly<{card:Omit<ShareCardInput,"includeName"|"includeScore"|"includeSlcian">}>) {
+function ShareRecap({card:base}:Readonly<{card:Omit<ShareCardInput,"includeName"|"includeScore"|"includeSlcian"|"includeBadges">}>) {
   const hasName=Boolean(base.nickname?.trim());
   const hasResult=base.score!==null||Boolean(base.themes?.some(Boolean));
   const hasSlcian=Boolean(base.slcianRating);
+  const badgeCount=base.badges?.length??0;
   const [includeName,setIncludeName]=useState(hasName);
   const [includeScore,setIncludeScore]=useState(hasResult);
   const [includeSlcian,setIncludeSlcian]=useState(hasSlcian);
+  const [includeBadges,setIncludeBadges]=useState(badgeCount>0);
   const [design,setDesign]=useState<CardDesignId>("corner");
   const [colour,setColour]=useState<CardColourId>("night");
   const [logos,setLogos]=useState<CardLogos|null>(null);
@@ -140,8 +142,8 @@ function ShareRecap({card:base}:Readonly<{card:Omit<ShareCardInput,"includeName"
   const [attempt,setAttempt]=useState(0);
   const canShare=useCanShareImages();
   useEffect(()=>{let live=true;loadCardLogos().then((loaded)=>{if(live)setLogos(loaded);}).catch(()=>{if(live)setLogos({logo:"",churchLogo:""});});return ()=>{live=false;};},[]);
-  const key=JSON.stringify([base,includeName,includeScore,includeSlcian,design,colour,attempt]);
-  const card=useMemo<ShareCardInput>(()=>{const [saved,name,result,slcian]=JSON.parse(key);return {...saved,includeName:name,includeScore:result,includeSlcian:slcian};},[key]);
+  const key=JSON.stringify([base,includeName,includeScore,includeSlcian,includeBadges,design,colour,attempt]);
+  const card=useMemo<ShareCardInput>(()=>{const [saved,name,result,slcian,badges]=JSON.parse(key);return {...saved,includeName:name,includeScore:result,includeSlcian:slcian,includeBadges:badges};},[key]);
   // The image is made ahead of time because phones only open the share sheet straight after a tap.
   useEffect(()=>{
     if(logos===null)return;
@@ -172,10 +174,11 @@ function ShareRecap({card:base}:Readonly<{card:Omit<ShareCardInput,"includeName"
       <p>Make the card yours, then post it.</p>
       <fieldset className="choice-set"><legend>Design</legend><div>{thumbnails.map((item)=><label className="design-option" key={item.id}><input type="radio" name="card-design" checked={design===item.id} onChange={()=>setDesign(item.id)}/><span aria-hidden="true" dangerouslySetInnerHTML={{__html:item.svg}}/><small>{item.label}</small></label>)}</div></fieldset>
       <fieldset className="choice-set"><legend>Colour: {cardColours[colour].label}</legend><div>{(Object.keys(cardColours) as CardColourId[]).map((id)=><label className="colour-option" key={id}><input type="radio" name="card-colour" aria-label={cardColours[id].label} checked={colour===id} onChange={()=>setColour(id)}/><span style={{background:cardColours[id].background}}/></label>)}</div></fieldset>
-      {(hasName||hasResult||hasSlcian)&&<fieldset className="share-options"><legend className="sr-only">Show on my card</legend>
+      {(hasName||hasResult||hasSlcian||badgeCount>0)&&<fieldset className="share-options"><legend className="sr-only">Show on my card</legend>
         {hasName&&<label><input type="checkbox" checked={includeName} onChange={(event)=>setIncludeName(event.target.checked)}/><span>My nickname</span></label>}
         {hasResult&&<label><input type="checkbox" checked={includeScore} onChange={(event)=>setIncludeScore(event.target.checked)}/><span>My score and themes</span></label>}
         {hasSlcian&&<label><input type="checkbox" checked={includeSlcian} onChange={(event)=>setIncludeSlcian(event.target.checked)}/><span>My SLCian rating</span></label>}
+        {badgeCount>0&&<label><input type="checkbox" checked={includeBadges} onChange={(event)=>setIncludeBadges(event.target.checked)}/><span>{badgeCount===1?"My badge":"My badges"}</span></label>}
       </fieldset>}
       <div className="share-actions">
         {failed
