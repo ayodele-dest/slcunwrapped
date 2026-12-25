@@ -9,6 +9,6 @@ export default defineConfig({
   },
   test: {
     environment: "node",
-    exclude: ["code/**", "node_modules/**", ".next/**"],
+    exclude: ["_local/**", "node_modules/**", ".next/**"],
   },
 });

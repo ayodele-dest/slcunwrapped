@@ -36,7 +36,7 @@ The story interface uses short CSS transitions with reduced-motion support.
 
 UI work is governed by `docs/UI_UX_RULES.md`, `docs/DESIGN_TOKENS.md`, `docs/COMPONENT_STANDARDS.md`, `docs/DESIGN_QA.md` and `docs/DESIGN_REVIEW.md`. Semantic implementation tokens live in `src/app/globals.css`, reusable primitives live in `src/components/ui`, and dated review evidence lives in `docs/design-reviews`.
 
-The original CSS atmosphere is informed by the local `inspo/` references without publishing or copying those images. Moga is recorded as the intended display font but remains disabled pending a promotional/web licence; see `docs/FONT_LICENSING.md`.
+The visual direction is Year in arcs, described in `docs/DESIGN.md`. The fan is original SVG drawn by `ArcFan.tsx` and `shareCard.ts` from shared data in `arcs.ts`. It is informed by the local `inspo/` references without publishing or copying those images. The interface uses Anybody through `next/font`. Moga is recorded as the intended display font but remains disabled pending a promotional/web licence; see `docs/FONT_LICENSING.md`.
 
 Codex-ready planning and development starter for an interactive global SLC year-in-review. This package contains agent guidance and content, not a runnable website yet.
 

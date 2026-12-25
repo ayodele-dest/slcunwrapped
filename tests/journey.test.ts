@@ -1,5 +1,5 @@
 import { describe,expect,it } from "vitest";
-import { buildJourneyPersonality,buildJourneyRecap,buildJourneyResult,buildJourneySteps,buildShareCardSvg,clearSession,createJourneyState,eventsForProfile,loadSession,questionsForProfile,reconcileStep,saveSession,sessionKey,sessionKeyFor,shareCardText,slcianRating } from "@/features/unwrapped/flow";
+import { buildJourneyPersonality,buildJourneyRecap,buildJourneyResult,buildJourneySteps,buildShareCardSvg,cardColours,cardDesigns,clearSession,createJourneyState,eventsForProfile,loadSession,questionsForProfile,reconcileStep,saveSession,sessionKey,sessionKeyFor,shareCardText,slcianRating,themeArcs } from "@/features/unwrapped/flow";
 import type { JourneyConfig,JourneyProfile } from "@/features/unwrapped/flow";
 import { question } from "./fixtures";
 
@@ -9,12 +9,13 @@ const config:JourneyConfig={mode:"preview",title:"[Mock preview]",contentVersion
 class MemoryStorage { values=new Map<string,string>(); getItem(key:string){return this.values.get(key)??null} setItem(key:string,value:string){this.values.set(key,value)} removeItem(key:string){this.values.delete(key)} }
 
 describe("journey routing",()=>{
-  it("builds the mixed story journey without the removed programme attendance matrix",()=>expect(buildJourneySteps(config,profile).map((step)=>step.id)).toEqual(["landing","onboarding-name","onboarding-expressions","onboarding-year","onboarding-mode","intermission-memory","question-theme","intermission-beyond","question-community","reflection","complete","slcian-intro","slcian-services","slcian-community","slcian-fun","slcian-growth","slcian-history","slcian-result"]));
+  it("builds the mixed story journey without the removed programme attendance matrix",()=>expect(buildJourneySteps(config,profile).map((step)=>step.id)).toEqual(["landing","onboarding-name","onboarding-expressions","onboarding-year","onboarding-mode","intermission-memory","question-theme","intermission-beyond","question-community","reflection","slcian-intro","slcian-services","slcian-community","slcian-fun","slcian-growth","slcian-history","complete"]));
   it("shows a safe empty state when public content is unavailable",()=>expect(buildJourneySteps({...config,mode:"public",events:[],questions:[]},profile).map((step)=>step.id)).toEqual(["landing","empty"]));
   it("recomputes conditional content after a profile change",()=>{const july={...profile,joinedYear:2026,joinedMonth:7};expect(eventsForProfile(config.events,july)).toEqual([]);expect(questionsForProfile(config.questions,july).map((item)=>item.id)).toEqual(["community"])});
   it("asks for a month only when the joining year is 2026",()=>{expect(buildJourneySteps(config,{...profile,joinedYear:2026}).some((step)=>step.id==="onboarding-month")).toBe(true);expect(buildJourneySteps(config,{...profile,joinedYear:"unknown"}).some((step)=>step.id==="onboarding-month")).toBe(false)});
   it("does not infer a joining month from an unknown year",()=>expect(eventsForProfile(config.events,{...profile,joinedYear:"unknown",joinedMonth:null})).toEqual(config.events));
   it("moves saved progress past the removed programme matrix",()=>expect(reconcileStep({...createJourneyState("test-1"),profile,stepId:"programmes"},config).stepId).toBe("reflection"));
+  it("sends a saved visit on the old rating screen to the results",()=>expect(reconcileStep({...createJourneyState("test-1"),profile,stepId:"slcian-result"},config)).toMatchObject({stepId:"complete",completed:true}));
 });
 
 describe("SLCian Challenge",()=>{
@@ -53,4 +54,25 @@ describe("share card",()=>{
   it("builds an exact 1080 by 1350 export",()=>{const svg=buildShareCardSvg(card);expect(svg).toContain('width="1080" height="1350"');expect(svg).toContain("Grace, this was your story.");expect(svg).toContain("78")});
   it("omits hidden name and score from share output",()=>{const hidden={...card,includeName:false,includeScore:false};expect(shareCardText(hidden)).not.toMatch(/Grace|78|Certified/);expect(buildShareCardSvg(hidden)).not.toMatch(/Grace|Certified/)});
   it("escapes user text before placing it in SVG",()=>expect(buildShareCardSvg({...card,nickname:'<script>alert("x")</script>'})).not.toContain("<script>"));
+  const themed={...card,memories:0,themes:[true,false,true]};
+  it("states how many themes were remembered and dims the others",()=>{expect(shareCardText(themed)).toContain("2 of 3 themes remembered");const svg=buildShareCardSvg(themed);expect(svg.match(/fill="url\(#card-arc-/g)).toHaveLength(2)});
+  it("hides theme recall together with the score",()=>{const hidden={...themed,includeScore:false};expect(shareCardText(hidden)).not.toContain("themes");const svg=buildShareCardSvg(hidden);expect(svg).not.toContain("remembered");expect(svg.match(/fill="url\(#card-arc-/g)).toHaveLength(9)});
+  it("leaves out a zero programme count",()=>expect(shareCardText(themed)).not.toContain("programme memor"));
+});
+
+describe("share card styles",()=>{
+  const card={nickname:"Grace",personality:"The Kingdom Encyclopaedia",memories:0,score:84,rank:"Certified SLC Original",themes:[true,false,true],slcianRating:"Sharp Somebori",includeName:true,includeScore:true,includeSlcian:true};
+  const logo="<svg width=\"666\" height=\"207\"><g clip-path=\"url(#clip0_772_23)\"/></svg>";
+  const combinations=cardDesigns.flatMap(({id:design})=>(Object.keys(cardColours) as (keyof typeof cardColours)[]).map((colour)=>({design,colour})));
+  it.each(combinations)("puts the logo, score and SLCian rating on $design in $colour",({design,colour})=>{const svg=buildShareCardSvg(card,{design,colour,logo});expect(svg).toContain("url(#card-logo)");expect(svg).toContain(">84<");expect(svg).toContain("SLCian rating:");expect(svg).toContain("Somebori");expect(svg).toContain(cardColours[colour].background)});
+  it("hides the SLCian rating when asked or when it was skipped",()=>{expect(buildShareCardSvg({...card,includeSlcian:false})).not.toContain("SLCian");expect(buildShareCardSvg({...card,slcianRating:null})).not.toContain("SLCian")});
+});
+
+describe("theme arcs",()=>{
+  const themed={...config,questions:[question("early","themes",3),question("late","themes",9),question("community","community",8)]};
+  const withProfile=(patch:Partial<JourneyProfile>)=>({...createJourneyState("test-1"),profile:{...profile,...patch}});
+  it("gives one arc per eligible theme, in month order",()=>expect(themeArcs(withProfile({}),themed).map((arc)=>arc.id)).toEqual(["early","late"]));
+  it("leaves out themes from before someone joined",()=>expect(themeArcs(withProfile({joinedYear:2026,joinedMonth:7}),themed).map((arc)=>arc.id)).toEqual(["late"]));
+  it("does not claim theme recall for an unknown joining period",()=>expect(themeArcs(withProfile({joinedYear:"unknown"}),themed)).toEqual([]));
+  it("separates answered from remembered",()=>{const state=withProfile({});state.answers={early:{questionId:"early",state:"answered",selectedOptionId:"not-an-option",firstAttemptOptionId:"not-an-option"},late:{questionId:"late",state:"skipped"}};expect(themeArcs(state,themed)).toEqual([{id:"early",answered:true,remembered:false},{id:"late",answered:false,remembered:false}])});
 });

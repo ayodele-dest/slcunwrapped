@@ -36,4 +36,4 @@ export interface JourneyState {
   completed: boolean;
   updatedAt: string;
 }
-export interface JourneyStep { id: string; kind: "landing" | "onboarding" | "intermission" | "programmes" | "questions" | "reflection" | "complete" | "slcian-intro" | "slcian-group" | "slcian-result" | "empty"; category?: Question["category"]; questionId?: string; group?:SLCianItem["group"] }
+export interface JourneyStep { id: string; kind: "landing" | "onboarding" | "intermission" | "programmes" | "questions" | "reflection" | "complete" | "slcian-intro" | "slcian-group" | "empty"; category?: Question["category"]; questionId?: string; group?:SLCianItem["group"] }

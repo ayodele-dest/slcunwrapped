@@ -41,9 +41,9 @@ export function buildJourneySteps(config: JourneyConfig, profile: JourneyProfile
   steps.push(...questionSteps(interleaveQuestions(questions,["identity","trivia","themes"])));
   if(questions.some((question)=>["regular","community"].includes(question.category))) steps.push({id:"intermission-beyond",kind:"intermission"});
   steps.push(...questionSteps(interleaveQuestions(questions,["regular","community"])));
-  steps.push({id:"reflection",kind:"reflection"},{id:"complete",kind:"complete"},{id:"slcian-intro",kind:"slcian-intro"});
+  steps.push({id:"reflection",kind:"reflection"},{id:"slcian-intro",kind:"slcian-intro"});
   for(const group of ["services","community","fun","growth","history"] as const) steps.push({id:`slcian-${group}`,kind:"slcian-group",group});
-  steps.push({id:"slcian-result",kind:"slcian-result"});
+  steps.push({id:"complete",kind:"complete"});
   return steps;
 }
 
@@ -59,6 +59,7 @@ export function reconcileStep(state: JourneyState, config: JourneyConfig): Journ
     const reflection=steps.find((step)=>step.id==="reflection");
     if(reflection)return {...state,stepId:reflection.id};
   }
+  if (state.stepId==="slcian-result") return {...state,stepId:"complete",completed:true};
   return steps.some((step)=>step.id===state.stepId) ? state : {...state,stepId:steps[Math.min(1,steps.length-1)].id};
 }
 
@@ -89,7 +90,7 @@ const badgeCopy:Record<string,{label:string;description:string}>={
   builder:{label:"Kingdom Builder",description:"You served and helped make the moments happen."},
 };
 
-function scoreProfile(profile:JourneyProfile):Profile {
+export function scoreProfile(profile:JourneyProfile):Profile {
   return {joinedYear:typeof profile.joinedYear==="number"?profile.joinedYear:null,joinedMonth:profile.joinedYear===2026?profile.joinedMonth:null,guest:profile.joinedYear==="guest",scoreMode:"score",expressions:profile.expressionIds,participationMode:profile.participationMode==="none"?undefined:profile.participationMode||undefined};
 }
 

@@ -40,5 +40,7 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# original transfer archive retained locally
-/SLC-Unwrapped-Codex-Starter.zip
+# local-only archives, reference material, source artwork and unlicensed fonts
+/_local/
+/font/
+/inspo/

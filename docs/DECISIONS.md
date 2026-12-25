@@ -15,6 +15,11 @@
 - Night of Wonders occurred/was referenced for Lagos, Ibadan and UK; final dates require confirmation.
 - Guest ministers and programme assets will be gathered. Declarations, unknown departmental retreats and detailed evangelism records are not critical.
 
+- Visual direction: Year in arcs, chosen on 25 December 2026 over Wrapping paper and Light the tree. The campaign look is not limited to Christmas.
+
+- Results are the end of the journey. The SLCian Challenge comes before them, stays optional, and its rating appears in the results and on the share card. It still does not affect the main score.
+- People share an image, not text. The card carries the SLC Experience logo and offers a few designs and colours.
+
 ## Proposed implementation defaults (require review)
 - SLC Unwrapped 2026 as working name.
 - 3-5 minute mobile-first flow, no compulsory account, no individual leaderboard.
@@ -30,7 +35,7 @@
 | ID | Question | Default until resolved |
 | --- | --- | --- |
 | D01 | Official campaign name and public URL? | Working name; no fabricated URL on cards |
-| D02 | Approved visual identity and brand assets? | Clearly labelled internal preview |
+| D02 | Approved visual identity and brand assets? | Year in arcs chosen by the user; colours and typeface still need SLC approval |
 | D03 | Is Abuja/HQ a distinct selectable expression, and exact naming? | Resolved for the experience as SLC Abuja; retain approval=false until editorial review |
 | D04 | January and February exact themes? | Unscored/hidden for production until clarified |
 | D05 | Final programme list, audience and dates? | Confirmed/approved registry only |

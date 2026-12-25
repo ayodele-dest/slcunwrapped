@@ -3,9 +3,17 @@
 ## Direction
 Create a proprietary SLC campaign identity, not a replica of another service's year-in-review. The proposed direction is playful, bold, editorial and celebratory, grounded in SLC's 2026 theme: Kingdom. Use SLC's approved logo and campaign assets when provided. Final colours and typography remain subject to brand approval.
 
-## Visual concepts
+## Chosen direction: Year in arcs (user choice, 25 December 2026)
+- The fan of arcs is the campaign image. It is not seasonal, so do not add Christmas artwork.
+- One arc stands for one eligible monthly theme. During the journey an arc fills once its theme is answered, right or wrong. In results only remembered themes are bright. Never light an arc in results that was not remembered, and always give the count in text.
+- When there is no personal theme result, or the visitor hides their score, show the full fan with no count. It is then decoration.
+- Night (#1e0620) is for opening, chapter, reflection and result screens. Questions use flat lilac, yellow or sky, set by category. Blue (#0b57d0) means selected.
+- Type is Anybody only: narrow widths for long names, wide for numbers. Square corners and solid 2px rules, with no cards, glows or faded watermark numbers.
+- Share cards come in three designs (Corner, Sunrise, Poster) and five colours (Night, Lilac, Yellow, Orange, Blue). The SLC Experience logo always sits on the Night header, because its lettering is white. Do not recolour it.
+- Colours and typeface are proposals until SLC approves them (D02).
+
+## Visual concepts (earlier exploration)
 - Motion-rich story-like transitions, expressive type, abstract original shapes inspired by unfolding paper, pathways and moments, with tasteful light/crown motifs if approved.
-- For internal mockups only: deep ink/plum, cream, warm gold and a vivid accent; avoid pairing colours that reduce contrast. These are provisional art direction, not official brand colours.
 - Use real, approved SLC event photography or original visuals. Until provided, use gradients and abstract treatments rather than fabricated event imagery. Do not present generic worship photography as SLC footage.
 - Maintain strong hierarchy. One primary question, meaningful label, progress indicator and action per screen. No filler badges, decorative numbering or repetitive instructional paragraphs.
 - All score/achievement title treatments must remain clearly legible and not overwhelm user data.
