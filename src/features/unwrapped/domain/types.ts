@@ -39,8 +39,9 @@ export interface ScoreResult {
 export interface PersonalitySignal { id: string; score: number; reason: string; evidenceCount: number }
 export interface PersonalityResult { primary: string; secondary: string | null; reason: string }
 export interface BadgeContext {
-  liveEventIds: readonly string[]; experiencedEventIds: readonly string[];
-  eligibleEventIds: readonly string[]; correctThemeCount: number; eligibleThemeCount: number;
-  joinedIn2026: boolean; primarilyOnline: boolean; regularServiceScore?: number;
-  invited?: boolean; volunteered?: boolean;
+  correctThemeCount: number; eligibleThemeCount: number;
+  /** Share of eligible knowledge questions answered correctly. Skipped and missing answers count against it. */
+  knowledgeRatio: number; knowledgeItemCount: number;
+  statementsCorrect: boolean; physicalExpressionCount: number;
+  joinedIn2026: boolean; mostlyOnline: boolean; activityIds: readonly string[];
 }

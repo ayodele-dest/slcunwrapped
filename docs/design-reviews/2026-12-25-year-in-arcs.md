@@ -39,4 +39,9 @@ The short-screen rules, long-name sizing and recap row widths changed after the 
 - The share button was tested with a simulated share sheet: it passes one PNG and no text. The real share sheet is NOT VERIFIED on any phone.
 - Copy as text was removed at the user's request.
 
+## Follow-up: personalities, badges and two questions
+- Ran the two questions through to the recap at 390x844, typing the mission and vision on the keyboard.
+- Fixed: typed answers were marked on their first letter, so they always scored zero.
+- Fixed: question titles ran over the corner arcs. Measured clear on 10 screens at 320, 390 and 1440, with no overflow, small targets or axe violations.
+
 Status: OPEN until the unverified rows are checked.

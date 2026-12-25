@@ -41,7 +41,7 @@ h1, h2, h3 { font-weight: 850; line-height: .96; text-wrap: balance; }
 /* Shell */
 .journey-stage { display: none; }
 .journey-column { position: relative; isolation: isolate; overflow: clip; min-height: 100dvh; display: flex; flex-direction: column; padding: 0 var(--gutter) max(var(--space-5), env(safe-area-inset-bottom)); }
-.corner-fan { z-index: -1; width: 15rem; top: var(--header); right: 0; transform: translate(50%, -50%); }
+.corner-fan { z-index: -1; width: 10rem; top: var(--header); right: 0; transform: translate(50%, -50%); }
 .journey-header { height: var(--header); margin: 0 calc(var(--gutter) * -1); background: var(--surface); }
 .progress-track { height: .625rem; background: color-mix(in srgb, var(--ink) 18%, var(--surface)); }
 .progress-track span { display: block; height: 100%; background: var(--ink); transition: width .25s; }
@@ -54,6 +54,8 @@ h1, h2, h3 { font-weight: 850; line-height: .96; text-wrap: balance; }
 .storage-note { margin-bottom: var(--space-4); padding: var(--space-3) var(--space-4); background: var(--ink); color: var(--surface); }
 
 /* Copy */
+/* Keeps the first line of a title clear of the corner arcs. */
+.journey:is([data-kind="questions"], [data-kind="onboarding"], [data-kind="highlights"]) .story-title::before { content: ""; float: right; width: 3.75rem; height: 3.25rem; }
 .story-title h2, .slcian-group h2, .slcian-intro h2 { font-size: clamp(2.125rem, 10.5vw, 3.25rem); font-stretch: 90%; }
 .story-title h2[data-long] { font-size: clamp(1.375rem, 6.4vw, 1.875rem); line-height: 1.12; text-wrap: pretty; }
 .question-support { margin-top: var(--space-3); max-width: 34rem; font-size: 1.0625rem; }
@@ -186,6 +188,11 @@ h1, h2, h3 { font-weight: 850; line-height: .96; text-wrap: balance; }
 .share-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
 .share-actions .button { flex: 1 1 11.5rem; }
 .share-status { min-height: 1.5rem; margin-top: var(--space-3); font-weight: 700; }
+.recap-badges h3 { font-size: 2rem; font-stretch: 90%; }
+.recap-badges ul { margin: var(--space-5) 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: var(--space-5) var(--space-6); }
+.recap-badges li { padding-top: var(--space-3); border-top: 2px solid var(--plum); }
+.recap-badges strong { display: block; font-size: 1.375rem; line-height: 1.15; }
+.recap-badges span { display: block; margin-top: var(--space-1, .25rem); }
 .recap-more { display: grid; justify-items: start; }
 .recap-more .button { margin-top: var(--space-5); }
 .privacy-note { font-size: .875rem; }
@@ -200,6 +207,7 @@ h1, h2, h3 { font-weight: 850; line-height: .96; text-wrap: balance; }
   .journey-stage .arc-fan { width: max(150%, 130dvh); left: 0; top: 0; transform: translate(-50%, -50%); }
   .journey-stage span { position: absolute; left: var(--space-10); bottom: var(--space-8); font-size: 6rem; font-weight: 900; font-stretch: 125%; line-height: .8; }
   .journey:not([data-kind="complete"]) .corner-fan { display: none; }
+  .journey .story-title::before { content: none !important; }
   .journey:not([data-kind="complete"]) .journey-content, .journey-nav { width: 100%; max-width: 42rem; }
   .journey:not([data-kind="complete"]) .journey-panel { justify-content: center; padding-top: 0; }
   .choice-list, .challenge-grid { margin-inline: 0; }

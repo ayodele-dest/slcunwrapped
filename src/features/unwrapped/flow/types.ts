@@ -1,6 +1,7 @@
 import type { Answer, Question, Weights } from "../domain";
+import type { JourneyHighlights } from "./highlights";
 
-export interface JourneyExpression { id: string; label: string }
+export interface JourneyExpression { id: string; label: string; kind?: "physical" | "online" | "other" }
 export interface JourneyEvent { id: string; label: string; month: number | null; artworkUrl?: string | null; artworkAlt?: string }
 export interface JourneyPersonality { id: string; label: string; copy: string; secondaryLabel: string | null; reason: string }
 export interface SLCianItem { id:string; order:number; label:string; group:"services"|"community"|"fun"|"growth"|"history"; sensitive:boolean }
@@ -31,9 +32,10 @@ export interface JourneyState {
   profile: JourneyProfile;
   answers: Record<string, Answer>;
   programmeAnswers: Record<string, string>;
+  highlights: JourneyHighlights;
   reflection: { oneWord: string; gratitude: string };
   slcian: { selectedIds:string[]; completed:boolean; skipped:boolean };
   completed: boolean;
   updatedAt: string;
 }
-export interface JourneyStep { id: string; kind: "landing" | "onboarding" | "intermission" | "programmes" | "questions" | "reflection" | "complete" | "slcian-intro" | "slcian-group" | "empty"; category?: Question["category"]; questionId?: string; group?:SLCianItem["group"] }
+export interface JourneyStep { id: string; kind: "landing" | "onboarding" | "intermission" | "programmes" | "questions" | "highlights" | "reflection" | "complete" | "slcian-intro" | "slcian-group" | "empty"; category?: Question["category"]; questionId?: string; group?:SLCianItem["group"] }

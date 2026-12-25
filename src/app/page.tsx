@@ -15,7 +15,7 @@ export default async function Home() {
     contentVersion:campaign.contentVersion,
     cutoffDate:campaign.draftCutoffDate,
     weights:campaign.scoring.weights,
-    expressions:campaign.expressions.filter((item)=>item.status==="confirmed").map((item)=>({id:item.id,label:String(item.label)})),
+    expressions:campaign.expressions.filter((item)=>item.status==="confirmed").map((item)=>({id:item.id,label:String(item.label),kind:item.kind==="physical"||item.kind==="online"?item.kind:"other"})),
     events:campaign.events.filter((item)=>item.status==="confirmed"&&item.scope==="global"&&item.audience==="general"&&item.scoreEligible).map((item)=>({id:item.id,label:String(item.label),month:typeof item.actualMonth==="number"?item.actualMonth:null})),
     questions:filterQuestions(bank.questions as Question[],sources,mode),
     slcian:{title:anniversary.bonus.title,items:anniversary.bonus.items.map(({id,order,label,group,sensitive})=>({id,order,label,group,sensitive})),ratings:anniversary.bonus.ratings.map(({min,max,label})=>({min,max,label}))},

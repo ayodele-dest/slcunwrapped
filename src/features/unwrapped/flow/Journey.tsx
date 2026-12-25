@@ -5,8 +5,9 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNod
 import { Button } from "@/components/ui/Button";
 import type { Answer, Question } from "../domain";
 import { ArcFan } from "./ArcFan";
+import { activities, favourites } from "./highlights";
 import { ResultExperience } from "./Results";
-import { buildJourneyPersonality, buildJourneyRecap, buildJourneyResult, buildJourneySteps, clearSession, createJourneyState, loadSession, questionsForProfile, reconcileStep, saveSession, sessionKeyFor, slcianRating, themeArcs } from ".";
+import { buildJourneyPersonality, buildJourneyRecap, buildJourneyResult, buildJourneySteps, clearSession, createJourneyState, loadSession, lockFirstAttempt, questionsForProfile, reconcileStep, saveSession, sessionKeyFor, slcianRating, themeArcs } from ".";
 import type { JourneyConfig, JourneyProfile, JourneyState, JourneyStep } from ".";
 
 const months=["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -19,6 +20,7 @@ function surfaceFor(step:JourneyStep):string{
   if(step.kind==="questions")return ({themes:"lilac",identity:"yellow",trivia:"sky",regular:"yellow",community:"sky",programmes:"lilac"} as const)[step.category??"themes"];
   if(step.kind==="onboarding")return "lilac";
   if(step.kind==="slcian-group")return "yellow";
+  if(step.kind==="highlights")return step.id==="year-favourite"?"lilac":"yellow";
   return "night";
 }
 
@@ -66,7 +68,8 @@ export function Journey({config}:Readonly<{config:JourneyConfig}>) {
       const latest=buildJourneySteps(config,current.profile);
       const currentIndex=latest.findIndex((item)=>item.id===current.stepId);
       const target=latest[Math.min(latest.length-1,Math.max(0,currentIndex+offset))];
-      return {...current,stepId:target.id,completed:target.kind==="complete"||current.completed};
+      const settled=offset>0&&step.questionId?lockFirstAttempt(current,step.questionId):current;
+      return {...settled,stepId:target.id,completed:target.kind==="complete"||current.completed};
     });
   }
   function scheduleAdvance(){cancelAdvance();pending.current=setTimeout(()=>go(1),advanceDelay);}
@@ -117,7 +120,7 @@ type UpdateState=(recipe:(current:JourneyState)=>JourneyState)=>void;
 
 function hasNavigation(step:JourneyStep){return !["landing","complete","slcian-intro","slcian-group","empty"].includes(step.kind);}
 function usesAutoAdvance(step:JourneyStep,config:JourneyConfig){
-  return ["onboarding-year","onboarding-month","onboarding-mode"].includes(step.id)||config.questions.some((q)=>q.id===step.questionId&&q.format==="single_choice");
+  return ["onboarding-year","onboarding-month","onboarding-mode","year-favourite"].includes(step.id)||config.questions.some((q)=>q.id===step.questionId&&q.format==="single_choice");
 }
 
 function JourneyNavigation({step,state,index,go,auto,update,advance}:{step:JourneyStep;state:JourneyState;index:number;go:(offset:number)=>void;auto:boolean;update:UpdateState;advance:()=>void}){
@@ -147,6 +150,7 @@ function StepContent({step,config,state,update,advance,restart}:{step:JourneySte
   if(step.kind==="intermission")return <Intermission id={step.id}/>;
   if(step.kind==="onboarding")return <Onboarding step={step} profile={state.profile} expressions={config.expressions} skipName={()=>{update((s)=>({...s,profile:{...s.profile,nickname:""}}));advance();}} onChange={(profile)=>update((s)=>{const answers={...s.answers};if(profile.participationMode==="none")answers["service-frequency"]={questionId:"service-frequency",state:"answered",selectedOptionId:"o5",firstAttemptOptionId:"o5"};else if(s.profile.participationMode==="none"&&answers["service-frequency"]?.selectedOptionId==="o5")delete answers["service-frequency"];return {...s,profile,answers}})}/>;
   if(step.kind==="questions"){const question=questionsForProfile(config.questions,state.profile).find((item)=>item.id===step.questionId);return question?<QuestionScreen question={question} state={state} update={update}/>:null;}
+  if(step.kind==="highlights")return <Highlights step={step} state={state} update={update}/>;
   if(step.kind==="reflection")return <Reflection state={state} update={update}/>;
   if(step.kind==="slcian-intro")return <div className="slcian-intro"><h2>Ready for the SLCian Challenge?</h2><p className="lede">Remember this from our seventh anniversary? Tick off your SLC memories to get your SLCian rating.</p><p className="question-support">Think about your whole SLC journey, not only 2026. This playful checklist is not a measure of faith.</p><div className="intro-actions"><Button onClick={()=>update((s)=>({...s,stepId:"slcian-services",slcian:{...s.slcian,skipped:false}}))}>Start the challenge</Button><Button variant="text" onClick={()=>update((s)=>({...s,stepId:"complete",completed:true,slcian:{...s.slcian,skipped:true}}))}>{slcian.completed?"Back to my results":"Skip to my results"}</Button></div></div>;
   if(step.kind==="slcian-group"&&step.group)return <SLCianGroup group={step.group} config={config} state={state} update={update}/>;
@@ -174,6 +178,13 @@ function ChoiceCard({name,type="radio",checked,quiet=false,onChange,children}:{n
   return <label className={`choice-row${quiet?" wide quiet-choice":""}`}><input type={type} name={name} checked={checked} onChange={(e)=>onChange(e.target.checked)}/><span>{children}</span><i aria-hidden="true">✓</i></label>;
 }
 
+function Highlights({step,state,update}:{step:JourneyStep;state:JourneyState;update:UpdateState}){
+  const {favourite,activityIds}=state.highlights;
+  const patch=(value:Partial<JourneyState["highlights"]>)=>update((s)=>({...s,highlights:{...s.highlights,...value}}));
+  if(step.id==="year-favourite")return <><StoryTitle helper="This shapes your personality. It never affects your score.">What did you enjoy most about SLC this year?</StoryTitle><div className="choice-list" role="radiogroup" aria-labelledby="step-title">{favourites.map((item)=><ChoiceCard name="favourite" key={item.id} checked={favourite===item.id} onChange={()=>patch({favourite:item.id})}>{item.label}</ChoiceCard>)}<ChoiceCard name="favourite" quiet checked={favourite==="none"} onChange={()=>patch({favourite:"none"})}>Not sure / prefer not to say</ChoiceCard></div></>;
+  return <><StoryTitle helper="Optional. Tick any that apply. Some unlock a badge, and none affect your score.">Which of these were part of your 2026?</StoryTitle><div className="choice-list" role="group" aria-labelledby="step-title">{activities.map((item)=><ChoiceCard type="checkbox" key={item.id} checked={activityIds.includes(item.id)} onChange={(checked)=>patch({activityIds:checked?[...activityIds,item.id]:activityIds.filter((id)=>id!==item.id)})}>{item.label}</ChoiceCard>)}</div></>;
+}
+
 function Intermission({id}:{id:string}){
   const [title,helper]=id==="intermission-memory"?["Every story has a beginning","A few memories from the journey that brought us here."]:id==="intermission-beyond"?["Beyond Sunday","A year of showing up, growing and sharing life together."]:["You had to be there","In person or online, every remembered moment belongs to your story."];
   return <StoryTitle helper={helper}>{title}</StoryTitle>;
@@ -189,7 +200,7 @@ function Onboarding({step,profile,expressions,onChange,skipName}:{step:JourneySt
 }
 
 function QuestionScreen({question,state,update}:{question:Question;state:JourneyState;update:UpdateState}){
-  function answer(value:string){const current=state.answers[question.id];const next:Answer=question.format==="fill_in"?{questionId:question.id,state:"answered",text:value,firstAttemptText:current?.firstAttemptText??value}:{questionId:question.id,state:"answered",selectedOptionId:value,firstAttemptOptionId:current?.firstAttemptOptionId??value};update((s)=>({...s,answers:{...s.answers,[question.id]:next}}));}
+  function answer(value:string){const current=state.answers[question.id];const next:Answer=question.format==="fill_in"?{questionId:question.id,state:value.trim()?"answered":"unanswered",text:value,...(current?.firstAttemptText!==undefined&&{firstAttemptText:current.firstAttemptText})}:{questionId:question.id,state:"answered",selectedOptionId:value,firstAttemptOptionId:current?.firstAttemptOptionId??value};update((s)=>({...s,answers:{...s.answers,[question.id]:next}}));}
   const prompt=(question.prompt??"").replace(/"([^"]*)"/g,"“$1”").replace(/'/g,"’");
   return <>
     <StoryTitle helper={question.helper} long={prompt.length>90}>{prompt}</StoryTitle>

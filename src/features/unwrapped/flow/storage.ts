@@ -1,4 +1,5 @@
 import { createJourneyState } from "./model";
+import { emptyHighlights } from "./highlights";
 import type { JourneyState } from "./types";
 
 export const sessionKey = "slc-unwrapped:2026:session";
@@ -11,7 +12,7 @@ export function loadSession(storage: Pick<Storage,"getItem">, contentVersion: st
     const parsed=JSON.parse(raw) as Partial<JourneyState>;
     if(parsed.schemaVersion!==1 || parsed.contentVersion!==contentVersion || !parsed.profile || !parsed.answers) return {state:createJourneyState(contentVersion),recovered:false,reason:"saved-version-mismatch"};
     const state=parsed as JourneyState;
-    return {state:{...state,slcian:state.slcian??{selectedIds:[],completed:false,skipped:false}},recovered:true};
+    return {state:{...state,highlights:state.highlights??emptyHighlights(),slcian:state.slcian??{selectedIds:[],completed:false,skipped:false}},recovered:true};
   } catch { return {state:createJourneyState(contentVersion),recovered:false,reason:"saved-session-invalid"}; }
 }
 export function saveSession(storage: Pick<Storage,"setItem">, state: JourneyState, key=sessionKey): boolean { try { storage.setItem(key,JSON.stringify(state)); return true; } catch { return false; } }

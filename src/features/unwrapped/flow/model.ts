@@ -1,4 +1,5 @@
 import { computeScore, deriveBadges, derivePersonality, getEligibleItems, gradeItem, type Answer, type PersonalitySignal, type Profile, type Question, type ScoreResult } from "../domain";
+import { activities, badgeCopy, emptyHighlights, personalityCopy } from "./highlights";
 import type { JourneyConfig, JourneyPersonality, JourneyProfile, JourneyState, JourneyStep } from "./types";
 
 function interleaveQuestions(questions:readonly Question[],categories:readonly Question["category"][]):Question[] {
@@ -11,7 +12,7 @@ function questionSteps(questions:readonly Question[]):JourneyStep[] {
   return questions.map((question)=>({id:`question-${question.id}`,kind:"questions",category:question.category,questionId:question.id}));
 }
 export function createJourneyState(contentVersion: string): JourneyState {
-  return { schemaVersion:1, contentVersion, stepId:"landing", profile:{ nickname:"", expressionIds:[], joinedYear:"unknown", joinedMonth:null, participationMode:"", serviceTeam:"unknown" }, answers:{}, programmeAnswers:{}, reflection:{oneWord:"",gratitude:""}, slcian:{selectedIds:[],completed:false,skipped:false}, completed:false, updatedAt:new Date(0).toISOString() };
+  return { schemaVersion:1, contentVersion, stepId:"landing", profile:{ nickname:"", expressionIds:[], joinedYear:"unknown", joinedMonth:null, participationMode:"", serviceTeam:"unknown" }, answers:{}, programmeAnswers:{}, highlights:emptyHighlights(), reflection:{oneWord:"",gratitude:""}, slcian:{selectedIds:[],completed:false,skipped:false}, completed:false, updatedAt:new Date(0).toISOString() };
 }
 export function joinedMonth(profile: JourneyProfile): number | null {
   return profile.joinedYear===2026 ? profile.joinedMonth : null;
@@ -41,7 +42,7 @@ export function buildJourneySteps(config: JourneyConfig, profile: JourneyProfile
   steps.push(...questionSteps(interleaveQuestions(questions,["identity","trivia","themes"])));
   if(questions.some((question)=>["regular","community"].includes(question.category))) steps.push({id:"intermission-beyond",kind:"intermission"});
   steps.push(...questionSteps(interleaveQuestions(questions,["regular","community"])));
-  steps.push({id:"reflection",kind:"reflection"},{id:"slcian-intro",kind:"slcian-intro"});
+  steps.push({id:"year-favourite",kind:"highlights"},{id:"year-activities",kind:"highlights"},{id:"reflection",kind:"reflection"},{id:"slcian-intro",kind:"slcian-intro"});
   for(const group of ["services","community","fun","growth","history"] as const) steps.push({id:`slcian-${group}`,kind:"slcian-group",group});
   steps.push({id:"complete",kind:"complete"});
   return steps;
@@ -63,6 +64,13 @@ export function reconcileStep(state: JourneyState, config: JourneyConfig): Journ
   return steps.some((step)=>step.id===state.stepId) ? state : {...state,stepId:steps[Math.min(1,steps.length-1)].id};
 }
 
+/** Typed answers are marked on what was in the box when the visitor first moved on, not on the first letter typed. */
+export function lockFirstAttempt(state: JourneyState, questionId: string): JourneyState {
+  const answer = state.answers[questionId];
+  if (answer?.state !== "answered" || !answer.text?.trim() || answer.firstAttemptText !== undefined) return state;
+  return { ...state, answers: { ...state.answers, [questionId]: { ...answer, firstAttemptText: answer.text } } };
+}
+
 export function buildJourneyRecap(state: JourneyState) {
   const programmeValues = Object.values(state.programmeAnswers);
   const questionValues = Object.values(state.answers);
@@ -81,14 +89,8 @@ export interface JourneyResult {
   unrankedMessage: string | null;
 }
 
-const badgeCopy:Record<string,{label:string;description:string}>={
-  all_events:{label:"Programme Passport",description:"You joined every eligible programme live."},
-  theme_memory:{label:"Theme Keeper",description:"You remembered every eligible theme."},
-  fresh:{label:"New Chapter",description:"Your SLC story began in 2026."},
-  digital:{label:"Digital Disciple",description:"You stayed connected online."},
-  invite:{label:"The Inviter",description:"You brought someone into the story."},
-  builder:{label:"Kingdom Builder",description:"You served and helped make the moments happen."},
-};
+const knowledgeCategories:readonly Question["category"][]=["themes","identity","trivia"];
+const statementIds=["dna-mission","dna-vision"];
 
 export function scoreProfile(profile:JourneyProfile):Profile {
   return {joinedYear:typeof profile.joinedYear==="number"?profile.joinedYear:null,joinedMonth:profile.joinedYear===2026?profile.joinedMonth:null,guest:profile.joinedYear==="guest",scoreMode:"score",expressions:profile.expressionIds,participationMode:profile.participationMode==="none"?undefined:profile.participationMode||undefined};
@@ -99,55 +101,55 @@ export function buildJourneyResult(state:JourneyState,config:JourneyConfig):Jour
   const eligibility=getEligibleItems(profile,config.questions,config.cutoffDate);
   const answers=new Map<string,Answer>(Object.entries(state.answers));
   const score=computeScore(eligibility.items,answers,config.weights,profile);
-  const eligibleEvents=eventsForProfile(config.events,state.profile).map((event)=>event.id);
-  const liveEvents=eligibleEvents.filter((id)=>["physical","online","watch-centre"].includes(state.programmeAnswers[id]));
-  const experiencedEvents=eligibleEvents.filter((id)=>!["missed","skip",undefined].includes(state.programmeAnswers[id]));
   const themes=eligibility.items.filter((item)=>item.question.category==="themes");
   const correctThemeCount=themes.filter((item)=>gradeItem(item.question,answers.get(item.question.id)).rawEarned===item.question.maxScore).length;
-  const regular=score.categories.find((item)=>item.category==="regular");
-  const badgeIds=deriveBadges({liveEventIds:liveEvents,experiencedEventIds:experiencedEvents,eligibleEventIds:eligibleEvents,correctThemeCount,eligibleThemeCount:themes.length,joinedIn2026:state.profile.joinedYear===2026,primarilyOnline:state.profile.participationMode==="online",regularServiceScore:regular?regular.ratio*10:undefined});
+  const isCorrect=(question:Question)=>gradeItem(question,answers.get(question.id)).rawEarned===question.maxScore;
+  const knowledge=eligibility.items.filter((item)=>knowledgeCategories.includes(item.question.category));
+  const statements=config.questions.filter((question)=>statementIds.includes(question.id));
+  const {participationMode}=state.profile;
+  const attendedInPerson=participationMode==="physical"||participationMode==="both";
+  const badgeIds=deriveBadges({
+    correctThemeCount,eligibleThemeCount:themes.length,
+    knowledgeRatio:knowledge.length?knowledge.filter((item)=>isCorrect(item.question)).length/knowledge.length:0,knowledgeItemCount:knowledge.length,
+    statementsCorrect:statements.length===statementIds.length&&statements.every(isCorrect),
+    physicalExpressionCount:attendedInPerson?config.expressions.filter((item)=>item.kind==="physical"&&state.profile.expressionIds.includes(item.id)).length:0,
+    joinedIn2026:state.profile.joinedYear===2026,mostlyOnline:participationMode==="online",activityIds:state.highlights.activityIds,
+  });
   const unrankedMessage=score.rankable?null:score.reasons.includes("known join period required")?"Your joining period was left open, so we have not assumed a full year or shown a score.":score.reasons.includes("all required prompts must be answered or skipped")?"Your recap is ready. Finish every eligible prompt to unlock a scored result.":"Your recap is ready. There is not enough eligible material for a fair score yet.";
   return {score,badges:badgeIds.map((id)=>({id,...badgeCopy[id]})).filter((item)=>item.label),unrankedMessage};
 }
 
-const personalityCopy: Record<string, { label: string; copy: string }> = {
-  programmes: { label: "The Programme Enthusiast", copy: "You made some memories along the way." },
-  digital: { label: "The Digital Disciple", copy: "Distance did not stop you from connecting." },
-  memory: { label: "The Kingdom Encyclopaedia", copy: "The themes and the moments? You remember them." },
-  new: { label: "The New Chapter", copy: "Your SLC story is just beginning." },
-  unfolding: { label: "The Story Unfolding", copy: "Every journey is different, and yours is still unfolding." },
-};
+/** A chosen favourite is a direct answer, so it is enough evidence by itself. Matching activities strengthen it. */
+const favouriteScore=8.5;
+/** Just above a bare favourite, so an online year stands out unless something else is clearly stronger. */
+const onlineScore=9;
+const activityScores:Record<string,number>={notes:3,replay:3,"morning-prayer":3,invite:3,trybe:3,serve:6};
 
 export function buildJourneyPersonality(state: JourneyState, config: JourneyConfig): JourneyPersonality {
-  const signals: PersonalitySignal[] = [];
-  const eligibleEvents = eventsForProfile(config.events, state.profile);
-  const eventAnswers = eligibleEvents.map((event) => state.programmeAnswers[event.id]).filter(Boolean);
-  const experienced = eventAnswers.filter((value) => !["missed", "skip"].includes(value));
-  if (eventAnswers.length >= 2) signals.push({
-    id: "programmes",
-    score: Math.min(10, eventAnswers.length ? (experienced.length / eventAnswers.length) * 10 : 0),
-    evidenceCount: eventAnswers.length,
-    reason: `You recorded ${experienced.length} programme ${experienced.length === 1 ? "memory" : "memories"}.`,
-  });
-  const digitalEvents = eventAnswers.filter((value) => value === "online" || value === "replay");
-  if (state.profile.participationMode === "online" && digitalEvents.length) signals.push({
-    id: "digital",
-    score: Math.min(10, 5 + (digitalEvents.length / Math.max(1, eventAnswers.length)) * 5),
-    evidenceCount: 1 + digitalEvents.length,
-    reason: `Online participation connected you to ${digitalEvents.length} programme ${digitalEvents.length === 1 ? "moment" : "moments"}.`,
-  });
-  const knowledgeAnswers = config.questions
-    .filter((question) => ["themes", "identity", "trivia"].includes(question.category))
-    .map((question) => ({ question, answer: state.answers[question.id] }))
-    .filter(({ answer }) => answer?.state === "answered");
-  const knowledgeCategories = new Set(knowledgeAnswers.map(({ question }) => question.category));
-  if (knowledgeAnswers.length >= 5 && knowledgeCategories.size >= 2) {
-    const grades = knowledgeAnswers.map(({ question, answer }) => gradeItem(question, answer));
-    const earned = grades.reduce((sum, grade) => sum + grade.rawEarned, 0);
-    const possible = grades.reduce((sum, grade) => sum + grade.rawPossible, 0);
-    signals.push({ id: "memory", score: possible ? (earned / possible) * 10 : 0, evidenceCount: knowledgeAnswers.length, reason: `You answered ${knowledgeAnswers.length} verified memory questions across ${knowledgeCategories.size} categories.` });
+  const chosen=state.highlights.favourite==="none"?null:state.highlights.favourite;
+  const done=activities.filter((item)=>state.highlights.activityIds.includes(item.id));
+  const areas=new Set<string>(done.map((item)=>item.personality));
+  const signals:PersonalitySignal[]=[];
+  for(const id of new Set<string>([...(chosen?[chosen]:[]),...areas])){
+    const matching=done.filter((item)=>item.personality===id);
+    const favourite=id===chosen;
+    signals.push({
+      id,
+      score:Math.min(10,(favourite?favouriteScore:0)+matching.reduce((sum,item)=>sum+activityScores[item.id],0)),
+      // A favourite, or serving on a team, is specific enough to stand alone.
+      evidenceCount:favourite||id==="builder"?2:matching.length,
+      reason:favourite?"You chose it as your favourite part of the year.":`You ticked: ${matching.map((item)=>item.label.toLowerCase()).join(", ")}.`,
+    });
   }
-  const result = derivePersonality(signals, state.profile.joinedYear === 2026);
-  const primary = personalityCopy[result.primary] ?? personalityCopy.unfolding;
-  return { id: result.primary, label: primary.label, copy: primary.copy, secondaryLabel: result.secondary ? personalityCopy[result.secondary]?.label ?? null : null, reason: result.reason };
+  if(state.profile.participationMode==="online")signals.push({id:"digital",score:onlineScore,evidenceCount:2,reason:"You mostly attended online."});
+  const answered=config.questions.filter((question)=>knowledgeCategories.includes(question.category)&&state.answers[question.id]?.state==="answered");
+  const answeredCategories=new Set(answered.map((question)=>question.category));
+  if(answered.length>=5&&answeredCategories.size>=2){
+    const grades=answered.map((question)=>gradeItem(question,state.answers[question.id]));
+    const possible=grades.reduce((sum,grade)=>sum+grade.rawPossible,0);
+    signals.push({id:"memory",score:possible?grades.reduce((sum,grade)=>sum+grade.rawEarned,0)/possible*10:0,evidenceCount:answered.length,reason:`You answered ${answered.length} knowledge questions across ${answeredCategories.size} categories.`});
+  }
+  const result=derivePersonality(signals,state.profile.joinedYear===2026,{favourite:chosen,activeAreas:areas.size});
+  const primary=personalityCopy[result.primary]??personalityCopy.unfolding;
+  return {id:result.primary,label:primary.label,copy:primary.copy,secondaryLabel:result.secondary?personalityCopy[result.secondary]?.label??null:null,reason:result.reason};
 }

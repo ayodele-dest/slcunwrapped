@@ -45,7 +45,7 @@ export function ResultExperience({recap,personality,result,slcianResult,arcs,sta
     ...(score!==null?[{id:"score",label:"Your year score, out of 100",value:String(score),detail:result.score.rank??"Your SLC year",fan:themeFan??fullFan}]:[]),
     ...(slcianResult?[{id:"slcian",label:"Your SLCian rating",value:slcianResult.label,detail:`${slcianResult.count} of 28 SLC memories. One Kingdom, many stories.`,fan:fullFan}]:[]),
     ...(recap.oneWord?[{id:"word",label:"Your word for 2026",value:recap.oneWord,detail:"One word to carry the feeling of your year.",fan:fullFan}]:[]),
-    ...(result.badges.length?[{id:"badge",label:"A badge from your year",value:result.badges[0].label,detail:result.badges[0].description,fan:fullFan}]:[]),
+    ...(result.badges.length===1?[{id:"badge",label:"You earned a badge",value:result.badges[0].label,detail:`${result.badges[0].description}.`,fan:fullFan}]:result.badges.length?[{id:"badge",label:"Your badges",value:`${result.badges.length} badges`,detail:`${listNames(result.badges.map((badge)=>badge.label))}.`,fan:fullFan}]:[]),
   ];
   if(!revealed)return <ResultReveal cards={cards} reduceMotion={reduceMotion} onComplete={()=>setRevealed(true)}/>;
   return <div className="recap">
@@ -54,7 +54,7 @@ export function ResultExperience({recap,personality,result,slcianResult,arcs,sta
       <div className="recap-bar"><Image src="/brand/slc-experience-logo.svg" alt="SLC Experience" width={666} height={207}/><Button variant="text" onClick={restart}>Start over</Button></div>
       <p className="reveal-label">{state.profile.nickname.trim()?`${state.profile.nickname.trim()}, you are`:"You are"}</p>
       <h2 id="recap-title" className="fit-title" style={fitStyle(personality.label)}>{personality.label}</h2>
-      <p className="lede">{personality.copy}{personality.secondaryLabel&&` With a little ${personality.secondaryLabel} energy too.`}</p>
+      <p className="lede">{personality.copy}{personality.secondaryLabel&&` With a little ${personality.secondaryLabel.replace(/^The /,"")} energy too.`}</p>
       {score!==null
         ?<div className="recap-score"><strong>{score}</strong><p><b>{result.score.rank}</b><span>Out of 100. For fun, based on your eligible 2026 responses.</span></p></div>
         :<p className="recap-note">{result.unrankedMessage}</p>}
@@ -66,12 +66,16 @@ export function ResultExperience({recap,personality,result,slcianResult,arcs,sta
       <Fact term="Questions answered">{recap.questionsAnswered}</Fact>
       {recap.oneWord&&<Fact term="Your word for 2026">{recap.oneWord}</Fact>}
       {slcianResult&&<Fact term={`SLCian rating, ${slcianResult.count} of 28`}>{slcianResult.label}</Fact>}
-      {result.badges.slice(0,3).map((badge)=><Fact key={badge.id} term={badge.description}>{badge.label}</Fact>)}
     </dl>
+    {result.badges.length>0&&<section className="recap-badges" aria-labelledby="badges-title"><h3 id="badges-title">{result.badges.length===1?"Your badge":`Your ${result.badges.length} badges`}</h3><ul>{result.badges.map((badge)=><li key={badge.id}><strong>{badge.label}</strong><span>{badge.description}</span></li>)}</ul></section>}
     {result.score.categories.length>0&&<details className="score-breakdown"><summary>Category breakdown</summary><dl>{result.score.categories.map((category)=><Fact key={category.category} term={categoryLabels[category.category]}>{Math.round(category.ratio*100)}%</Fact>)}</dl></details>}
     <section className="recap-more"><h3>{slcianResult?"Change your SLCian answers":"Get your SLCian rating"}</h3><p>{slcianResult?"Missed a memory? Go back and tick it off.":"You skipped the SLCian Challenge. Take it now to add your rating to your card."}</p><Button variant="secondary" onClick={()=>update((s)=>({...s,stepId:slcianResult?"slcian-services":"slcian-intro"}))}>{slcianResult?"Edit my answers":"Take the challenge"}</Button></section>
     <p className="privacy-note">Your answers stay on this device. Private reflection text is never shared by default.</p>
   </div>;
+}
+
+function listNames(names:readonly string[]):string {
+  return names.length<2?names.join(""):`${names.slice(0,-1).join(", ")} and ${names.at(-1)}`;
 }
 
 function Fact({term,children}:Readonly<{term:string;children:ReactNode}>) {

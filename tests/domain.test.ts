@@ -32,5 +32,8 @@ describe("scoring", () => {
 
 describe("personalisation",()=>{
   it("uses a deterministic stable tie break",()=>expect(derivePersonality([{id:"word",score:7,reason:"Word",evidenceCount:2},{id:"prayer",score:7,reason:"Prayer",evidenceCount:2}],false).primary).toBe("prayer"));
-  it("never awards all events for an empty denominator",()=>expect(deriveBadges({liveEventIds:[],experiencedEventIds:[],eligibleEventIds:[],correctThemeCount:0,eligibleThemeCount:0,joinedIn2026:false,primarilyOnline:false})).not.toContain("all_events"));
+  const none={correctThemeCount:0,eligibleThemeCount:0,knowledgeRatio:0,knowledgeItemCount:0,statementsCorrect:false,physicalExpressionCount:0,joinedIn2026:false,mostlyOnline:false,activityIds:[]};
+  it("awards nothing without evidence",()=>expect(deriveBadges(none)).toEqual([]));
+  it("needs at least 4 themes and 8 knowledge questions",()=>{expect(deriveBadges({...none,correctThemeCount:3,eligibleThemeCount:3,knowledgeRatio:1,knowledgeItemCount:7})).toEqual([]);expect(deriveBadges({...none,correctThemeCount:4,eligibleThemeCount:4,knowledgeRatio:.9,knowledgeItemCount:8})).toEqual(["archive","theme_memory"])});
+  it("breaks a tie in favour of the chosen favourite",()=>expect(derivePersonality([{id:"memory",score:10,reason:"",evidenceCount:9},{id:"word",score:10,reason:"",evidenceCount:2}],false,{favourite:"word"}).primary).toBe("word"));
 });

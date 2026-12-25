@@ -20,6 +20,9 @@
 - Results are the end of the journey. The SLCian Challenge comes before them, stays optional, and its rating appears in the results and on the share card. It still does not affect the main score.
 - People share an image, not text. The card carries the SLC Experience logo and offers a few designs and colours.
 
+- Personalities and badges: 11 and 12, as listed in PERSONALISATION.md, supported by two optional unscored questions. No programme badges.
+- Typed answers are marked on the text present when the visitor first continues, not on the first letter typed.
+
 ## Proposed implementation defaults (require review)
 - SLC Unwrapped 2026 as working name.
 - 3-5 minute mobile-first flow, no compulsory account, no individual leaderboard.

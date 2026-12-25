@@ -1,6 +1,6 @@
 import { describe,expect,it } from "vitest";
-import { buildJourneyPersonality,buildJourneyRecap,buildJourneyResult,buildJourneySteps,buildShareCardSvg,cardColours,cardDesigns,clearSession,createJourneyState,eventsForProfile,loadSession,questionsForProfile,reconcileStep,saveSession,sessionKey,sessionKeyFor,shareCardText,slcianRating,themeArcs } from "@/features/unwrapped/flow";
-import type { JourneyConfig,JourneyProfile } from "@/features/unwrapped/flow";
+import { activities,badgeCopy,favourites,personalityCopy,lockFirstAttempt,buildJourneyPersonality,buildJourneyRecap,buildJourneyResult,buildJourneySteps,buildShareCardSvg,cardColours,cardDesigns,clearSession,createJourneyState,eventsForProfile,loadSession,questionsForProfile,reconcileStep,saveSession,sessionKey,sessionKeyFor,shareCardText,slcianRating,themeArcs } from "@/features/unwrapped/flow";
+import type { JourneyConfig,JourneyHighlights,JourneyProfile } from "@/features/unwrapped/flow";
 import { question } from "./fixtures";
 
 const profile:JourneyProfile={nickname:"",expressionIds:[],joinedYear:2019,joinedMonth:null,participationMode:"online",serviceTeam:"no"};
@@ -9,7 +9,7 @@ const config:JourneyConfig={mode:"preview",title:"[Mock preview]",contentVersion
 class MemoryStorage { values=new Map<string,string>(); getItem(key:string){return this.values.get(key)??null} setItem(key:string,value:string){this.values.set(key,value)} removeItem(key:string){this.values.delete(key)} }
 
 describe("journey routing",()=>{
-  it("builds the mixed story journey without the removed programme attendance matrix",()=>expect(buildJourneySteps(config,profile).map((step)=>step.id)).toEqual(["landing","onboarding-name","onboarding-expressions","onboarding-year","onboarding-mode","intermission-memory","question-theme","intermission-beyond","question-community","reflection","slcian-intro","slcian-services","slcian-community","slcian-fun","slcian-growth","slcian-history","complete"]));
+  it("builds the mixed story journey without the removed programme attendance matrix",()=>expect(buildJourneySteps(config,profile).map((step)=>step.id)).toEqual(["landing","onboarding-name","onboarding-expressions","onboarding-year","onboarding-mode","intermission-memory","question-theme","intermission-beyond","question-community","year-favourite","year-activities","reflection","slcian-intro","slcian-services","slcian-community","slcian-fun","slcian-growth","slcian-history","complete"]));
   it("shows a safe empty state when public content is unavailable",()=>expect(buildJourneySteps({...config,mode:"public",events:[],questions:[]},profile).map((step)=>step.id)).toEqual(["landing","empty"]));
   it("recomputes conditional content after a profile change",()=>{const july={...profile,joinedYear:2026,joinedMonth:7};expect(eventsForProfile(config.events,july)).toEqual([]);expect(questionsForProfile(config.questions,july).map((item)=>item.id)).toEqual(["community"])});
   it("asks for a month only when the joining year is 2026",()=>{expect(buildJourneySteps(config,{...profile,joinedYear:2026}).some((step)=>step.id==="onboarding-month")).toBe(true);expect(buildJourneySteps(config,{...profile,joinedYear:"unknown"}).some((step)=>step.id==="onboarding-month")).toBe(false)});
@@ -38,7 +38,6 @@ describe("journey recap",()=>{
 });
 
 describe("journey personality",()=>{
-  it("derives programme enthusiasm only from recorded programme answers",()=>{const state=createJourneyState("test-1");state.profile.joinedYear=2025;state.programmeAnswers={event:"physical",second:"online"};const withTwoEvents={...config,events:[...config.events,{id:"second",label:"Second",month:4}]};expect(buildJourneyPersonality(state,withTwoEvents).id).toBe("programmes")});
   it("uses New Chapter for a recent joiner without enough evidence",()=>{const state=createJourneyState("test-1");state.profile.joinedYear=2026;expect(buildJourneyPersonality(state,config).id).toBe("new")});
   it("uses a neutral fallback when answers do not support a type",()=>expect(buildJourneyPersonality(createJourneyState("test-1"),config).id).toBe("unfolding"));
 });
@@ -76,4 +75,47 @@ describe("theme arcs",()=>{
   it("leaves out themes from before someone joined",()=>expect(themeArcs(withProfile({joinedYear:2026,joinedMonth:7}),themed).map((arc)=>arc.id)).toEqual(["late"]));
   it("does not claim theme recall for an unknown joining period",()=>expect(themeArcs(withProfile({joinedYear:"unknown"}),themed)).toEqual([]));
   it("separates answered from remembered",()=>{const state=withProfile({});state.answers={early:{questionId:"early",state:"answered",selectedOptionId:"not-an-option",firstAttemptOptionId:"not-an-option"},late:{questionId:"late",state:"skipped"}};expect(themeArcs(state,themed)).toEqual([{id:"early",answered:true,remembered:false},{id:"late",answered:false,remembered:false}])});
+});
+
+describe("agreed personalities and badges",()=>{
+  const bank=[...Array.from({length:5},(_,i)=>question(`theme-${i}`,"themes",3)),question("trivia-1","trivia",1),question("trivia-2","trivia",1),question("dna-mission","identity",1),question("dna-vision","identity",1)];
+  const full={...config,questions:bank,expressions:[{id:"lagos",label:"Lagos",kind:"physical" as const},{id:"uk",label:"UK",kind:"physical" as const},{id:"online",label:"Online",kind:"online" as const}]};
+  const visit=(highlights:Partial<JourneyHighlights>={},patch:Partial<JourneyProfile>={},correct=0)=>{
+    const state=createJourneyState("test-1");
+    state.profile={...profile,participationMode:"physical",...patch};
+    state.highlights={...state.highlights,...highlights};
+    bank.forEach((item,index)=>{const right=index<correct;const id=right?item.correctOptionId??item.options[0].id:"wrong";state.answers[item.id]={questionId:item.id,state:"answered",selectedOptionId:id,firstAttemptOptionId:id}});
+    return state;
+  };
+  const personality=(...input:Parameters<typeof visit>)=>buildJourneyPersonality(visit(...input),full);
+  const badges=(...input:Parameters<typeof visit>)=>buildJourneyResult(visit(...input),full).badges.map((badge)=>badge.id);
+
+  it("has 11 personalities and 12 badges with unique names",()=>{const names=[...Object.values(personalityCopy),...Object.values(badgeCopy)].map((item)=>item.label);expect(Object.keys(personalityCopy)).toHaveLength(11);expect(Object.keys(badgeCopy)).toHaveLength(12);expect(new Set(names).size).toBe(23)});
+  it.each(favourites.map((item)=>item.id))("lets the favourite %s decide on its own",(favourite)=>expect(personality({favourite}).id).toBe(favourite));
+  it.each([
+    ["word",{activityIds:["notes","replay"]},{},0],
+    ["builder",{activityIds:["serve"]},{},0],
+    ["connector",{activityIds:["invite","trybe"]},{},0],
+    ["digital",{},{participationMode:"online"},0],
+    ["memory",{},{},9],
+    ["balanced",{favourite:"none",activityIds:["notes","morning-prayer","invite"]},{},9],
+    ["new",{},{joinedYear:2026,joinedMonth:1},0],
+    ["unfolding",{},{},0],
+  ] as [string,Partial<JourneyHighlights>,Partial<JourneyProfile>,number][])("can reach %s",(id,highlights,patch,correct)=>expect(personality(highlights,patch,correct).id).toBe(id));
+  it("keeps a supported favourite ahead of a perfect memory",()=>expect(personality({favourite:"word",activityIds:["notes"]},{},9).id).toBe("word"));
+  it("does not decide on a single light activity",()=>expect(personality({activityIds:["notes"]}).id).toBe("unfolding"));
+
+  it("awards every badge except the online one to a full year in person",()=>expect(badges({activityIds:activities.map((item)=>item.id)},{expressionIds:["lagos","uk"],joinedYear:2026,joinedMonth:1},9).sort()).toEqual(Object.keys(badgeCopy).filter((id)=>id!=="digital").sort()));
+  it("awards No Distance only to a mostly online year",()=>{expect(badges({},{participationMode:"online",expressionIds:["lagos","uk"]})).toEqual(["digital"]);expect(badges({},{participationMode:"both"})).toEqual([])});
+  it("does not count Online Church as a second physical expression",()=>expect(badges({},{expressionIds:["lagos","online"]})).toEqual([]));
+  it("counts skipped knowledge questions against Kingdom Archivist",()=>{const state=visit({},{},9);state.answers["trivia-1"]={questionId:"trivia-1",state:"skipped"};expect(buildJourneyResult(state,full).badges.map((badge)=>badge.id)).not.toContain("archive")});
+  it("never lets the two questions change the score",()=>expect(buildJourneyResult(visit({favourite:"word",activityIds:activities.map((item)=>item.id)},{},5),full).score).toEqual(buildJourneyResult(visit({},{},5),full).score));
+  it("restores a visit saved before the two questions existed",()=>{const storage=new MemoryStorage();const {highlights,...old}=createJourneyState("test-1");storage.setItem(sessionKey,JSON.stringify(old));expect(loadSession(storage,"test-1").state.highlights).toEqual(highlights)});
+});
+
+describe("typed answers",()=>{
+  const typed=(text:string)=>{const state=createJourneyState("test-1");state.answers.blank={questionId:"blank",state:"answered",text};return state;};
+  it("marks what was typed when the visitor moved on",()=>expect(lockFirstAttempt(typed("personal relationship"),"blank").answers.blank.firstAttemptText).toBe("personal relationship"));
+  it("keeps the first attempt after a later correction",()=>{const first=lockFirstAttempt(typed("wrong"),"blank");first.answers.blank={...first.answers.blank,text:"right"};expect(lockFirstAttempt(first,"blank").answers.blank.firstAttemptText).toBe("wrong")});
+  it("does not lock an empty box",()=>expect(lockFirstAttempt(typed(" "),"blank").answers.blank.firstAttemptText).toBeUndefined());
 });
