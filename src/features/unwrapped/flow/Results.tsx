@@ -7,7 +7,7 @@ import type { Question } from "../domain";
 import { ArcFan } from "./ArcFan";
 import type { ThemeArc } from "./arcs";
 import type { JourneyResult, buildJourneyRecap } from "./model";
-import { buildShareCardSvg, cardColours, cardDesigns, downloadShareCard, loadCardLogo, renderShareCard, shareCardText, type CardColourId, type CardDesignId, type ShareCardInput } from "./shareCard";
+import { buildShareCardSvg, cardColours, cardDesigns, downloadShareCard, loadCardLogos, renderShareCard, shareCardText, type CardColourId, type CardDesignId, type CardLogos, type ShareCardInput } from "./shareCard";
 import type { JourneyPersonality, JourneyState } from "./types";
 
 const categoryLabels:Record<Question["category"],string>={programmes:"Programme memories",themes:"The themes",identity:"SLC DNA",trivia:"The moments",regular:"Beyond Sunday",community:"Life together"};
@@ -130,31 +130,31 @@ function ShareRecap({card:base}:Readonly<{card:Omit<ShareCardInput,"includeName"
   const [includeSlcian,setIncludeSlcian]=useState(hasSlcian);
   const [design,setDesign]=useState<CardDesignId>("corner");
   const [colour,setColour]=useState<CardColourId>("night");
-  const [logo,setLogo]=useState<string|null>(null);
+  const [logos,setLogos]=useState<CardLogos|null>(null);
   const [status,setStatus]=useState<ShareStatus>("idle");
   const [rendered,setRendered]=useState<{key:string;file:File|null}|null>(null);
   const [attempt,setAttempt]=useState(0);
   const canShare=useCanShareImages();
-  useEffect(()=>{let live=true;loadCardLogo().then((markup)=>{if(live)setLogo(markup);}).catch(()=>{if(live)setLogo("");});return ()=>{live=false;};},[]);
+  useEffect(()=>{let live=true;loadCardLogos().then((loaded)=>{if(live)setLogos(loaded);}).catch(()=>{if(live)setLogos({logo:"",churchLogo:""});});return ()=>{live=false;};},[]);
   const key=JSON.stringify([base,includeName,includeScore,includeSlcian,design,colour,attempt]);
   const card=useMemo<ShareCardInput>(()=>{const [saved,name,result,slcian]=JSON.parse(key);return {...saved,includeName:name,includeScore:result,includeSlcian:slcian};},[key]);
   // The image is made ahead of time because phones only open the share sheet straight after a tap.
   useEffect(()=>{
-    if(logo===null)return;
+    if(logos===null)return;
     let live=true;
     const timer=setTimeout(async()=>{
       try{
-        const blob=await renderShareCard(card,{design,colour,logo},getComputedStyle(document.body).fontFamily);
+        const blob=await renderShareCard(card,{design,colour,...logos},getComputedStyle(document.body).fontFamily);
         if(live)setRendered({key,file:new File([blob],"slc-unwrapped-2026.png",{type:"image/png"})});
       }catch{if(live)setRendered({key,file:null});}
     },150);
     return ()=>{live=false;clearTimeout(timer);};
-  },[card,design,colour,logo,key]);
+  },[card,design,colour,logos,key]);
   const current=rendered?.key===key?rendered:null;
   const file=current?.file??null;
   const failed=current!==null&&file===null;
-  const preview=useMemo(()=>buildShareCardSvg(card,{design,colour,logo:logo??""},{family:"inherit"}),[card,design,colour,logo]);
-  const thumbnails=useMemo(()=>cardDesigns.map((item)=>({...item,svg:buildShareCardSvg(card,{design:item.id,colour,logo:"",id:`thumb-${item.id}`},{family:"inherit"})})),[card,colour]);
+  const preview=useMemo(()=>buildShareCardSvg(card,{design,colour,logo:"",...logos},{family:"inherit"}),[card,design,colour,logos]);
+  const thumbnails=useMemo(()=>cardDesigns.map((item)=>({...item,svg:buildShareCardSvg(card,{design:item.id,colour,logo:"",churchLogo:logos?.churchLogo,id:`thumb-${item.id}`},{family:"inherit"})})),[card,colour,logos]);
   async function share(){
     if(!file)return;
     try{await navigator.share({files:[file]});setStatus("shared");}

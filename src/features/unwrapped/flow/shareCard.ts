@@ -37,7 +37,7 @@ export const cardDesigns=[
 ] as const;
 export type CardDesignId=(typeof cardDesigns)[number]["id"];
 
-export interface ShareCardStyle { design:CardDesignId; colour:CardColourId; /** SVG markup of the SLC Experience logo. */ logo:string; /** Prefix for SVG ids, needed when several cards share a page. */ id?:string }
+export interface ShareCardStyle { design:CardDesignId; colour:CardColourId; /** SVG markup of the SLC Experience logo. */ logo:string; /** SVG markup of the round SLC logo, recoloured to suit the background. */ churchLogo?:string; /** Prefix for SVG ids, needed when several cards share a page. */ id?:string }
 
 const defaultFont:ShareCardFont={family:"Anybody,Arial,sans-serif"};
 const defaultStyle:ShareCardStyle={design:"corner",colour:"night",logo:""};
@@ -87,6 +87,13 @@ const fans:Record<CardDesignId,{cx:number;cy:number;reach:number}>={
   poster:{cx:1080,cy:headerHeight,reach:570},
 };
 
+/** Clear space for the round SLC logo in each design, away from the copy and the fan. */
+const churchLogoSpots:Record<CardDesignId,{x:number;y:number;size:number}>={
+  corner:{x:850,y:535,size:150},
+  sunrise:{x:70,y:785,size:125},
+  poster:{x:80,y:205,size:200},
+};
+
 export function buildShareCardSvg(input:ShareCardInput,style:ShareCardStyle=defaultStyle,font:ShareCardFont=defaultFont):string {
   const id=style.id??"card";
   const palette:CardColour=cardColours[style.colour];
@@ -127,22 +134,28 @@ export function buildShareCardSvg(input:ShareCardInput,style:ShareCardStyle=defa
     copy=intro(top)+(score===null?"":text(70,row+128,186,900,125,score))+factLines(80+scoreWidth,row+20,limit,size,items);
   }
   const logo=style.logo?style.logo.replace(/clip0_772_23/g,`${id}-logo`).replace(/^\s*<svg[^>]*>/,'<svg x="72" y="34" width="264" height="82" viewBox="0 0 666 207" fill="none">'):text(80,92,34,800,110,"SLC Experience",white);
+  const spot=churchLogoSpots[style.design];
+  const churchLogo=style.churchLogo?style.churchLogo.replace(/^\s*<svg[^>]*>/,`<svg data-logo="slc" x="${spot.x}" y="${spot.y}" width="${spot.size}" height="${spot.size}" viewBox="0 0 686 683" fill="none">`).replace(/fill="white"/g,`fill="${palette.ink===white?white:"#000000"}"`):"";
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
   <defs>${font.css?`<style>${font.css}</style>`:""}${gradients}</defs>
   <rect width="1080" height="1350" fill="${palette.background}"/>
   ${rings}<circle cx="${cx}" cy="${cy}" r="${reach*.2}" fill="${palette.core}"/>
   <rect width="1080" height="${headerHeight}" fill="${night}"/>${logo}${text(1000,88,34,800,110,"SLC Unwrapped 2026",white,"end")}
-  ${copy}
+  ${churchLogo}${copy}
   </svg>`;
 }
 
-/** The logo is drawn on the night header because its lettering is white. */
-export async function loadCardLogo():Promise<string> {
-  const response=await fetch("/brand/slc-experience-logo.svg");
+async function loadLogo(path:string):Promise<string> {
+  const response=await fetch(path);
   if(!response.ok)throw new Error("card-logo-unavailable");
   const markup=(await response.text()).trim();
   if(!markup.startsWith("<svg"))throw new Error("card-logo-invalid");
   return markup;
+}
+export interface CardLogos { logo:string; churchLogo:string }
+export async function loadCardLogos():Promise<CardLogos> {
+  const [logo,churchLogo]=await Promise.all([loadLogo("/brand/slc-experience-logo.svg"),loadLogo("/brand/slc-logo.svg")]);
+  return {logo,churchLogo};
 }
 
 /** Copies the page's own web font into the card, because an SVG image cannot load external fonts. */

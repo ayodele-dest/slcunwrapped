@@ -65,6 +65,7 @@ describe("share card styles",()=>{
   const logo="<svg width=\"666\" height=\"207\"><g clip-path=\"url(#clip0_772_23)\"/></svg>";
   const combinations=cardDesigns.flatMap(({id:design})=>(Object.keys(cardColours) as (keyof typeof cardColours)[]).map((colour)=>({design,colour})));
   it.each(combinations)("puts the logo, score and SLCian rating on $design in $colour",({design,colour})=>{const svg=buildShareCardSvg(card,{design,colour,logo});expect(svg).toContain("url(#card-logo)");expect(svg).toContain(">84<");expect(svg).toContain("SLCian rating:");expect(svg).toContain("Somebori");expect(svg).toContain(cardColours[colour].background)});
+  it.each(combinations)("shows the SLC logo in a readable colour on $design in $colour",({design,colour})=>{const churchLogo='<svg width="686"><path d="M0 0" fill="white"/></svg>';const fill=["night","blue"].includes(colour)?"#ffffff":"#000000";expect(buildShareCardSvg(card,{design,colour,logo,churchLogo})).toMatch(new RegExp(`data-logo="slc"[^>]*><path d="M0 0" fill="${fill}"`,"i"))});
   it("hides the SLCian rating when asked or when it was skipped",()=>{expect(buildShareCardSvg({...card,includeSlcian:false})).not.toContain("SLCian");expect(buildShareCardSvg({...card,slcianRating:null})).not.toContain("SLCian")});
 });
 
